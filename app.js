@@ -4,15 +4,18 @@
  * and the reader modal directly from data/bytes.json.
  */
 
+const HEX_COLOR_RE = /^#[0-9a-fA-F]{3,8}$/;
+const SAFE_IMAGE_PATH_RE = /^[a-zA-Z0-9._/-]+$/;
+
 const state = {
   meta: null,
   bytes: [],
   period: "all",
   theme: "all",
-  culture: "all",
+  tag: "all",
   query: "",
   activeByteId: null,
-  culturesExpanded: false,
+  tagsExpanded: false,
 };
 
 const els = {
@@ -20,8 +23,8 @@ const els = {
   periodFilters: document.getElementById("period-filters"),
   periodSummary: document.getElementById("period-summary"),
   themeFilters: document.getElementById("theme-filters"),
-  cultureFilters: document.getElementById("culture-filters"),
-  toggleCulturesBtn: document.getElementById("toggle-cultures-btn"),
+  tagFilters: document.getElementById("culture-filters"),
+  toggleTagsBtn: document.getElementById("toggle-cultures-btn"),
   searchInput: document.getElementById("search-input"),
   resultsCount: document.getElementById("results-count"),
   activeChips: document.getElementById("active-chips"),
@@ -44,27 +47,26 @@ const els = {
   readerMedia: document.getElementById("reader-media"),
   readerMetaRow: document.getElementById("reader-meta-row"),
   readerHook: document.getElementById("reader-hook"),
-  readerTitle: document.getElementById("reader-title"),
-  readerToday: document.getElementById("reader-today"),
-  readerShortByte: document.getElementById("reader-short-byte"),
-  readerMoreInfo: document.getElementById("reader-more-info"),
-  readerMoreSection: document.getElementById("reader-more-section"),
-  readerTermsSection: document.getElementById("reader-terms-section"),
-  readerTerms: document.getElementById("reader-terms"),
+  readerExplanation: document.getElementById("reader-explanation"),
   readerTags: document.getElementById("reader-tags"),
-  readerSourcesSection: document.getElementById("reader-sources-section"),
-  readerSources: document.getElementById("reader-sources"),
-  readerRelatedSection: document.getElementById("reader-related-section"),
-  readerRelated: document.getElementById("reader-related"),
 };
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+function el(tagName, className, text) {
+  const node = document.createElement(tagName);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = String(text);
+  return node;
+}
+
+function safeAccent(color) {
+  return typeof color === "string" && HEX_COLOR_RE.test(color) ? color : "#D49A52";
+}
+
+function safeImagePath(path) {
+  if (typeof path !== "string") return null;
+  if (!SAFE_IMAGE_PATH_RE.test(path)) return null;
+  if (path.startsWith("/") || path.includes("..")) return null;
+  return path;
 }
 
 function getPeriodMeta(periodId) {
@@ -85,10 +87,10 @@ function getAllThemes() {
   return [...new Set([...configured, ...discovered])];
 }
 
-function getAllCulturesWithCounts() {
+function getAllTagsWithCounts() {
   const counts = new Map();
   for (const item of state.bytes) {
-    for (const tag of item.cultureTags || []) {
+    for (const tag of item.tags || []) {
       counts.set(tag, (counts.get(tag) || 0) + 1);
     }
   }
@@ -99,17 +101,12 @@ function matchesSearch(item, q) {
   if (!q) return true;
   const periodLabel = getPeriodMeta(item.period).label;
   const haystack = [
-    item.hook,
-    item.title,
-    item.subEra,
+    item.question,
+    item.explanation,
     item.dateLabel,
     item.theme,
     periodLabel,
-    item.today,
-    item.shortByte,
-    ...(item.cultureTags || []),
-    ...(item.moreInfo || []),
-    ...(item.keyTerms || []).map((t) => `${t.term} ${t.meaning}`),
+    ...(item.tags || []),
   ]
     .join(" ")
     .toLowerCase();
@@ -121,32 +118,37 @@ function getFilteredBytes() {
   return state.bytes.filter((item) => {
     if (state.period !== "all" && item.period !== state.period) return false;
     if (state.theme !== "all" && item.theme !== state.theme) return false;
-    if (state.culture !== "all" && !(item.cultureTags || []).includes(state.culture)) return false;
+    if (state.tag !== "all" && !(item.tags || []).includes(state.tag)) return false;
     return matchesSearch(item, q);
   });
 }
 
 function renderStats() {
-  const themesCount = getAllThemes().length;
-  const culturesCount = getAllCulturesWithCounts().length;
-  els.heroStats.innerHTML = `
-    <div class="stat-item">
-      <span class="stat-value">${state.bytes.length}</span>
-      <span class="stat-label">Bytes</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">${state.meta.periods.length}</span>
-      <span class="stat-label">Periods</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">${themesCount}</span>
-      <span class="stat-label">Themes</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">${culturesCount}</span>
-      <span class="stat-label">Culture Tags</span>
-    </div>
-  `;
+  const stats = [
+    { value: state.bytes.length, label: "Bytes" },
+    { value: state.meta.periods.length, label: "Periods" },
+    { value: getAllThemes().length, label: "Themes" },
+    { value: getAllTagsWithCounts().length, label: "Tags" },
+  ];
+
+  const nodes = stats.map(({ value, label }) => {
+    const wrap = el("div", "stat-item");
+    wrap.append(el("span", "stat-value", value), el("span", "stat-label", label));
+    return wrap;
+  });
+  els.heroStats.replaceChildren(...nodes);
+}
+
+function buildPeriodButton({ id, label, count, span, accent, active }) {
+  const btn = el("button", `period-btn${active ? " is-active" : ""}`);
+  btn.type = "button";
+  btn.dataset.period = id;
+  btn.style.setProperty("--period-accent", safeAccent(accent));
+
+  const top = el("span", "period-top");
+  top.append(el("span", "period-name", label), el("span", "period-count", count));
+  btn.append(top, el("span", "period-span", span));
+  return btn;
 }
 
 function renderPeriodFilters() {
@@ -155,33 +157,28 @@ function renderPeriodFilters() {
     counts.set(item.period, (counts.get(item.period) || 0) + 1);
   }
 
-  const allActive = state.period === "all";
-  const periodButtons = [
-    `
-      <button type="button" class="period-btn ${allActive ? "is-active" : ""}" data-period="all" style="--period-accent: #D49A52">
-        <span class="period-top">
-          <span class="period-name">All Periods</span>
-          <span class="period-count">${state.bytes.length}</span>
-        </span>
-        <span class="period-span">~3300 BCE – Present</span>
-      </button>
-    `,
-    ...state.meta.periods.map((period) => {
-      const count = counts.get(period.id) || 0;
-      const isActive = state.period === period.id;
-      return `
-        <button type="button" class="period-btn ${isActive ? "is-active" : ""}" data-period="${escapeHtml(period.id)}" style="--period-accent: ${escapeHtml(period.accent)}">
-          <span class="period-top">
-            <span class="period-name">${escapeHtml(period.label)}</span>
-            <span class="period-count">${count}</span>
-          </span>
-          <span class="period-span">${escapeHtml(period.span)}</span>
-        </button>
-      `;
+  const buttons = [
+    buildPeriodButton({
+      id: "all",
+      label: "All Periods",
+      count: state.bytes.length,
+      span: "~3300 BCE – Present",
+      accent: "#D49A52",
+      active: state.period === "all",
     }),
+    ...state.meta.periods.map((period) =>
+      buildPeriodButton({
+        id: period.id,
+        label: period.label,
+        count: counts.get(period.id) || 0,
+        span: period.span,
+        accent: period.accent,
+        active: state.period === period.id,
+      })
+    ),
   ];
 
-  els.periodFilters.innerHTML = periodButtons.join("");
+  els.periodFilters.replaceChildren(...buttons);
 
   if (state.period === "all") {
     els.periodSummary.textContent = "Explore across all four arcs of Indian history";
@@ -198,45 +195,43 @@ function renderThemeFilters() {
     counts.set(item.theme, (counts.get(item.theme) || 0) + 1);
   }
 
-  const pills = [
-    `<button type="button" class="filter-pill ${state.theme === "all" ? "is-active" : ""}" data-theme="all">All Themes</button>`,
-    ...themes.map((theme) => {
-      const count = counts.get(theme) || 0;
-      const isActive = state.theme === theme;
-      return `
-        <button type="button" class="filter-pill ${isActive ? "is-active" : ""}" data-theme="${escapeHtml(theme)}">
-          <span>${escapeHtml(theme)}</span>
-          <span class="filter-pill-count">${count}</span>
-        </button>
-      `;
-    }),
-  ];
+  const allBtn = el("button", `filter-pill${state.theme === "all" ? " is-active" : ""}`, "All Themes");
+  allBtn.type = "button";
+  allBtn.dataset.theme = "all";
 
-  els.themeFilters.innerHTML = pills.join("");
+  const themeBtns = themes.map((theme) => {
+    const btn = el("button", `filter-pill${state.theme === theme ? " is-active" : ""}`);
+    btn.type = "button";
+    btn.dataset.theme = theme;
+    btn.append(el("span", "", theme), el("span", "filter-pill-count", counts.get(theme) || 0));
+    return btn;
+  });
+
+  els.themeFilters.replaceChildren(allBtn, ...themeBtns);
 }
 
-function renderCultureFilters() {
-  const cultures = getAllCulturesWithCounts();
-  const pills = [
-    `<button type="button" class="filter-pill ${state.culture === "all" ? "is-active" : ""}" data-culture="all">All Cultures</button>`,
-    ...cultures.map(([tag, count]) => {
-      const isActive = state.culture === tag;
-      return `
-        <button type="button" class="filter-pill ${isActive ? "is-active" : ""}" data-culture="${escapeHtml(tag)}">
-          <span>${escapeHtml(tag)}</span>
-          <span class="filter-pill-count">${count}</span>
-        </button>
-      `;
-    }),
-  ];
+function renderTagFilters() {
+  const tags = getAllTagsWithCounts();
 
-  els.cultureFilters.innerHTML = pills.join("");
-  els.cultureFilters.classList.toggle("is-expanded", state.culturesExpanded);
+  const allBtn = el("button", `filter-pill${state.tag === "all" ? " is-active" : ""}`, "All Tags");
+  allBtn.type = "button";
+  allBtn.dataset.tag = "all";
 
-  const hasOverflow = cultures.length + 1 > 8;
-  els.toggleCulturesBtn.hidden = !hasOverflow;
-  els.toggleCulturesBtn.textContent = state.culturesExpanded ? "Show fewer" : `Show all (${cultures.length})`;
-  els.toggleCulturesBtn.setAttribute("aria-expanded", String(state.culturesExpanded));
+  const tagBtns = tags.map(([tag, count]) => {
+    const btn = el("button", `filter-pill${state.tag === tag ? " is-active" : ""}`);
+    btn.type = "button";
+    btn.dataset.tag = tag;
+    btn.append(el("span", "", tag), el("span", "filter-pill-count", count));
+    return btn;
+  });
+
+  els.tagFilters.replaceChildren(allBtn, ...tagBtns);
+  els.tagFilters.classList.toggle("is-expanded", state.tagsExpanded);
+
+  const hasOverflow = tags.length + 1 > 8;
+  els.toggleTagsBtn.hidden = !hasOverflow;
+  els.toggleTagsBtn.textContent = state.tagsExpanded ? "Show fewer" : `Show all (${tags.length})`;
+  els.toggleTagsBtn.setAttribute("aria-expanded", String(state.tagsExpanded));
 }
 
 function renderActiveStatus(filteredCount) {
@@ -253,36 +248,45 @@ function renderActiveStatus(filteredCount) {
   if (state.theme !== "all") {
     chips.push({ kind: "theme", label: `Theme: ${state.theme}` });
   }
-  if (state.culture !== "all") {
-    chips.push({ kind: "culture", label: `Culture: ${state.culture}` });
+  if (state.tag !== "all") {
+    chips.push({ kind: "tag", label: `Tag: ${state.tag}` });
   }
   if (state.query.trim()) {
     chips.push({ kind: "query", label: `Search: "${state.query.trim()}"` });
   }
 
-  els.activeChips.innerHTML = chips
-    .map(
-      (chip) => `
-      <span class="active-chip">
-        <span>${escapeHtml(chip.label)}</span>
-        <button type="button" data-remove-filter="${escapeHtml(chip.kind)}" aria-label="Remove ${escapeHtml(chip.label)}">&times;</button>
-      </span>
-    `
-    )
-    .join("");
+  const chipNodes = chips.map((chip) => {
+    const span = el("span", "active-chip");
+    const removeBtn = el("button", "", "\u00d7");
+    removeBtn.type = "button";
+    removeBtn.dataset.removeFilter = chip.kind;
+    removeBtn.setAttribute("aria-label", `Remove ${chip.label}`);
+    span.append(el("span", "", chip.label), removeBtn);
+    return span;
+  });
 
+  els.activeChips.replaceChildren(...chipNodes);
   els.clearFiltersBtn.hidden = chips.length === 0;
 }
 
-function buildMediaHtml(item) {
-  if (!item.image) {
-    return `
-      <div class="media-fallback">
-        <span class="media-fallback-era">${escapeHtml(item.subEra || getPeriodMeta(item.period).label)}</span>
-      </div>
-    `;
+function buildMediaNode(item) {
+  const src = safeImagePath(item.image);
+  if (!src) {
+    const fallback = el("div", "media-fallback");
+    fallback.append(el("span", "media-fallback-era", getPeriodMeta(item.period).label));
+    return fallback;
   }
-  return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy" />`;
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = item.imageAlt || item.question || "";
+  img.loading = "lazy";
+  return img;
+}
+
+function buildEraDot() {
+  const dot = el("span", "era-dot");
+  dot.setAttribute("aria-hidden", "true");
+  return dot;
 }
 
 function renderGrid() {
@@ -290,65 +294,71 @@ function renderGrid() {
   renderActiveStatus(filtered.length);
 
   if (filtered.length === 0) {
-    els.byteGrid.innerHTML = "";
+    els.byteGrid.replaceChildren();
     els.emptyState.hidden = false;
     return;
   }
 
   els.emptyState.hidden = true;
-  els.byteGrid.innerHTML = filtered
-    .map((item) => {
-      const periodMeta = getPeriodMeta(item.period);
-      const visibleTags = (item.cultureTags || []).slice(0, 3);
-      return `
-        <article class="byte-card" data-byte-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="Read byte: ${escapeHtml(item.hook)}">
-          <div class="byte-card-media">
-            ${buildMediaHtml(item)}
-            <span class="card-era-badge" style="--era-color: ${escapeHtml(periodMeta.accent)}">
-              <span class="era-dot" aria-hidden="true"></span>
-              <span>${escapeHtml(periodMeta.label)} · ${escapeHtml(item.dateLabel)}</span>
-            </span>
-          </div>
+  const cards = filtered.map((item) => {
+    const periodMeta = getPeriodMeta(item.period);
+    const article = el("article", "byte-card");
+    article.dataset.byteId = item.id;
+    article.tabIndex = 0;
+    article.setAttribute("role", "button");
+    article.setAttribute("aria-label", `Open byte: ${item.question}`);
 
-          <div class="byte-card-body">
-            <div class="card-kicker">
-              <span class="card-theme">${escapeHtml(item.theme)}</span>
-              <span aria-hidden="true">·</span>
-              <span>${escapeHtml(item.subEra)}</span>
-            </div>
+    const media = el("div", "byte-card-media");
+    media.append(buildMediaNode(item));
 
-            <h2 class="card-hook">${escapeHtml(item.hook)}</h2>
-            <p class="card-summary">${escapeHtml(item.shortByte)}</p>
+    const badge = el("span", "card-era-badge");
+    badge.style.setProperty("--era-color", safeAccent(periodMeta.accent));
+    const badgeLabel = item.dateLabel ? `${periodMeta.label} \u00b7 ${item.dateLabel}` : periodMeta.label;
+    badge.append(buildEraDot(), el("span", "", badgeLabel));
+    media.append(badge);
 
-            <div class="card-footer">
-              <div class="card-tags">
-                ${visibleTags
-                  .map(
-                    (tag) =>
-                      `<button type="button" class="tag-mini" data-card-culture="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`
-                  )
-                  .join("")}
-              </div>
-              <span class="card-read-cue">Read &rarr;</span>
-            </div>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
+    const body = el("div", "byte-card-body");
+
+    if (item.theme) {
+      const kicker = el("div", "card-kicker");
+      kicker.append(el("span", "card-theme", item.theme));
+      body.append(kicker);
+    }
+
+    body.append(
+      el("h2", "card-hook", item.question),
+      el("p", "card-summary", item.explanation)
+    );
+
+    const footer = el("div", "card-footer");
+    const tagsWrap = el("div", "card-tags");
+    for (const tag of item.tags || []) {
+      const tagBtn = el("button", "tag-mini", tag);
+      tagBtn.type = "button";
+      tagBtn.dataset.cardTag = tag;
+      tagsWrap.append(tagBtn);
+    }
+    footer.append(tagsWrap, el("span", "card-read-cue", "Focus \u2192"));
+    body.append(footer);
+
+    article.append(media, body);
+    return article;
+  });
+
+  els.byteGrid.replaceChildren(...cards);
 }
 
 function renderAll() {
   renderPeriodFilters();
   renderThemeFilters();
-  renderCultureFilters();
+  renderTagFilters();
   renderGrid();
 }
 
 function resetFilters() {
   state.period = "all";
   state.theme = "all";
-  state.culture = "all";
+  state.tag = "all";
   state.query = "";
   els.searchInput.value = "";
   renderAll();
@@ -378,76 +388,45 @@ function openByte(byteId, updateHash = true) {
   els.readerPrev.disabled = navList.length <= 1;
   els.readerNext.disabled = navList.length <= 1;
 
-  els.readerMedia.innerHTML = buildMediaHtml(item);
-  els.readerMetaRow.innerHTML = `
-    <span class="meta-badge" style="--era-color: ${escapeHtml(periodMeta.accent)}">
-      <span class="era-dot" aria-hidden="true"></span>
-      <span>${escapeHtml(periodMeta.label)} · ${escapeHtml(item.subEra)}</span>
-    </span>
-    <span class="meta-badge">${escapeHtml(item.dateLabel)}</span>
-    <span class="meta-badge meta-badge--theme">${escapeHtml(item.theme)}</span>
-  `;
+  els.readerMedia.replaceChildren(buildMediaNode(item));
 
-  els.readerHook.textContent = item.hook;
-  els.readerTitle.textContent = item.title;
-  els.readerToday.textContent = item.today;
-  els.readerShortByte.textContent = item.shortByte;
+  const metaNodes = [];
+  const periodBadge = el("span", "meta-badge");
+  periodBadge.style.setProperty("--era-color", safeAccent(periodMeta.accent));
+  periodBadge.append(buildEraDot(), el("span", "", periodMeta.label));
+  metaNodes.push(periodBadge);
 
-  const moreParagraphs = item.moreInfo || [];
-  els.readerMoreSection.hidden = moreParagraphs.length === 0;
-  els.readerMoreInfo.innerHTML = moreParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  if (item.dateLabel) {
+    metaNodes.push(el("span", "meta-badge", item.dateLabel));
+  }
+  if (item.theme) {
+    metaNodes.push(el("span", "meta-badge meta-badge--theme", item.theme));
+  }
+  els.readerMetaRow.replaceChildren(...metaNodes);
 
-  const terms = item.keyTerms || [];
-  els.readerTermsSection.hidden = terms.length === 0;
-  els.readerTerms.innerHTML = terms
-    .map(
-      (t) => `
-      <div class="term-item">
-        <dt>${escapeHtml(t.term)}</dt>
-        <dd>${escapeHtml(t.meaning)}</dd>
-      </div>
-    `
-    )
-    .join("");
+  els.readerHook.textContent = item.question;
+  els.readerExplanation.textContent = item.explanation;
 
-  const tagButtons = [
-    `<button type="button" class="filter-pill" data-jump-period="${escapeHtml(item.period)}">${escapeHtml(periodMeta.label)} Period</button>`,
-    `<button type="button" class="filter-pill" data-jump-theme="${escapeHtml(item.theme)}">${escapeHtml(item.theme)}</button>`,
-    ...(item.cultureTags || []).map(
-      (tag) => `<button type="button" class="filter-pill" data-jump-culture="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`
-    ),
-  ];
-  els.readerTags.innerHTML = tagButtons.join("");
+  const tagButtons = [];
+  const jumpPeriod = el("button", "filter-pill", `${periodMeta.label} Period`);
+  jumpPeriod.type = "button";
+  jumpPeriod.dataset.jumpPeriod = item.period;
+  tagButtons.push(jumpPeriod);
 
-  const sources = item.sources || [];
-  els.readerSourcesSection.hidden = sources.length === 0;
-  els.readerSources.innerHTML = sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+  if (item.theme) {
+    const jumpTheme = el("button", "filter-pill", item.theme);
+    jumpTheme.type = "button";
+    jumpTheme.dataset.jumpTheme = item.theme;
+    tagButtons.push(jumpTheme);
+  }
 
-  // Find connected threads (explicit relatedIds + fallback shared theme/culture)
-  const explicitRelated = (item.relatedIds || [])
-    .map((id) => state.bytes.find((b) => b.id === id))
-    .filter(Boolean);
-
-  const fallbackRelated = state.bytes.filter(
-    (b) =>
-      b.id !== item.id &&
-      !explicitRelated.some((r) => r.id === b.id) &&
-      (b.theme === item.theme || (b.cultureTags || []).some((t) => (item.cultureTags || []).includes(t)))
-  );
-
-  const related = [...explicitRelated, ...fallbackRelated].slice(0, 3);
-  els.readerRelatedSection.hidden = related.length === 0;
-  els.readerRelated.innerHTML = related
-    .map((r) => {
-      const rPeriod = getPeriodMeta(r.period);
-      return `
-        <button type="button" class="related-card" data-open-related="${escapeHtml(r.id)}">
-          <span class="related-card-meta">${escapeHtml(rPeriod.label)} · ${escapeHtml(r.theme)}</span>
-          <span class="related-card-hook">${escapeHtml(r.hook)}</span>
-        </button>
-      `;
-    })
-    .join("");
+  for (const tag of item.tags || []) {
+    const jumpTag = el("button", "filter-pill", tag);
+    jumpTag.type = "button";
+    jumpTag.dataset.jumpTag = tag;
+    tagButtons.push(jumpTag);
+  }
+  els.readerTags.replaceChildren(...tagButtons);
 
   els.readerBackdrop.hidden = false;
   document.body.classList.add("modal-open");
@@ -485,7 +464,13 @@ function stepByte(delta) {
 function syncFromHash() {
   const match = window.location.hash.match(/^#byte\/(.+)$/);
   if (match) {
-    const id = decodeURIComponent(match[1]);
+    let id = "";
+    try {
+      id = decodeURIComponent(match[1]);
+    } catch {
+      closeByte(false);
+      return;
+    }
     if (state.bytes.some((b) => b.id === id)) {
       openByte(id, false);
       return;
@@ -512,16 +497,16 @@ function bindEvents() {
     renderAll();
   });
 
-  els.cultureFilters.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-culture]");
+  els.tagFilters.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-tag]");
     if (!btn) return;
-    state.culture = btn.dataset.culture;
+    state.tag = btn.dataset.tag;
     renderAll();
   });
 
-  els.toggleCulturesBtn.addEventListener("click", () => {
-    state.culturesExpanded = !state.culturesExpanded;
-    renderCultureFilters();
+  els.toggleTagsBtn.addEventListener("click", () => {
+    state.tagsExpanded = !state.tagsExpanded;
+    renderTagFilters();
   });
 
   els.searchInput.addEventListener("input", (e) => {
@@ -535,7 +520,7 @@ function bindEvents() {
     const kind = btn.dataset.removeFilter;
     if (kind === "period") state.period = "all";
     if (kind === "theme") state.theme = "all";
-    if (kind === "culture") state.culture = "all";
+    if (kind === "tag") state.tag = "all";
     if (kind === "query") {
       state.query = "";
       els.searchInput.value = "";
@@ -561,10 +546,10 @@ function bindEvents() {
 
   // Card clicks & tag pivots
   els.byteGrid.addEventListener("click", (e) => {
-    const cultureBtn = e.target.closest("[data-card-culture]");
-    if (cultureBtn) {
+    const tagBtn = e.target.closest("[data-card-tag]");
+    if (tagBtn) {
       e.stopPropagation();
-      state.culture = cultureBtn.dataset.cardCulture;
+      state.tag = tagBtn.dataset.cardTag;
       renderAll();
       return;
     }
@@ -608,20 +593,15 @@ function bindEvents() {
   els.readerTags.addEventListener("click", (e) => {
     const periodBtn = e.target.closest("[data-jump-period]");
     const themeBtn = e.target.closest("[data-jump-theme]");
-    const cultureBtn = e.target.closest("[data-jump-culture]");
-    if (!periodBtn && !themeBtn && !cultureBtn) return;
+    const tagBtn = e.target.closest("[data-jump-tag]");
+    if (!periodBtn && !themeBtn && !tagBtn) return;
 
     resetFilters();
     if (periodBtn) state.period = periodBtn.dataset.jumpPeriod;
     if (themeBtn) state.theme = themeBtn.dataset.jumpTheme;
-    if (cultureBtn) state.culture = cultureBtn.dataset.jumpCulture;
+    if (tagBtn) state.tag = tagBtn.dataset.jumpTag;
     closeByte();
     renderAll();
-  });
-
-  els.readerRelated.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-open-related]");
-    if (btn) openByte(btn.dataset.openRelated);
   });
 
   // Global keyboard shortcuts
@@ -642,6 +622,27 @@ function bindEvents() {
   window.addEventListener("hashchange", syncFromHash);
 }
 
+function renderLoadError() {
+  els.resultsCount.textContent = "Could not load data/bytes.json.";
+  const box = el("div", "empty-state empty-state--full");
+  box.append(el("h3", "", "Unable to load the archive"));
+
+  const msg = document.createElement("p");
+  msg.append(
+    "If you opened ",
+    el("code", "", "index.html"),
+    " directly from disk, browsers block ",
+    el("code", "", "fetch()"),
+    " on ",
+    el("code", "", "file://"),
+    " URLs. Run ",
+    el("code", "", "python3 server.py"),
+    " and open http://127.0.0.1:8080."
+  );
+  box.append(msg);
+  els.byteGrid.replaceChildren(box);
+}
+
 async function init() {
   try {
     const response = await fetch("data/bytes.json", { cache: "no-store" });
@@ -654,15 +655,8 @@ async function init() {
     renderAll();
     bindEvents();
     syncFromHash();
-  } catch (err) {
-    els.resultsCount.textContent = "Could not load data/bytes.json.";
-    els.byteGrid.innerHTML = `
-      <div class="empty-state" style="grid-column: 1 / -1;">
-        <h3>Unable to load the archive</h3>
-        <p>If you opened <code>index.html</code> directly from disk, browsers block <code>fetch()</code> on <code>file://</code> URLs. Run a tiny local server (e.g. <code>python3 -m http.server</code>) or publish to GitHub Pages.</p>
-      </div>
-    `;
-    console.error("Failed to initialize Sutra:", err);
+  } catch {
+    renderLoadError();
   }
 }
 

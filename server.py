@@ -39,15 +39,12 @@ ALLOWED_MIME_TYPES: dict[str, str] = {
     ".woff": "font/woff",
 }
 
-# TODO(security): 'unsafe-inline' is included in style-src because the existing
-# app.js renders inline CSS custom properties (e.g. style="--period-accent: ...").
-# Move those to CSSOM style.setProperty() calls to drop 'unsafe-inline'.
 # TODO(security): Served over plain HTTP because this script is strictly for
 # local loopback (127.0.0.1) hosting; use HTTPS when deploying publicly.
 CSP_HEADER = (
     "default-src 'self'; "
     "script-src 'self'; "
-    "style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; "
+    "style-src 'self' https://fonts.googleapis.com; "
     "font-src 'self' https://fonts.gstatic.com; "
     "img-src 'self' data:; "
     "connect-src 'self'; "

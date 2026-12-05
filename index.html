@@ -42,7 +42,7 @@
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="Search hooks, eras, rituals, spices..."
+            placeholder="Search questions, eras, rituals, tags..."
             aria-label="Search history bytes"
             autocomplete="off"
           />
@@ -103,7 +103,7 @@
 
           <div class="control-block">
             <div class="control-label-row">
-              <span class="control-label">Culture &amp; Tradition Tags</span>
+              <span class="control-label">Tags</span>
               <button type="button" class="text-btn" id="toggle-cultures-btn" aria-expanded="false">Show all</button>
             </div>
             <div class="pill-row pill-row--cultures" id="culture-filters" role="group" aria-label="Filter by culture tag">
@@ -188,41 +188,11 @@
         <div class="reader-body">
           <div class="reader-meta-row" id="reader-meta-row"></div>
           <h2 class="reader-hook" id="reader-hook"></h2>
-          <p class="reader-title" id="reader-title"></p>
-
-          <div class="callout-today">
-            <span class="callout-label">What we see today</span>
-            <p id="reader-today"></p>
-          </div>
+          <p class="reader-short-byte" id="reader-explanation"></p>
 
           <section class="reader-section">
-            <h3>The Historical Thread</h3>
-            <p class="reader-short-byte" id="reader-short-byte"></p>
-          </section>
-
-          <section class="reader-section" id="reader-more-section">
-            <h3>Dig Deeper</h3>
-            <div class="reader-prose" id="reader-more-info"></div>
-          </section>
-
-          <section class="reader-section" id="reader-terms-section" hidden>
-            <h3>Key Terms</h3>
-            <dl class="terms-grid" id="reader-terms"></dl>
-          </section>
-
-          <section class="reader-section">
-            <h3>Explore These Tags</h3>
+            <h3>Tags</h3>
             <div class="reader-tags" id="reader-tags"></div>
-          </section>
-
-          <section class="reader-section" id="reader-sources-section" hidden>
-            <h3>Sources &amp; Further Reading</h3>
-            <ul class="sources-list" id="reader-sources"></ul>
-          </section>
-
-          <section class="reader-section" id="reader-related-section" hidden>
-            <h3>Connected Threads</h3>
-            <div class="related-grid" id="reader-related"></div>
           </section>
         </div>
       </div>

@@ -53,34 +53,20 @@ Every future commit (or edit made directly in GitHub's web editor) updates the l
 ```json
 {
   "id": "unique-url-slug",
-  "hook": "Why do we do X today?",
-  "title": "Short Editorial Title",
+  "question": "Why do we do X today?",
+  "explanation": "A crisp ~50-word explanation connecting today's everyday habit directly back to its historical roots.",
+  "image": "images/your-image.jpg",
+  "imageAlt": "Accessible description of the image",
   "period": "ancient",
-  "subEra": "Vedic Age",
   "dateLabel": "~1500 – 500 BCE",
   "theme": "Rituals",
-  "cultureTags": ["Vedic", "Pan-Indian"],
-  "image": "images/your-image.png",
-  "imageAlt": "Accessible description of the image",
-  "today": "One sentence describing the modern everyday habit or observation.",
-  "shortByte": "The crisp 1–2 sentence historical answer connecting today to the past.",
-  "moreInfo": [
-    "Paragraph 1 with richer story and historical nuance.",
-    "Paragraph 2 connecting it forward to modern life."
-  ],
-  "keyTerms": [
-    { "term": "Term Name", "meaning": "Short definition." }
-  ],
-  "sources": [
-    "Book, inscription, or primary reference"
-  ],
-  "relatedIds": ["vedic-wedding-fire"]
+  "tags": ["Vedic", "Pan-Indian"]
 }
 ```
 
 ### Good to Know
 - **Valid `period` values**: `"ancient"`, `"medieval"`, `"modern"`, `"post-modern"`.
-- **New themes & culture tags are automatic**: If you add `"theme": "Architecture"` or `"cultureTags": ["Chola"]` to any byte, the UI automatically creates the filter pill and counts — no JS edits required.
+- **New themes & tags are automatic**: If you add `"theme": "Architecture"` or `"tags": ["Chola"]` to any byte, the UI automatically creates the filter pill and counts — no JS edits required.
 - **Direct shareable links**: Every byte automatically gets a shareable URL hash: `#byte/<id>` (for example, `#byte/vedic-wedding-fire`).
 
 ---

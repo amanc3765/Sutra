@@ -729,13 +729,9 @@ button {
 
 .card-summary {
   margin: 0 0 1rem;
-  font-size: 0.9rem;
-  line-height: 1.58;
+  font-size: 0.92rem;
+  line-height: 1.62;
   color: var(--text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .card-footer {
@@ -783,6 +779,10 @@ button {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+}
+
+.empty-state--full {
+  grid-column: 1 / -1;
 }
 
 .empty-state h3 {
@@ -1016,7 +1016,7 @@ button {
 }
 
 .reader-hook {
-  margin: 0 0 0.4rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-serif);
   font-size: clamp(1.8rem, 3.2vw, 2.35rem);
   font-weight: 600;
@@ -1072,7 +1072,7 @@ button {
 }
 
 .reader-short-byte {
-  margin: 0;
+  margin: 0 0 1.6rem;
   font-size: 1.07rem;
   line-height: 1.68;
   color: var(--text-primary);
