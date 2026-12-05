@@ -9,10 +9,11 @@ Built with plain **HTML, CSS, JavaScript, and a single JSON dataset (`data/bytes
 ## Project Structure
 
 ```text
-indian-history-bytes/
+Sutra/
 ├── index.html          # Page layout & reader modal
 ├── styles.css          # Warm archival dark theme & responsive styles
 ├── app.js              # Filtering (Period, Theme, Culture), search, hash URLs
+├── server.py           # Lightweight local Python server (default port 8080)
 ├── data/
 │   └── bytes.json      # All history bytes & period/theme definitions (edit here!)
 ├── images/             # Artwork for each byte
@@ -84,11 +85,24 @@ Every future commit (or edit made directly in GitHub's web editor) updates the l
 
 ---
 
-## Local Preview
+## Local Hosting (Python on Port 8080)
 
-Because browsers block `fetch('data/bytes.json')` on raw `file://` URLs, preview locally with any one-line static server:
+Because browsers block `fetch('data/bytes.json')` on raw `file://` URLs, serve the site locally using the included zero-dependency Python script:
 
 ```bash
-python3 -m http.server 8000
-# Open http://localhost:8000
+python3 server.py
+# Open http://127.0.0.1:8080 (or http://localhost:8080)
+```
+
+To use a different port:
+
+```bash
+python3 server.py --port 8081
+```
+
+Or use Python's built-in static server directly from the repository root:
+
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1
+# Open http://127.0.0.1:8080
 ```
