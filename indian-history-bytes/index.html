@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sutra — Everyday India, Traced Back in Time</title>
+  <meta name="description" content="Short, visual history bytes connecting everyday Indian rituals, food, clothes, music, health, and science back to their Ancient, Medieval, Modern, and Post-Modern roots." />
+  <meta name="theme-color" content="#12100E" />
+
+  <!-- Open Graph metadata for sharing -->
+  <meta property="og:title" content="Sutra — Everyday India, Traced Back in Time" />
+  <meta property="og:description" content="Short history bytes explaining why everyday Indian life is the way it is today." />
+  <meta property="og:type" content="website" />
+
+  <!-- Typography: Cormorant Garamond (editorial serif), Plus Jakarta Sans (UI/body), JetBrains Mono (chronology) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#byte-grid">Skip to history bytes</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-reset" aria-label="Sutra Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy">
+          <span class="brand-title">Sutra</span>
+          <span class="brand-subtitle">Everyday India, Traced Back in Time</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="search-wrap" role="search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search hooks, eras, rituals, spices..."
+            aria-label="Search history bytes"
+            autocomplete="off"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <button type="button" class="btn-thread" id="random-byte-btn" title="Open a random history byte">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8" />
+            <line x1="4" y1="20" x2="21" y2="3" />
+            <polyline points="21 16 21 21 16 21" />
+            <line x1="15" y1="15" x2="21" y2="21" />
+            <line x1="4" y1="4" x2="9" y2="9" />
+          </svg>
+          <span>Pull a Thread</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Collection 01 · Indian History</p>
+          <h1>History isn't in the past—it's hiding in plain sight today.</h1>
+          <p class="hero-lead">
+            Short, visual bytes connecting everyday Indian rituals, food, clothes, music, health, and technology back to the eras that shaped them.
+          </p>
+        </div>
+        <div class="hero-stats" id="hero-stats" aria-live="polite">
+          <!-- Populated dynamically from bytes.json -->
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-band" aria-label="Filter history bytes">
+      <div class="container">
+        <!-- Chronological Period Timeline -->
+        <div class="control-block">
+          <div class="control-label-row">
+            <span class="control-label">Time Period</span>
+            <span class="control-hint" id="period-summary">Explore across all four arcs of Indian history</span>
+          </div>
+          <div class="timeline-strip" id="period-filters" role="group" aria-label="Filter by time period">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Theme & Culture Filters -->
+        <div class="filter-rows">
+          <div class="control-block">
+            <span class="control-label">Theme</span>
+            <div class="pill-row" id="theme-filters" role="group" aria-label="Filter by theme">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-label">Culture &amp; Tradition Tags</span>
+              <button type="button" class="text-btn" id="toggle-cultures-btn" aria-expanded="false">Show all</button>
+            </div>
+            <div class="pill-row pill-row--cultures" id="culture-filters" role="group" aria-label="Filter by culture tag">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Summary Bar -->
+        <div class="status-bar" id="status-bar">
+          <p class="results-count" id="results-count" aria-live="polite">Loading archive…</p>
+          <div class="active-chips" id="active-chips"></div>
+          <button type="button" class="btn-clear" id="clear-filters-btn" hidden>Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" aria-label="History bytes collection">
+      <div class="container">
+        <div class="byte-grid" id="byte-grid">
+          <!-- Cards populated dynamically from data/bytes.json -->
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No matching threads found</h3>
+          <p>Try clearing one of your period, theme, or culture filters—or search with a broader keyword.</p>
+          <button type="button" class="btn-thread" id="empty-reset-btn">Show all bytes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Sutra</strong> · Everyday history, one thread at a time.
+      </div>
+      <div class="footer-meta">
+        <span>Data-driven static archive · Edit <code>data/bytes.json</code> to add new bytes</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Byte Detail Reader Modal -->
+  <div class="reader-backdrop" id="reader-backdrop" hidden>
+    <article
+      class="reader-dialog"
+      id="reader-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reader-hook"
+      tabindex="-1"
+    >
+      <div class="reader-topbar">
+        <div class="reader-nav-group">
+          <button type="button" class="icon-btn" id="reader-prev" title="Previous byte (Left arrow)" aria-label="Previous byte">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <button type="button" class="icon-btn" id="reader-next" title="Next byte (Right arrow)" aria-label="Next byte">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+          <span class="reader-position" id="reader-position"></span>
+        </div>
+
+        <div class="reader-actions">
+          <button type="button" class="btn-copy" id="reader-copy-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>Share link</span>
+          </button>
+          <button type="button" class="icon-btn" id="reader-close" title="Close (Esc)" aria-label="Close byte reader">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-scroll" id="reader-scroll">
+        <div class="reader-media" id="reader-media"></div>
+
+        <div class="reader-body">
+          <div class="reader-meta-row" id="reader-meta-row"></div>
+          <h2 class="reader-hook" id="reader-hook"></h2>
+          <p class="reader-title" id="reader-title"></p>
+
+          <div class="callout-today">
+            <span class="callout-label">What we see today</span>
+            <p id="reader-today"></p>
+          </div>
+
+          <section class="reader-section">
+            <h3>The Historical Thread</h3>
+            <p class="reader-short-byte" id="reader-short-byte"></p>
+          </section>
+
+          <section class="reader-section" id="reader-more-section">
+            <h3>Dig Deeper</h3>
+            <div class="reader-prose" id="reader-more-info"></div>
+          </section>
+
+          <section class="reader-section" id="reader-terms-section" hidden>
+            <h3>Key Terms</h3>
+            <dl class="terms-grid" id="reader-terms"></dl>
+          </section>
+
+          <section class="reader-section">
+            <h3>Explore These Tags</h3>
+            <div class="reader-tags" id="reader-tags"></div>
+          </section>
+
+          <section class="reader-section" id="reader-sources-section" hidden>
+            <h3>Sources &amp; Further Reading</h3>
+            <ul class="sources-list" id="reader-sources"></ul>
+          </section>
+
+          <section class="reader-section" id="reader-related-section" hidden>
+            <h3>Connected Threads</h3>
+            <div class="related-grid" id="reader-related"></div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

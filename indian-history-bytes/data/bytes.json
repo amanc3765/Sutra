@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "siteTitle": "Sutra",
+    "subtitle": "Everyday India, Traced Back in Time",
+    "description": "Short historical bytes explaining why everyday Indian rituals, food, clothes, music, health habits, and technology are the way they are today.",
+    "periods": [
+      {
+        "id": "ancient",
+        "label": "Ancient",
+        "span": "~3300 BCE – 600 CE",
+        "accent": "#D49A52",
+        "summary": "Indus Valley cities, Vedic traditions, classical empires, and foundational sciences."
+      },
+      {
+        "id": "medieval",
+        "label": "Medieval",
+        "span": "600 – 1750 CE",
+        "accent": "#C86442",
+        "summary": "Regional kingdoms, Bhakti movements, Indo-Persian court arts, and global trade."
+      },
+      {
+        "id": "modern",
+        "label": "Modern",
+        "span": "1750 – 1947",
+        "accent": "#7EA394",
+        "summary": "Colonial encounters, railways, social reform movements, and the freedom struggle."
+      },
+      {
+        "id": "post-modern",
+        "label": "Post-Modern",
+        "span": "1947 – Present",
+        "accent": "#B38A9E",
+        "summary": "Independent India, agricultural transformation, pop culture, and digital public infrastructure."
+      }
+    ],
+    "themes": [
+      "Rituals",
+      "Food",
+      "Clothes",
+      "Music",
+      "Health",
+      "Science"
+    ]
+  },
+  "bytes": [
+    {
+      "id": "vedic-wedding-fire",
+      "hook": "Why do couples walk around fire at Indian weddings?",
+      "title": "Walking Around Fire: Agni as Witness",
+      "period": "ancient",
+      "subEra": "Vedic Age",
+      "dateLabel": "~1500 – 500 BCE",
+      "theme": "Rituals",
+      "cultureTags": ["Vedic", "Sanskrit Tradition", "Pan-Indian"],
+      "image": "images/vedic-wedding-fire.jpg",
+      "imageAlt": "A glowing Vedic sacred fire in a carved hearth surrounded by marigold petals and brass lamps as a wedding couple circles it",
+      "today": "At Hindu weddings across India, the bride and groom circle a sacred fire (pheras) and take seven steps together (Saptapadi) before the marriage is considered complete.",
+      "shortByte": "In the Rigvedic worldview, Agni (fire) was the first deity invoked in hymns — the messenger bridging human vows and the cosmic order, and the supreme witness (Agni Sakshi) whose light leaves nothing hidden.",
+      "moreInfo": [
+        "In early Vedic society, fire was not merely symbolic; it was the center of the household. The Grihya Sutras (~800–300 BCE), manuals of domestic ritual, describe how a newlywed couple kindled their own domestic hearth (grihyagni) at the wedding and tended it together for life — symbolizing shared hospitality, sustenance, and moral duty.",
+        "During the Saptapadi (literally 'seven steps'), each step binds the couple to a concrete pillar of partnership: nourishment, strength, prosperity, mutual harmony, family, health, and lifelong friendship (sakha — 'with seven steps, we have become friends').",
+        "This 3,000-year-old Vedic convention still carries legal force today: Section 7(2) of India's Hindu Marriage Act (1955) explicitly states that where Saptapadi is part of the rite, the marriage becomes legally complete and binding on the seventh step."
+      ],
+      "keyTerms": [
+        { "term": "Agni Sakshi", "meaning": "With fire as the eternal, all-seeing witness." },
+        { "term": "Saptapadi", "meaning": "The seven ceremonial steps sealing marital friendship." },
+        { "term": "Grihya Sutras", "meaning": "Ancient Vedic manuals codifying household rites." }
+      ],
+      "sources": [
+        "Rigveda (Mandala 10, Hymn 85 — Surya's Wedding Hymn)",
+        "Ashvalayana Grihya Sutra (c. 5th–4th century BCE)",
+        "The Hindu Marriage Act, 1955 (Section 7)"
+      ],
+      "relatedIds": ["turmeric-haldi-milk", "sari-unstitched-drape"]
+    },
+    {
+      "id": "turmeric-haldi-milk",
+      "hook": "Why do Indian households reach for turmeric milk at the first sign of a cold?",
+      "title": "Golden Milk & the Ayurvedic Spice Chest",
+      "period": "ancient",
+      "subEra": "Early Classical & Ayurvedic Era",
+      "dateLabel": "~600 BCE – 200 CE",
+      "theme": "Health",
+      "cultureTags": ["Ayurveda", "Domestic Medicine", "Pan-Indian"],
+      "image": "images/turmeric-haldi-milk.jpg",
+      "imageAlt": "A brass cup of steaming golden turmeric milk on dark stone beside fresh turmeric roots and black peppercorns",
+      "today": "Long before cafés rebranded it as a 'turmeric latte,' warm milk stirred with turmeric and cracked black pepper (haldi doodh) was India's universal kitchen remedy for colds, bruises, and sore throats.",
+      "shortByte": "Classical Ayurvedic treatises like the Charaka Samhita and Sushruta Samhita classified haridra (turmeric) as a foundational healing herb — and systematically paired it with warm fats (milk or ghee) and pepper to unlock its effects.",
+      "moreInfo": [
+        "Residue analysis on ancient pottery from Harappan sites in northern India shows turmeric (Curcuma longa) was being cooked alongside ginger and garlic over 4,000 years ago. Ayurveda later organized this kitchen empiricism into formal pharmacology.",
+        "Modern biochemistry revealed a striking rationale behind the traditional recipe: curcumin, turmeric's active anti-inflammatory compound, is fat-soluble and poorly absorbed in plain water. Dissolving it in warm milk or ghee and adding black pepper (whose piperine slows liver breakdown of curcumin) multiplies absorption dramatically.",
+        "This fusion of food and medicine (ahara as oushadha) is why the everyday Indian spice box (masala dabba) doubles as a first-aid kit: cloves for toothaches, ajwain for digestion, ginger for nausea, and turmeric for recovery."
+      ],
+      "keyTerms": [
+        { "term": "Haridra", "meaning": "Sanskrit name for turmeric, praised for purifying and soothing properties." },
+        { "term": "Charaka Samhita", "meaning": "Foundational Ayurvedic text on internal medicine (~2nd century BCE – 2nd century CE)." },
+        { "term": "Anupana", "meaning": "The carrier substance (like warm milk or honey) that helps deliver a herb." }
+      ],
+      "sources": [
+        "Charaka Samhita & Sushruta Samhita (Classical Ayurvedic Compendia)",
+        "Farooqi et al., Harappan culinary starch-grain residue studies (Farmana, Haryana)"
+      ],
+      "relatedIds": ["vedic-wedding-fire", "chai-tea-culture"]
+    },
+    {
+      "id": "zero-decimal-place-value",
+      "hook": "Why can we multiply big numbers in seconds — when Roman numerals make XLIV × XVII painful?",
+      "title": "Zero & the Place-Value Revolution",
+      "period": "ancient",
+      "subEra": "Gupta & Post-Gupta Classical Age",
+      "dateLabel": "~5th – 7th Century CE",
+      "theme": "Science",
+      "cultureTags": ["Classical Sanskrit", "Indian Astronomy", "Global Exchange"],
+      "image": "images/zero-decimal-place-value.jpg",
+      "imageAlt": "Carved sandstone tablets, a brass celestial armillary ring, and a luminous golden circular void against a dark starry sky",
+      "today": "Every price tag, bank ledger, and computer architecture rests on ten digits (0–9) whose meaning shifts purely by position.",
+      "shortByte": "Indian astronomers and mathematicians — notably Aryabhata (499 CE) and Brahmagupta (628 CE) — perfected decimal place value and elevated zero (shunya) from an empty gap into a true number with explicit arithmetic rules.",
+      "moreInfo": [
+        "Earlier civilizations like the Babylonians used placeholder symbols in base-60, but lacked a fully operational zero in base-10 arithmetic. Indian thinkers linked the philosophical idea of shunya (emptiness or void) with positional notation, letting any number — no matter how astronomical — be written with just ten symbols.",
+        "In 628 CE, Brahmagupta's Brahmasphutasiddhanta laid down systematic rules for zero and negative numbers (which he called 'debts' alongside positive 'fortunes'): subtracting a number from itself yields zero, and adding zero leaves a number unchanged.",
+        "Carried to 8th- and 9th-century Baghdad, Indian treatises inspired Persian polymath Al-Khwarizmi (whose name gave us 'algorithm'). Centuries later, Italian merchant Leonardo Fibonacci introduced these 'Indian figures' to Europe in 1202 — where they became popularly known as 'Arabic numerals.'"
+      ],
+      "keyTerms": [
+        { "term": "Shunya", "meaning": "Sanskrit for void/zero — borrowed into Arabic as sifr, giving English 'cipher' and 'zero'." },
+        { "term": "Brahmasphutasiddhanta", "meaning": "Brahmagupta's 628 CE treatise formalizing zero and negative numbers." },
+        { "term": "Gwalior Inscription", "meaning": "876 CE stone inscription preserving one of the earliest engraved circular zeros." }
+      ],
+      "sources": [
+        "Aryabhata, Aryabhatiya (499 CE)",
+        "Brahmagupta, Brahmasphutasiddhanta (628 CE)",
+        "Kim Plofker, Mathematics in India (Princeton University Press, 2009)"
+      ],
+      "relatedIds": ["indian-standard-time", "upi-digital-payments"]
+    },
+    {
+      "id": "sari-unstitched-drape",
+      "hook": "Why is the traditional Indian sari a single 6-yard unstitched cloth instead of a tailored dress?",
+      "title": "The Genius of the Unstitched Drape",
+      "period": "ancient",
+      "subEra": "Indus Valley to Mauryan Era",
+      "dateLabel": "~2500 – 200 BCE",
+      "theme": "Clothes",
+      "cultureTags": ["Indus Valley", "Handloom Heritage", "Pan-Indian"],
+      "image": "images/sari-unstitched-drape.jpg",
+      "imageAlt": "Luminous terracotta and antique-gold handwoven fabric flowing gracefully from a traditional wooden loom shuttle",
+      "today": "Across India, over a hundred regional draping styles of the sari — from everyday cotton drapes to heirloom silks — remain central to work, worship, and celebration.",
+      "shortByte": "Tropical climate, rectangular handloom engineering, and early cultural ideals around uncut cloth favored wrapped garments (antariya and uttariya) that offered breathability, zero fabric waste, and infinite adjustability.",
+      "moreInfo": [
+        "Archaeological finds from the Indus Valley (c. 2500 BCE) reveal cotton spinning and weaving alongside terracotta figurines wearing draped wraps. Later stone reliefs at Bharhut, Sanchi, and Mathura depict both men and women in unstitched lower wraps (dhoti/antariya) and upper shawls (uttariya).",
+        "An uncut length of woven cloth directly off a handloom required no needles or tailoring waste, stayed cool in humid heat, and adapted seamlessly through pregnancy, weight changes, or demanding labor — tucked between the legs (kachcha style) for riding or fieldwork, or pleated freely for courtly elegance.",
+        "Tailored garments (stitched tunics, trousers, and blouses) spread widely in later centuries through Central Asian, Indo-Persian, and colonial contact. In the late 19th century, Bengali reformer Jnanadanandini Devi popularized pairing the draped sari with a fitted blouse and petticoat — shaping the modern pan-Indian silhouette."
+      ],
+      "keyTerms": [
+        { "term": "Antariya", "meaning": "Ancient unstitched lower garment wrapped around the waist and legs." },
+        { "term": "Sati / Shatika", "meaning": "Early Sanskrit and Pali roots meaning 'strip of cloth,' ancestor of the word 'sari'." },
+        { "term": "Kachcha Drape", "meaning": "Trouser-like pleating between the legs still seen in Maharashtra's Nauvari sari." }
+      ],
+      "sources": [
+        "Rta Kapur Chishti, Saris of India: Tradition and Beyond",
+        "Bharhut & Sanchi stupa sculptural reliefs (2nd–1st century BCE)"
+      ],
+      "relatedIds": ["vedic-wedding-fire", "biryani-spiced-rice"]
+    },
+    {
+      "id": "biryani-spiced-rice",
+      "hook": "Why does Indian biryani change completely from Hyderabad's fiery pot to Kolkata's golden potato?",
+      "title": "How Royal Kitchens & Exile Shaped Biryani",
+      "period": "medieval",
+      "subEra": "Mughal & Nawabi Courts",
+      "dateLabel": "16th – 19th Century CE",
+      "theme": "Food",
+      "cultureTags": ["Indo-Persian", "Deccan", "Awadhi", "Regional Culinary"],
+      "image": "images/biryani-spiced-rice.jpg",
+      "imageAlt": "A sealed copper handi pot over embers with fragrant steam rising beside saffron strands, cardamom, and spiced rice",
+      "today": "Biryani is India's most-ordered dish, yet every region fiercely defends a totally different version — delicate and floral in Lucknow, spicy and raw-marinated in Hyderabad, and famously served with a spiced potato in Kolkata.",
+      "shortByte": "Biryani was born where Persian slow-cooked pilaf techniques met indigenous South Asian spiced rice dishes, then branched into regional icons as Mughal court chefs dispersed to the Deccan, Awadh, and Bengal.",
+      "moreInfo": [
+        "Spiced meat-and-rice dishes existed in South India as early as the Sangam era (such as oon soru, cooked with ghee, pepper, turmeric, and coriander for soldiers). When Persianate courts introduced aromatic pilaf and dum pukht (steam-cooking in a dough-sealed pot), the two traditions fused into royal biryani — from the Persian birian ('fried before cooking').",
+        "As central Mughal power fractured in the 18th century, master royal chefs (khansamas) moved to prosperous regional courts. In Hyderabad under the Nizams, Persian technique absorbed fiery Deccan chillies, tamarind, and raw-marinated meat (kachchi yakhni); in Lucknow under the Nawabs of Awadh, chefs prized subtlety with rosewater, kewra, and saffron.",
+        "Kolkata biryani's signature potato has a famously human origin: when the British annexed Awadh in 1856 and exiled Nawab Wajid Ali Shah to Calcutta on a curtailed stipend, his royal cooks reportedly stretched meat with then-novel New World potatoes — turning thrift into Bengal's proudest culinary hallmark."
+      ],
+      "keyTerms": [
+        { "term": "Dum Pukht", "meaning": "Slow-steaming food inside a heavy pot sealed with dough so aromas cannot escape." },
+        { "term": "Khansama", "meaning": "Master chef and steward of Mughal and Nawabi royal kitchens." },
+        { "term": "Oon Soru", "meaning": "Early Tamil spiced rice-and-meat dish recorded in Sangam literature (~2nd century CE)." }
+      ],
+      "sources": [
+        "Salma Husain, The Emperor's Table: The Art of Mughal Cuisine",
+        "Lizzie Collingham, Curry: A Tale of Cooks and Conquerors"
+      ],
+      "relatedIds": ["hindustani-carnatic-music", "chai-tea-culture"]
+    },
+    {
+      "id": "hindustani-carnatic-music",
+      "hook": "Why does India have two separate classical music systems — Hindustani in the north and Carnatic in the south?",
+      "title": "One Musical Root, Two Great Rivers",
+      "period": "medieval",
+      "subEra": "Delhi Sultanate & Vijayanagara Era",
+      "dateLabel": "13th – 16th Century CE",
+      "theme": "Music",
+      "cultureTags": ["Indo-Persian", "Dravidian / South Indian", "Bhakti Movement"],
+      "image": "images/hindustani-carnatic-music.jpg",
+      "imageAlt": "A carved sitar and tabla beside a classical South Indian veena and brass temple lamp linked by subtle golden acoustic arcs",
+      "today": "Listen to a midnight sitar recital in Delhi and a vocal concert in Chennai: both rely on raga (melodic framework) and tala (rhythm), yet feel worlds apart in instruments, phrasing, and structure.",
+      "shortByte": "Until roughly the 13th century, Indian art music shared one theoretical foundation — before branching as North Indian courts absorbed Persian and Central Asian aesthetics while South India deepened its temple and Bhakti devotional traditions.",
+      "moreInfo": [
+        "Early musicological treatises like Bharata's Natyashastra (~200 BCE–200 CE) and Sarngadeva's 13th-century Sangita Ratnakara were honored across the entire subcontinent as a shared musical grammar.",
+        "From the 13th century onward, political and cultural geography shaped two distinct paths. In North India, Sultanate and Mughal courts — home to innovators like Amir Khusrau and Emperor Akbar's legendary court singer Tansen — nurtured long, unhurried solo improvisation (khayal, dhrupad) and court instruments such as the sitar, sarod, and tabla.",
+        "Meanwhile, in South India, the Vijayanagara and Thanjavur courts paired with the Bhakti movement to build a composition-centered tradition. Purandara Dasa (1484–1564) codified foundational teaching exercises still practiced by every beginner today, and the 18th-century 'Trinity' (Tyagaraja, Muthuswami Dikshitar, Syama Sastri) created thousands of intricate vocal kritis."
+      ],
+      "keyTerms": [
+        { "term": "Raga", "meaning": "A melodic framework with characteristic phrases, moods, and often specific times of day." },
+        { "term": "Sangita Ratnakara", "meaning": "13th-century treatise bridging ancient theory and both modern classical systems." },
+        { "term": "Gharana / Bani", "meaning": "Lineages of stylistic mastery passed down through teacher-student traditions." }
+      ],
+      "sources": [
+        "Sarngadeva, Sangita Ratnakara (13th century CE)",
+        "Bonnie C. Wade, Music in India: The Classical Traditions"
+      ],
+      "relatedIds": ["biryani-spiced-rice", "sari-unstitched-drape"]
+    },
+    {
+      "id": "chai-tea-culture",
+      "hook": "Why is India obsessed with milky masala chai — when barely anyone in India drank tea 150 years ago?",
+      "title": "How Colonial Marketing Met the Spice Box",
+      "period": "modern",
+      "subEra": "British Colonial Era",
+      "dateLabel": "1830s – 1940s",
+      "theme": "Food",
+      "cultureTags": ["Colonial Era", "Railway Culture", "Pan-Indian"],
+      "image": "images/chai-tea-culture.jpg",
+      "imageAlt": "A steaming clay kulhad cup of amber spiced chai on a wooden railway bench with ginger, cardamom, and a misty steam locomotive behind",
+      "today": "Roadside tapris, train platforms, and living rooms across India run on boiled milk tea infused with ginger and cardamom — a habit so universal it feels thousands of years old.",
+      "shortByte": "Tea was industrialized in Assam by the British in the 1830s to break China's monopoly; when export sales faltered in the early 1900s, aggressive railway-station marketing pushed tea to Indians — who reinvented it with milk, sugar, and warming spices.",
+      "moreInfo": [
+        "Indigenous Singpho and Khamti communities in Assam had brewed wild tea leaves for centuries as a medicinal or fermented drink, but outside the northeast, tea was virtually unknown in 18th-century Indian homes.",
+        "When global surpluses hit British-owned plantations in the early 20th century, the Indian Tea Association launched massive domestic campaigns — setting up free stalls at factories, mines, and railway junctions with English brewing instructions (steep leaves in hot water, add a dash of milk).",
+        "Local Indian vendors (chaiwalas) realized that inexpensive broken 'CTC' tea dust tasted far better — and stretched further — when boiled directly in milk and water with jaggery or sugar plus familiar Ayurvedic warming spices like ginger, green cardamom, cinnamon, and cloves. Even Gandhi initially criticized tea as a colonial habit, yet the street-corner reinvention stuck permanently."
+      ],
+      "keyTerms": [
+        { "term": "CTC Tea", "meaning": "'Crush, Tear, Curl' processing (1930s) producing strong, affordable granules ideal for boiled milk tea." },
+        { "term": "Kulhad", "meaning": "Single-use unglazed clay cup whose earthy aroma became inseparable from Indian railway chai." },
+        { "term": "Indian Tea Association", "meaning": "Planters' syndicate whose early-1900s ad blitz created India's mass domestic tea market." }
+      ],
+      "sources": [
+        "Philip Lutgendorf, 'Making Tea in India: Chai, Capitalism, Culture' (Thesis Eleven, 2012)",
+        "Erika Rappaport, A Thirst for Empire: How Tea Shaped the Modern World"
+      ],
+      "relatedIds": ["turmeric-haldi-milk", "indian-standard-time", "biryani-spiced-rice"]
+    },
+    {
+      "id": "indian-standard-time",
+      "hook": "Why is Indian Standard Time (IST) UTC+5:30 — an unusual half-hour offset?",
+      "title": "Why India's Clock Sits on a Half-Hour",
+      "period": "modern",
+      "subEra": "British Raj & Railway Standardization",
+      "dateLabel": "1906",
+      "theme": "Science",
+      "cultureTags": ["Colonial Era", "Railway Culture", "Geography"],
+      "image": "images/indian-standard-time.jpg",
+      "imageAlt": "A vintage brass railway pocket watch and antique meridian globe with a golden longitudinal line crossing India",
+      "today": "Whenever Indians schedule an international call with Europe or the US, everyone pauses for half-hour math because the entire country runs on UTC+5:30.",
+      "shortByte": "Before 1906, major Indian cities kept separate clocks — Bombay Time, Calcutta Time, and Madras Time — causing railway chaos. Selecting longitude 82.5°E (near Mirzapur, UP) centered the subcontinent geographically, landing cleanly at +5 hours 30 minutes ahead of Greenwich.",
+      "moreInfo": [
+        "In the 19th century, each British presidency ran on its own solar noon: Calcutta sat 24 minutes ahead of Madras, and Bombay sat nearly 30 minutes behind. Telegraph lines and expanding trunk railways needed a unified timetable, initially adopting Madras Time (UTC+5:21).",
+        "When the global Greenwich meridian system took hold, planners picked 82.5°E — passing near Mirzapur and Prayagraj — because 82.5° divided by 15° per hour equals exactly 5.5 hours. Bombay residents protested passionately against losing local sunset hours, and 'Bombay Time' survived unofficially on public clocks until 1955.",
+        "Because India stretches nearly 3,000 kilometers east to west (nearly two hours of actual sunlight difference), Assam's tea estates still informally observe 'Bagan Time' (one hour ahead of IST) so workers can use early northeastern daylight."
+      ],
+      "keyTerms": [
+        { "term": "82.5°E Meridian", "meaning": "The central reference longitude passing near Mirzapur, Uttar Pradesh, defining IST." },
+        { "term": "Bagan Time", "meaning": "Informal UTC+6:30 schedule still used in Assam's tea gardens to match early sunrises." },
+        { "term": "Bombay Time", "meaning": "UTC+4:51 local time defended by Mumbai citizens for decades after IST was introduced." }
+      ],
+      "sources": [
+        "Imperial Gazetteer of India & Government of India Standard Time notification (1905–1906)",
+        "National Physical Laboratory of India (CSIR-NPL) Timekeeping Archives"
+      ],
+      "relatedIds": ["chai-tea-culture", "zero-decimal-place-value"]
+    },
+    {
+      "id": "green-revolution-millets",
+      "hook": "Why are everyday Indian plates dominated by wheat and rice — when millets fed India for millennia?",
+      "title": "How the Green Revolution Reshaped the Indian Plate",
+      "period": "post-modern",
+      "subEra": "Green Revolution Era",
+      "dateLabel": "1960s – 1970s",
+      "theme": "Food",
+      "cultureTags": ["Post-Independence", "Agriculture", "Health"],
+      "image": "images/green-revolution-millets.jpg",
+      "imageAlt": "Botanical museum-style dark still life contrasting stalks of heritage pearl and finger millet with modern golden wheat and rice panicles",
+      "today": "Across most Indian cities, daily meals revolve around wheat rotis and polished white rice — while millets like ragi, jowar, and bajra are only now making a comeback as 'superfoods.'",
+      "shortByte": "Facing severe food shortages and dependence on imported grain in the mid-1960s, India launched the Green Revolution — pouring irrigation, subsidies, and high-yielding dwarf varieties into wheat and rice, which averted famine while quietly displacing traditional rain-fed millets.",
+      "moreInfo": [
+        "For thousands of years, hardy native grains — pearl millet (bajra), sorghum (jowar), finger millet (ragi), and foxtail millet (kangni) — formed the caloric backbone of dryland India, celebrated from Vedic hymns to Sangam poetry.",
+        "After consecutive droughts in 1965–66 left India reliant on US PL-480 food aid ('ship-to-mouth' survival), agricultural scientists led by M. S. Swaminathan collaborated with Norman Borlaug to introduce high-yielding semi-dwarf Mexican wheat and IR8 rice across Punjab, Haryana, and western Uttar Pradesh.",
+        "Within a decade, India achieved grain self-sufficiency — an extraordinary triumph against famine. However, because government procurement (MSP) and the Public Distribution System (ration shops) overwhelmingly favored wheat and rice, millets gradually disappeared from urban kitchens and came to be unfairly stigmatized as 'coarse grains' — a trend India is actively reversing today for climate resilience and nutrition."
+      ],
+      "keyTerms": [
+        { "term": "High-Yielding Varieties (HYV)", "meaning": "Semi-dwarf wheat and rice strains engineered to hold heavier grain heads without toppling." },
+        { "term": "PDS & MSP", "meaning": "Public Distribution System and Minimum Support Price policies that scaled wheat and rice nationwide." },
+        { "term": "Shree Anna", "meaning": "Contemporary revival framing for India's traditional nutrient-dense millets." }
+      ],
+      "sources": [
+        "M. S. Swaminathan, 50 Years of Green Revolution: An Anthology of Research Papers",
+        "Food and Agriculture Organization (FAO) — International Year of Millets (2023) India Profile"
+      ],
+      "relatedIds": ["turmeric-haldi-milk", "biryani-spiced-rice", "upi-digital-payments"]
+    },
+    {
+      "id": "upi-digital-payments",
+      "hook": "Why can you pay ₹10 for coriander at an Indian street cart with a 2-second QR scan and zero fee?",
+      "title": "UPI & the Digital Public Infrastructure Leap",
+      "period": "post-modern",
+      "subEra": "Digital India Era",
+      "dateLabel": "2009 – Present",
+      "theme": "Science",
+      "cultureTags": ["Post-Independence", "Public Infrastructure", "Pan-Indian"],
+      "image": "images/upi-digital-payments.jpg",
+      "imageAlt": "A glowing lantern-lit Indian street vegetable cart with coriander, marigolds, a minimalist light-pattern QR stand, and a smartphone",
+      "today": "From rural tea stalls to metro gates, instant phone-to-bank QR scans handle billions of micro-payments every month — leapfrogging credit cards entirely.",
+      "shortByte": "Instead of relying on closed private card networks charging 2–3% merchant fees, India engineered payments as open public infrastructure — stacking Aadhaar digital ID, mass bank accounts, and the interoperable UPI protocol into a free national rail.",
+      "moreInfo": [
+        "Well into the 2000s, hundreds of millions of Indians lacked formal identity documents or bank accounts, and card machines were far too expensive for small street vendors selling ₹10–₹50 items.",
+        "Over a decade, policymakers and engineers built what became known as the 'India Stack': Aadhaar (biometric digital ID, 2009), the Jan Dhan financial inclusion drive (opening hundreds of millions of zero-balance bank accounts from 2014), and the Unified Payments Interface (UPI, launched in 2016 by NPCI under RBI oversight).",
+        "Because UPI is an open protocol — any app can talk to any bank instantaneously at zero merchant fee — it rode the wave of ultra-cheap 4G mobile data after 2016 and the cash crunch of demonetization to transform everyday commerce. Today, countries across Asia, Europe, and Africa study UPI as a blueprint for Digital Public Infrastructure."
+      ],
+      "keyTerms": [
+        { "term": "UPI", "meaning": "Unified Payments Interface — real-time, interoperable bank-to-bank payment rail launched in 2016." },
+        { "term": "DPI", "meaning": "Digital Public Infrastructure — open, population-scale protocols run as public utilities rather than closed monopolies." },
+        { "term": "NPCI", "meaning": "National Payments Corporation of India, the non-profit umbrella organization operating UPI." }
+      ],
+      "sources": [
+        "Bank for International Settlements (BIS) Paper No. 106 — 'The design of digital financial infrastructure: lessons from India' (2019)",
+        "National Payments Corporation of India (NPCI) UPI Product Statistics"
+      ],
+      "relatedIds": ["zero-decimal-place-value", "indian-standard-time", "green-revolution-millets"]
+    }
+  ]
+}
