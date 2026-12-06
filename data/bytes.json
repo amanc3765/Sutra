@@ -41,7 +41,13 @@
       "Buddhism & Jainism",
       "Mauryan",
       "Ashoka",
-      "Gupta"
+      "Gupta",
+      "Chola",
+      "Rajput",
+      "Sultanate",
+      "Mughal",
+      "Sikh",
+      "Maratha"
     ],
     "themes": [
       "Culture",
@@ -260,6 +266,87 @@
       "subPeriod": "Gupta",
       "theme": "Science",
       "dateLabel": "~4th – 5th c. CE"
+    },
+    {
+      "id": "advent-of-islam-in-india",
+      "question": "How did Islam first arrive in India—by invasion or by sea?",
+      "explanation": "Centuries before overland armies or the Delhi Sultanate (1206 CE), Islam reached India peacefully by sea. From the seventh century CE, Arab spice traders settled along Kerala’s Malabar coast and Gujarat, intermarrying and building mosques. Later medieval rulers, migrants, and Sufi mystics spread Islam inland across northern India.",
+      "period": "medieval",
+      "subPeriod": "Sultanate",
+      "theme": "Religion",
+      "dateLabel": "~7th – 16th c. CE"
+    },
+    {
+      "id": "chola-influence-southeast-asia",
+      "question": "Why do Southeast Asian temples and languages carry deep Tamil Chola echoes?",
+      "explanation": "Between the ninth and thirteenth centuries, Tamil Nadu’s Chola dynasty built a mighty navy, raiding Srivijaya in 1025 CE to safeguard trade. Alongside South Indian merchant guilds, Chola voyages strengthened Hindu-Buddhist temple culture, bronze art, Tamil and Sanskrit loanwords, and Indic scripts across Indonesia, Malaysia, and Thailand.",
+      "period": "medieval",
+      "subPeriod": "Chola",
+      "theme": "Language",
+      "dateLabel": "~9th – 13th c. CE"
+    },
+    {
+      "id": "ramayana-in-southeast-asia",
+      "question": "Why are Thai kings titled “Rama” and Bali stages packed with Ramayana dances?",
+      "explanation": "Carried peacefully by Indian merchants, sailors, scholars, and kingdoms like the Pallavas and Cholas—never colonial armies—the Ramayana took root across Southeast Asia. Local cultures reshaped it into Thailand’s Ramakien (and old capital Ayutthaya), Cambodia’s Reamker, and Indonesian dance-dramas, turning an Indian epic into shared Asian heritage.",
+      "period": "medieval",
+      "subPeriod": "Chola",
+      "theme": "Culture",
+      "dateLabel": "~1st – 13th c. CE"
+    },
+    {
+      "id": "rajput-culture-origin",
+      "question": "Where did Rajput culture—hill forts, turbans, and warrior clans—come from?",
+      "explanation": "Between the sixth and twelfth centuries, “Rajput” (Sanskrit rajaputra, “king’s son”) emerged across western and northern India. Diverse local ruling clans and assimilated groups forged a shared martial code celebrating land, lineage, bardic poetry, and honour—leaving Rajasthan’s iconic hill forts, palaces, turbans, and wedding customs.",
+      "period": "medieval",
+      "subPeriod": "Rajput",
+      "theme": "Culture",
+      "dateLabel": "~6th – 12th c. CE"
+    },
+    {
+      "id": "purdah-system-origin",
+      "question": "Why is the ghoonghat or purdah common in North India—did it start in India?",
+      "explanation": "Literally meaning “curtain” in Persian, purdah originated outside India among ancient Persian elites before entering medieval Islamic courts. While early India had limited royal seclusion, widespread veiling spread across North India under Sultanate and Mughal courts—adopted by many upper-caste households, yet staying rare in the south.",
+      "period": "medieval",
+      "subPeriod": "Sultanate",
+      "theme": "Clothing",
+      "dateLabel": "~12th – 17th c. CE"
+    },
+    {
+      "id": "sikhism-origin",
+      "question": "How did Sikhism begin—and why do gurdwaras serve free langar to everyone?",
+      "explanation": "Founded in late fifteenth-century Punjab by Guru Nanak, Sikhism arose amid rigid caste barriers and Hindu–Muslim divides. Teaching devotion to one God, honest work, and equality, it pioneered langar—free communal meals without hierarchy. In 1699, Guru Gobind Singh created the Khalsa, shaping Sikhism’s distinct identity.",
+      "period": "medieval",
+      "subPeriod": "Sikh",
+      "theme": "Religion",
+      "dateLabel": "~1469 – 1708 CE"
+    },
+    {
+      "id": "taj-mahal-mughal-architecture",
+      "question": "Why is the Taj Mahal both a Mughal icon and uniquely Indian?",
+      "explanation": "One of the New Seven Wonders of the World, the Taj Mahal (1632–1653) was built by Shah Jahan for Mumtaz Mahal in Agra. It fused Persian symmetry, gardens, arches, and calligraphy with Indian Makrana marble, chhatri pavilions, and lotus finials—defining Indo-Islamic architecture seen across India today.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Culture",
+      "dateLabel": "1632 – 1653 CE"
+    },
+    {
+      "id": "mughal-influence-indian-cuisine",
+      "question": "How did Mughal kitchens reshape everyday Indian restaurant and wedding food?",
+      "explanation": "Wedding staples like biryani, korma, kebabs, naan, samosas, and rich halwas carry medieval Persian and Central Asian roots. Mughal royal kitchens blended saffron, nuts, dried fruits, cream, rosewater, and slow dum cooking with Indian spices, rice, and ghee—creating the layered Mughlai flavours dominating menus today.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Food",
+      "dateLabel": "~16th – 18th c. CE"
+    },
+    {
+      "id": "maratha-culture-origin",
+      "question": "How did Chhatrapati Shivaji transform Deccan hill forts into Maratha pride?",
+      "explanation": "In seventeenth-century Maharashtra, Chhatrapati Shivaji united peasant-warriors and Sahyadri hill forts against Mughal dominance using swift guerrilla tactics (ganimi kava). Founding a coastal navy and promoting Marathi administration, he sparked lasting pride in local language and self-rule—powering an eighteenth-century confederacy spanning much of India.",
+      "period": "medieval",
+      "subPeriod": "Maratha",
+      "theme": "Politics",
+      "dateLabel": "~17th – 18th c. CE"
     }
   ]
 }
