@@ -330,6 +330,60 @@
       "dateLabel": "~16th – 18th c. CE"
     },
     {
+      "id": "taj-mahal-global-symbol",
+      "question": "Why is the Taj Mahal one of the most recognisable symbols of India?",
+      "explanation": "One of the first monuments many foreigners associate with India is the Taj Mahal. Built by Mughal emperor Shah Jahan in memory of his wife Mumtaz Mahal, this 17th-century mausoleum is celebrated for its white marble, symmetrical architecture and intricate craftsmanship. Today, it is a UNESCO World Heritage Site and one of the New7Wonders of the World, attracting visitors from across the globe. Beyond being a monument to love, the Taj Mahal has become an important part of India's global identity, cultural heritage and tourism.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Culture",
+      "dateLabel": "1632 – 1653 CE"
+    },
+    {
+      "id": "mughal-restaurant-menus",
+      "question": "Why does Mughal-era food still dominate so many Indian restaurant menus?",
+      "explanation": "Think of the food you order at a restaurant: biryani, kebabs, korma, pulao or rich aromatic gravies. Many dishes associated with Mughlai cuisine reflect centuries of interaction between Persian, Central Asian and Indian cooking traditions. Mughal royal kitchens patronised elaborate preparations, combining local ingredients with techniques and flavours from different regions. These dishes later spread through regional courts, professional cooks and local communities, evolving into distinct cuisines such as Awadhi and Hyderabadi. The Mughals did not invent every dish associated with their name, but their kitchens helped shape a culinary tradition that remains popular across India.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Food",
+      "dateLabel": "~16th – 18th c. CE"
+    },
+    {
+      "id": "mughal-charbagh-gardens",
+      "question": "Why do historic Indian gardens have symmetrical layouts and flowing water channels?",
+      "explanation": "Have you noticed the gardens surrounding monuments such as Humayun's Tomb? Many follow a design called charbagh, in which pathways and water channels divide a garden into four sections. The Mughals adapted this Persian garden tradition to the Indian landscape. Water, greenery and geometric symmetry were used to create an image of paradise. The design became a defining feature of Mughal gardens and influenced later garden planning. Even today, visitors experience this historical landscape design at several heritage sites across India.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Culture",
+      "dateLabel": "~16th – 17th c. CE"
+    },
+    {
+      "id": "mughal-miniature-paintings",
+      "question": "How did Mughal emperors influence the paintings we see in museums today?",
+      "explanation": "The detailed miniature paintings displayed in Indian museums owe much to the artistic workshops patronised by Mughal emperors. These paintings depict royal courts, battles, hunting scenes, portraits, animals and everyday life. Mughal artists combined Persian painting techniques with Indian artistic traditions, creating a distinctive style. This influence spread to regional courts, including those in Rajasthan and the Himalayan foothills, where artists adapted Mughal techniques to their own subjects and aesthetics. These paintings are more than decoration: they are visual records of India's cultural history.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Culture",
+      "dateLabel": "~16th – 18th c. CE"
+    },
+    {
+      "id": "mughal-hindustani-music",
+      "question": "How did Mughal courts shape Hindustani classical music?",
+      "explanation": "The Mughal courts became important centres of musical patronage. Emperor Akbar's court is famously associated with Tansen, one of the most celebrated musicians in Indian history. Musicians from different regions and traditions performed at royal courts, while rulers and nobles supported compositions, performances and musical scholarship. This patronage helped shape the development of Hindustani classical music. The tradition has much older roots, but its evolution was influenced by centuries of interaction between Indian and Persianate musical cultures.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Culture",
+      "dateLabel": "~16th – 18th c. CE"
+    },
+    {
+      "id": "mughal-architectural-details",
+      "question": "Why do so many Indian buildings feature domes, arches, balconies and intricate stone screens?",
+      "explanation": "Look beyond the Taj Mahal and notice the architectural details in forts, tombs, palaces and historic public buildings across India. Mughal architecture brought together Persian and Central Asian influences with existing Indian building traditions and craftsmanship. Domes, grand gateways, symmetrical layouts, decorative balconies, carved stone screens and intricate floral patterns became prominent features. Regional rulers adopted and adapted these styles, allowing Mughal architectural ideas to travel beyond imperial buildings. The result was not a foreign style simply transplanted into India, but a distinctive architectural tradition shaped by cultural exchange.",
+      "period": "medieval",
+      "subPeriod": "Mughal",
+      "theme": "Culture",
+      "dateLabel": "~16th – 18th c. CE"
+    },
+    {
       "id": "maratha-culture-origin",
       "question": "How did Shivaji and the Marathas transform the political landscape of India?",
       "explanation": "In the seventeenth century, Shivaji built a kingdom in the Deccan using hill forts, mobile forces and a strong regional administration. His coronation in 1674 established a powerful symbol of Maratha sovereignty. After his death, the Marathas expanded into a major political force, challenging Mughal authority and reshaping the balance of power in India.",
