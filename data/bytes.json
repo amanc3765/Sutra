@@ -2,7 +2,7 @@
   "meta": {
     "siteTitle": "Sutra",
     "subtitle": "Everyday India, Traced Back in Time",
-    "description": "Short 50-word text bytes connecting everyday Indian life back to the eras that shaped it.",
+    "description": "Short history bytes connecting everyday Indian life back to the eras that shaped it.",
     "periods": [
       {
         "id": "ancient",
@@ -43,7 +43,6 @@
       "Ashoka",
       "Gupta",
       "Maritime Trade",
-      "Chola",
       "Rajput",
       "Sultanate",
       "Mughal",
@@ -72,79 +71,25 @@
     {
       "id": "india-hindu-sindhu-name",
       "question": "Why do “India” and “Hindu” both come from the same river?",
-      "explanation": "Historically, locals called their land Bharat or Jambudvipa (rose-apple island), not India. The English name began with Sanskrit Sindhu, meaning the Indus River. Ancient Persians shifted it to Hindu, Greeks reshaped that into Indus, and Europeans derived India—tying both words to one river.",
+      "explanation": "The name India traces its origins to the Indus River, known in Sanskrit as Sindhu. Ancient Persians pronounced it Hindu, while Greeks used forms such as Indos. These names travelled west through successive languages, eventually giving us India. The name of a modern nation thus began with a river on its northwestern frontier.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Language",
       "dateLabel": "~1st millennium BCE onward"
     },
     {
-      "id": "indus-earliest-civilisation",
-      "question": "What was India’s earliest civilisation—and how big was it?",
-      "explanation": "Long before classical empires, the Indus Civilisation flourished roughly 4,500 years ago across Harappa, Mohenjo-daro, and port-city Lothal. Spanning about 1.3 million square kilometres alongside Mesopotamia and Egypt, it was India’s earliest urban culture—known for standardised bricks, weights, overseas trade, and a still-undeciphered script.",
-      "period": "ancient",
-      "subPeriod": "Indus",
-      "theme": "Culture",
-      "dateLabel": "~2500 – 1700 BCE"
-    },
-    {
       "id": "indus-urban-sanitation",
-      "question": "How did 4,500-year-old Indus cities plan drainage better than many modern towns and villages?",
-      "explanation": "Mohenjo-daro’s lower city used a right-angled street grid with covered brick sewers and manhole covers. Nearly every home had a watertight brick bathroom sloping outward. Wastewater entered settling pits so solids sank before reaching main drains, while wall chutes dropped household garbage straight into street bins.",
+      "question": "How did the Indus Civilisation build such sophisticated urban drainage systems?",
+      "explanation": "Around 4,500 years ago, cities such as Mohenjo-daro and Harappa developed carefully planned streets, wells and drainage systems. Many houses had bathing areas connected to covered street drains. These features reveal a remarkable concern for urban sanitation. They also remind us that organised civic infrastructure has a very ancient history in the Indian subcontinent.",
       "period": "ancient",
       "subPeriod": "Indus",
       "theme": "Science",
       "dateLabel": "~2500 – 1700 BCE"
-    },
-    {
-      "id": "why-indian-women-apply-sindoor",
-      "question": "Why do married Hindu women apply sindoor in their hair parting?",
-      "explanation": "Archaeologists found red pigment along hair partings on ancient female figurines from Mehrgarh and Harappan sites, hinting at millennia-old roots. Later Hindu tradition codified vermilion sindoor—made from turmeric, lime, or cinnabar—as a mark of marriage, vitality, and auspiciousness associated with the goddess Parvati.",
-      "period": "ancient",
-      "subPeriod": "Indus",
-      "theme": "Culture",
-      "dateLabel": "~3000 BCE onward"
-    },
-    {
-      "id": "undeciphered-indus-script",
-      "question": "Why can’t modern scholars—or even AI—read the 4,500-year-old Indus script?",
-      "explanation": "Over 3,000 Indus inscriptions preserve roughly 400 symbols, often written alternating right-to-left and left-to-right. Yet the script remains unread because no bilingual key like Egypt’s Rosetta Stone exists, and surviving texts are tiny—averaging five symbols, with the longest barely twenty—leaving Harappan voices silent today.",
-      "period": "ancient",
-      "subPeriod": "Indus",
-      "theme": "Language",
-      "dateLabel": "~2600 – 1700 BCE"
-    },
-    {
-      "id": "indus-civilisation-disappearance",
-      "question": "What actually caused the Indus Valley Civilisation to disappear?",
-      "explanation": "No single sudden invasion erased the Indus cities. Evidence points to gradual de-urbanisation after ~1900–1700 BCE: prolonged monsoon shifts and droughts, the drying Saraswati channel, soil salination, floods, and collapsing West Asian trade strained civic order—leading residents to leave planned brick cities for smaller farming villages.",
-      "period": "ancient",
-      "subPeriod": "Indus",
-      "theme": "Science",
-      "dateLabel": "~1900 – 1700 BCE"
-    },
-    {
-      "id": "lost-saraswati-river",
-      "question": "Was the legendary Saraswati River ever real—and where did it go?",
-      "explanation": "Rigvedic hymns hailed the Saraswati as the “mother of rivers,” flowing across northwestern India; today it lives symbolically at Prayagraj’s Sangam. Satellite maps reveal dried beds across Rajasthan dotted with Harappan sites—linking it to the Ghaggar channel, likely lost after tectonic shifts diverted its waters.",
-      "period": "ancient",
-      "subPeriod": "Vedic",
-      "theme": "Science",
-      "dateLabel": "~3rd – 2nd millennium BCE"
-    },
-    {
-      "id": "sanskrit-varsha-rain-year",
-      "question": "Why does the Sanskrit word varsha mean both “rain” and “year”?",
-      "explanation": "The Himalayas act as a giant climate wall, blocking freezing Central Asian winds while trapping monsoon clouds inside India. Together, the summer and retreating winter monsoons governed farming and life so completely that ancient Indians measured time by them: in Sanskrit, varsha means both rain and year.",
-      "period": "ancient",
-      "subPeriod": "Vedic",
-      "theme": "Language",
-      "dateLabel": "~1500 BCE onward"
     },
     {
       "id": "vedic-wedding-fire",
       "question": "Why do couples walk around fire at Indian weddings?",
-      "explanation": "In early Vedic culture (~1500 BCE), fire (Agni) anchored every home as the divine witness whose light left nothing hidden. Couples circled Agni and took seven steps (Saptapadi) sealing lifelong friendship—a 3,000-year-old rite that still legally completes Hindu marriages in India today.",
+      "explanation": "Fire has an important place in Vedic ritual, where Agni was regarded as a divine messenger and witness to human ceremonies. This association survives in many Hindu wedding traditions, where couples make offerings into a sacred fire and perform rituals around it. The practice connects modern marriage ceremonies with an ancient tradition of ritual fire.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Culture",
@@ -152,8 +97,8 @@
     },
     {
       "id": "why-hindus-cremate-the-dead",
-      "question": "Why do Hindus cremate the dead instead of burying them?",
-      "explanation": "Early Vedic texts mention both burial and cremation, before cremation (antyeshti, “final sacrifice”) became standard. Viewing the body as a temporary vessel of five elements, Hindu tradition uses sacred fire (Agni) to release the soul swiftly for its onward journey—though infants and certain ascetics are still traditionally buried.",
+      "question": "Why do Hindus traditionally cremate the dead?",
+      "explanation": "Cremation has a long history in Hindu funerary traditions. Vedic texts describe funeral rites involving fire, and later traditions developed the ceremony known as antyeshti, or the final rite. Fire is understood as part of the body's ritual transition after death. However, Hindu communities have also practised burial, particularly for certain groups.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Religion",
@@ -161,8 +106,8 @@
     },
     {
       "id": "gayatri-mantra-rigveda",
-      "question": "Why is the Gayatri Mantra called “Gayatri”—and who does it pray to?",
-      "explanation": "One of Hinduism’s most chanted verses comes straight from the 3,000-year-old Rigveda. It is named after its poetic metre—Gayatri, three lines of eight syllables each—rather than a goddess. Dedicated to solar deity Savitr, the prayer asks for divine light to awaken and sharpen the human intellect.",
+      "question": "Why is the Gayatri Mantra one of Hinduism's most important prayers?",
+      "explanation": "The Gayatri Mantra appears in the Rigveda and is addressed to Savitr, a solar deity. Its name comes from the Gayatri metre in which it is composed: three lines of eight syllables each. The prayer asks for illumination of the intellect. A widely recited prayer today is therefore also an ancient example of Sanskrit poetry.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Religion",
@@ -171,16 +116,16 @@
     {
       "id": "aryan-dravidian-language-not-race",
       "question": "Are North and South Indians really separate “Aryan” and “Dravidian” races?",
-      "explanation": "No. “Aryan” originally described language and culture, not a superior race. Nineteenth-century European scholars and later Nazi ideology twisted linguistics into a racist supremacy myth. India’s main north–south divide is linguistic (Indo-Aryan versus Dravidian); millennia of mixing left almost all Indians sharing deep, overlapping ancestry.",
+      "explanation": "Aryan and Dravidian are primarily linguistic categories, not two biologically separate races. Indo-Aryan languages dominate much of northern India, while Dravidian languages are prominent in the south. These language families have distinct histories, but centuries of migration and interaction have produced deeply mixed populations across the subcontinent.",
       "period": "ancient",
       "subPeriod": "Vedic",
-      "theme": "Politics",
-      "dateLabel": "~2nd millennium BCE – Modern"
+      "theme": "Language",
+      "dateLabel": "~2nd millennium BCE onward"
     },
     {
       "id": "vedic-caste-system-origin",
-      "question": "How did the caste system start in Vedic India?",
-      "explanation": "Early Rigvedic hymns describe fluid occupations inside one family—a poet with a healer father and corn-grinding mother. The fourfold varna hierarchy appears only once, in a late hymn (Purusha Sukta). Over later Vedic centuries, status hardened around birth, purity rules, and occupation into endogamous jatis.",
+      "question": "How did the caste system evolve in ancient India?",
+      "explanation": "Early Vedic texts describe social distinctions, but the later fourfold varna model was not identical to the complex caste system seen today. Over many centuries, jatis—birth-based, often endogamous social groups—became central to social organisation. Caste was shaped by occupation, regional politics, religious ideas and social hierarchy, rather than appearing fully formed at one moment.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Culture",
@@ -188,8 +133,8 @@
     },
     {
       "id": "ramayana-mahabharata-vedic-roots",
-      "question": "How are the Ramayana and Mahabharata connected to Vedic India?",
-      "explanation": "Both epics evolved out of northern India’s late Vedic kingdoms. The Mahabharata echoes a clan war around Hastinapura and Indraprastha (modern Delhi), reaching its final shape around the fourth century CE. Valmiki’s core Ramayana began around the sixth century BCE, picturing settled kingdoms like Ayodhya.",
+      "question": "How are the Ramayana and Mahabharata connected to ancient Indian society?",
+      "explanation": "The Ramayana and Mahabharata are more than stories about gods and heroes. They preserve ideas about kingship, family, duty, warfare and social order in ancient India. Both epics evolved over centuries, incorporating changing traditions and regional versions. Their continuing presence in festivals, performances and everyday expressions makes them living cultural inheritances.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Religion",
@@ -197,8 +142,8 @@
     },
     {
       "id": "gotra-cow-pen",
-      "question": "Why does “gotra” matter at Indian weddings when it literally means a cow pen?",
-      "explanation": "In early Vedic pastoral communities, gotra meant a shared cow pen, and later the clan sharing it. Priestly families eventually traced these clans to legendary sages. While jati required marrying within one’s caste, gotra required marrying outside one’s lineage—a rule absent from the earliest hymns.",
+      "question": "Why does gotra matter in many Indian marriages?",
+      "explanation": "In many Hindu communities, gotra identifies a lineage traditionally associated with an ancestral sage. Some communities use it as a rule against marriage within the same gotra, treating members as belonging to a shared lineage. Gotra practices vary considerably across regions and communities, and their historical development is more complex than a single ancient rule.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Culture",
@@ -206,8 +151,8 @@
     },
     {
       "id": "sanskrit-mother-of-languages",
-      "question": "Is Sanskrit really the mother of Indian languages?",
-      "explanation": "Sanskrit shaped most modern northern Indian languages—like Hindi, Bengali, Marathi, and Gujarati—through regional Prakrits. South India’s Dravidian tongues (like Tamil and Telugu) evolved independently yet absorbed deep Sanskrit vocabulary. Globally, Sanskrit belongs to the Indo-European family, sharing ancient roots with Persian, Greek, Latin, and English.",
+      "question": "Is Sanskrit the mother of all Indian languages?",
+      "explanation": "Sanskrit is not the mother of every Indian language. Hindi, Bengali and Marathi belong to the Indo-Aryan family and developed through stages that included Middle Indo-Aryan languages. Tamil, Telugu and other Dravidian languages have a separate linguistic ancestry. Sanskrit nevertheless influenced many Indian languages through literature, religion and extensive vocabulary.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Language",
@@ -215,8 +160,8 @@
     },
     {
       "id": "why-cow-is-sacred-india",
-      "question": "Why is the cow sacred—and beef taboo—in India?",
-      "explanation": "In Vedic pastoral life, milk cows were prized as aghnya (“not to be killed”), though older cattle were sometimes sacrificed and eaten. As settled farming expanded and Buddhist and Jain non-violence (ahimsa) gained prestige, beef became taboo; by the Epics, the cow’s sacred status was firmly established.",
+      "question": "Why is the cow sacred in Hindu culture?",
+      "explanation": "Cattle were important sources of food, wealth and agricultural labour in ancient India. Early Vedic texts reflect a complex relationship with cattle, including their protection as valuable animals and references to ritual use. Over centuries, ideas of non-violence, religious devotion and the cow's economic importance strengthened its sacred status in many Hindu traditions.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Food",
@@ -224,8 +169,8 @@
     },
     {
       "id": "karma-rebirth-not-always-vedic",
-      "question": "Have Indians always believed in karma and rebirth?",
-      "explanation": "The earliest Vedic hymns show no clear belief in rebirth, picturing instead a happy afterlife with ancestors. Later ritual texts introduced dying again once earned merit ran out. Only in the early Upanishads did rebirth shift back to earth, tied directly to desire and karma.",
+      "question": "How did the ideas of karma and rebirth develop in India?",
+      "explanation": "The Sanskrit word karma originally meant action, especially ritual action. In later Indian philosophy, it acquired a moral dimension: actions have consequences that shape future experiences and rebirth. Hindu, Buddhist and Jain traditions developed distinct interpretations of karma. The idea eventually became part of everyday Indian vocabulary about good deeds and their consequences.",
       "period": "ancient",
       "subPeriod": "Vedic",
       "theme": "Religion",
@@ -233,8 +178,8 @@
     },
     {
       "id": "india-birthplace-buddhism-jainism",
-      "question": "How did India become the birthplace of both Buddhism and Jainism?",
-      "explanation": "Around the sixth to fifth centuries BCE, rising Gangetic towns and skepticism toward costly Vedic sacrifices sparked a spiritual revolution in eastern India. Both Mahavira (Jainism) and Gautama Buddha (Buddhism) emerged from this ferment, answering ritual hierarchy with non-violence (ahimsa) and personal ethics that reshaped Asia.",
+      "question": "Why did both Buddhism and Jainism originate in India?",
+      "explanation": "Buddhism and Jainism emerged in the Indian subcontinent around the sixth and fifth centuries BCE, during a period of urban growth and intense philosophical debate. Their founders, Gautama Buddha and Mahavira, belonged to the wider shramana world of wandering renouncers. Both traditions developed distinctive teachings on liberation, conduct and non-violence.",
       "period": "ancient",
       "subPeriod": "Buddhism & Jainism",
       "theme": "Religion",
@@ -242,8 +187,8 @@
     },
     {
       "id": "why-jain-food-skips-roots",
-      "question": "Why do Jain meals skip root vegetables and eating after sunset?",
-      "explanation": "Classical Jainism teaches that living souls inhabit animals, plants, microbes, earth, water, air, and fire. Because harming life coats the soul with subtle karma, traditional rules skip meat, root vegetables, honey, alcohol, and meals after sunset to protect even tiny, unseen organisms.",
+      "question": "Why do Jain traditions avoid root vegetables?",
+      "explanation": "Many Jain traditions avoid root vegetables because harvesting them involves uprooting and killing the entire plant. Jain philosophy places great importance on ahimsa, or non-violence, and recognises life in forms that other traditions may overlook. Practices vary, but food choices can become a daily expression of the Jain commitment to minimise harm.",
       "period": "ancient",
       "subPeriod": "Jainism",
       "theme": "Food",
@@ -251,8 +196,8 @@
     },
     {
       "id": "saffron-robes-hindu-buddhist",
-      "question": "Why do both Hindu sadhus and Buddhist monks wear saffron robes?",
-      "explanation": "Both Hindu sadhus and Buddhist monks draw from ancient India’s shared ascetic tradition. Renouncers wore simple cloth stained earthy saffron, ochre, or yellow using inexpensive natural dyes like mud, bark, or turmeric. Over time, the colour symbolised renunciation, humility, and purifying fire across both traditions.",
+      "question": "Why do Hindu sadhus and Buddhist monks wear similar saffron or ochre robes?",
+      "explanation": "Hindu renouncers and Buddhist monks belong to traditions that developed in ancient India, where leaving household life was a recognised spiritual path. Simple robes in ochre, saffron and other earthy shades became associated with renunciation. The resemblance reflects a shared wider culture of asceticism, although the clothing rules and meanings differ between traditions.",
       "period": "ancient",
       "subPeriod": "Buddhism",
       "theme": "Clothing",
@@ -260,8 +205,8 @@
     },
     {
       "id": "chanakya-politics-and-strategy",
-      "question": "Why do Indians still call sharp political strategy “Chanakya-niti”?",
-      "explanation": "Attributed to Kautilya (Chanakya), the Arthashastra detailed cold-eyed statecraft roughly 1,800 years before Machiavelli. Covering taxation, spies, and diplomacy, it framed the famous Mandala theory: your immediate neighbour acts as a natural rival, while your enemy’s enemy becomes your natural ally—still invoked in Indian politics today.",
+      "question": "Why is Chanakya still associated with political strategy?",
+      "explanation": "Chanakya, also known as Kautilya, is traditionally associated with the Arthashastra, an influential work on statecraft. It discusses administration, taxation, diplomacy, intelligence and warfare. Its pragmatic approach to power has made Chanakya a lasting symbol of political strategy in India. The text's authorship and date, however, remain subjects of scholarly discussion.",
       "period": "ancient",
       "subPeriod": "Mauryan",
       "theme": "Politics",
@@ -269,8 +214,8 @@
     },
     {
       "id": "chandashoka-to-dharmashoka",
-      "question": "How did ruthless “Chandashoka” become peaceful “Dharmashoka”?",
-      "explanation": "Later Buddhist chronicles dramatised young Ashoka as ruthless Chandashoka (“fierce Ashoka”) before becoming virtuous Dharmashoka. His own rock edicts show he turned earnest after the bloody Kalinga war—replacing military conquest with dharma (ethical rule and tolerance), while keeping his empire intact as a pragmatic ruler.",
+      "question": "How did Ashoka's response to the Kalinga War change his approach to ruling?",
+      "explanation": "Ashoka's inscriptions describe the suffering caused by his conquest of Kalinga and express remorse over the loss of life. After the war, he increasingly promoted dhamma, emphasising ethical conduct, restraint and concern for his subjects. He did not abandon kingship or the state, but his inscriptions reveal a notable shift in royal priorities.",
       "period": "ancient",
       "subPeriod": "Ashoka",
       "theme": "Politics",
@@ -278,8 +223,8 @@
     },
     {
       "id": "ashoka-emblem-and-chakra",
-      "question": "How is Emperor Ashoka connected to India’s national emblem and flag?",
-      "explanation": "India’s national emblem—four back-to-back lions on every passport and coin—comes from Emperor Ashoka’s 2,200-year-old sandstone pillar at Sarnath. The 24-spoke wheel spinning on India’s tricolour flag comes from that pillar’s dharmachakra (wheel of law), adopted in 1947 to signify ethical governance and constant progress.",
+      "question": "How did Emperor Ashoka become part of India's national identity?",
+      "explanation": "Independent India adopted the Lion Capital of Ashoka at Sarnath as its national emblem in 1950. The sculpture, originally placed atop an ancient pillar, represents the authority and artistic achievement of the Mauryan Empire. Ashoka's association with the spread of Buddhism and his inscriptions on ethical governance made him an enduring symbol for modern India.",
       "period": "ancient",
       "subPeriod": "Ashoka",
       "theme": "Culture",
@@ -287,8 +232,8 @@
     },
     {
       "id": "delhi-iron-pillar-metallurgy",
-      "question": "Why hasn’t Delhi’s 1,600-year-old Iron Pillar rusted?",
-      "explanation": "Standing over seven metres tall in Delhi’s Qutb complex, this Gupta-era wrought-iron pillar has barely rusted outdoors. Ancient Indian smiths forge-welded high-phosphorus iron, naturally forming a thin, tightly bonded protective iron-phosphate oxide layer on its surface that shields the metal from monsoon corrosion.",
+      "question": "Why has Delhi's Iron Pillar resisted corrosion for centuries?",
+      "explanation": "The Iron Pillar in Delhi, generally dated to the Gupta period, has survived outdoors for more than a millennium with remarkably limited corrosion. Researchers attribute this partly to the composition of its wrought iron, including relatively high phosphorus, which helped form a protective surface layer. It is an impressive example of ancient Indian metallurgical knowledge.",
       "period": "ancient",
       "subPeriod": "Gupta",
       "theme": "Science",
@@ -296,8 +241,8 @@
     },
     {
       "id": "kerala-christians-and-muslims",
-      "question": "Why does Kerala have some of India’s oldest Christian and Muslim communities?",
-      "explanation": "Long before European ships or northern conquests, monsoon winds turned Kerala’s pepper-rich Malabar coast into a global trading hub. Welcomed by local rulers, early Christians (traditionally traced to St. Thomas in 52 CE), Jewish merchants, and seventh-century Arab Muslim traders settled peacefully—shaping Kerala’s diverse coastal heritage.",
+      "question": "Why does Kerala have some of India's oldest Christian and Muslim communities?",
+      "explanation": "Kerala's Malabar Coast was part of Indian Ocean trade networks long before European colonial expansion. Merchants travelled between the coast and West Asia, bringing religious and cultural traditions with them. Kerala's Christian community preserves a tradition linking its beginnings to St Thomas, while Arab Muslim traders helped establish early Muslim communities along the coast.",
       "period": "medieval",
       "subPeriod": "Maritime Trade",
       "theme": "Religion",
@@ -305,8 +250,8 @@
     },
     {
       "id": "advent-of-islam-in-india",
-      "question": "How did Islam first arrive in India—by invasion or by sea?",
-      "explanation": "Centuries before overland armies or the Delhi Sultanate (1206 CE), Islam reached India peacefully by sea. From the seventh century CE, Arab spice traders settled along Kerala’s Malabar coast and Gujarat, intermarrying and building mosques. Later medieval rulers, migrants, and Sufi mystics spread Islam inland across northern India.",
+      "question": "How did Islam first arrive in India: by sea or through conquest?",
+      "explanation": "Islam reached the Indian subcontinent through multiple routes. Arab merchants carried it to coastal trading centres, including the Malabar Coast, where Muslim communities developed through trade and settlement. Military campaigns also brought Muslim rule to parts of the subcontinent, beginning with the conquest of Sindh in the eighth century. India's Muslim history has many beginnings.",
       "period": "medieval",
       "subPeriod": "Sultanate",
       "theme": "Religion",
@@ -314,26 +259,26 @@
     },
     {
       "id": "chola-influence-southeast-asia",
-      "question": "Why do Southeast Asian temples and languages carry deep Tamil Chola echoes?",
-      "explanation": "Between the ninth and thirteenth centuries, Tamil Nadu’s Chola dynasty built a mighty navy, raiding Srivijaya in 1025 CE to safeguard trade. Alongside South Indian merchant guilds, Chola voyages strengthened Hindu-Buddhist temple culture, bronze art, Tamil and Sanskrit loanwords, and Indic scripts across Indonesia, Malaysia, and Thailand.",
+      "question": "How did Indian culture influence Southeast Asia?",
+      "explanation": "Indian religious ideas, languages, literature and political traditions travelled across the Bay of Bengal through trade and cultural exchange. Sanskrit inscriptions, Hindu temples and Buddhist monuments appeared across Southeast Asia. Local rulers and communities adapted these influences to their own traditions, creating distinctive cultures rather than simply copying Indian models.",
       "period": "medieval",
-      "subPeriod": "Chola",
-      "theme": "Language",
-      "dateLabel": "~9th – 13th c. CE"
+      "subPeriod": "Maritime Trade",
+      "theme": "Culture",
+      "dateLabel": "~1st – 13th c. CE"
     },
     {
       "id": "ramayana-in-southeast-asia",
-      "question": "Why are Thai kings titled “Rama” and Bali stages packed with Ramayana dances?",
-      "explanation": "Carried peacefully by Indian merchants, sailors, scholars, and kingdoms like the Pallavas and Cholas—never colonial armies—the Ramayana took root across Southeast Asia. Local cultures reshaped it into Thailand’s Ramakien (and old capital Ayutthaya), Cambodia’s Reamker, and Indonesian dance-dramas, turning an Indian epic into shared Asian heritage.",
+      "question": "Why are Ramayana stories found across Southeast Asia?",
+      "explanation": "The Ramayana travelled beyond the Indian subcontinent through centuries of cultural exchange. It developed into distinctive versions such as Thailand's Ramakien, Cambodia's Reamker and Indonesian performance traditions. These stories were adapted to local languages, beliefs and royal cultures. An Indian epic thus became part of a much wider Southeast Asian literary and artistic heritage.",
       "period": "medieval",
-      "subPeriod": "Chola",
+      "subPeriod": "Maritime Trade",
       "theme": "Culture",
       "dateLabel": "~1st – 13th c. CE"
     },
     {
       "id": "rajput-culture-origin",
-      "question": "Where did Rajput culture—hill forts, turbans, and warrior clans—come from?",
-      "explanation": "Between the sixth and twelfth centuries, “Rajput” (Sanskrit rajaputra, “king’s son”) emerged across western and northern India. Diverse local ruling clans and assimilated groups forged a shared martial code celebrating land, lineage, bardic poetry, and honour—leaving Rajasthan’s iconic hill forts, palaces, turbans, and wedding customs.",
+      "question": "Where did Rajput identity and culture come from?",
+      "explanation": "Rajput identity developed over centuries in northern and western India, particularly between the early medieval and medieval periods. Different ruling lineages and local warrior groups came to be recognised as Rajput through political power, kinship claims and social status. Their traditions of lineage, martial honour, bardic poetry and patronage helped shape the region's distinctive cultural landscape.",
       "period": "medieval",
       "subPeriod": "Rajput",
       "theme": "Culture",
@@ -341,8 +286,8 @@
     },
     {
       "id": "purdah-system-origin",
-      "question": "Why is the ghoonghat or purdah common in North India—did it start in India?",
-      "explanation": "Literally meaning “curtain” in Persian, purdah originated outside India among ancient Persian elites before entering medieval Islamic courts. While early India had limited royal seclusion, widespread veiling spread across North India under Sultanate and Mughal courts—adopted by many upper-caste households, yet staying rare in the south.",
+      "question": "Why do Hindu and Muslim communities in India have different traditions of veiling?",
+      "explanation": "Purdah is a Persian word associated with a curtain or screen. Practices of seclusion and veiling have existed in different forms across several societies, including parts of premodern India. Their spread and meaning varied with region, class, community and historical period. The ghoonghat and purdah cannot be explained through one simple origin or a single cultural influence.",
       "period": "medieval",
       "subPeriod": "Sultanate",
       "theme": "Clothing",
@@ -350,17 +295,17 @@
     },
     {
       "id": "sikhism-origin",
-      "question": "How did Sikhism begin—and why do gurdwaras serve free langar to everyone?",
-      "explanation": "Founded in late fifteenth-century Punjab by Guru Nanak, Sikhism arose amid rigid caste barriers and Hindu–Muslim divides. Teaching devotion to one God, honest work, and equality, it pioneered langar—free communal meals without hierarchy. In 1699, Guru Gobind Singh created the Khalsa, shaping Sikhism’s distinct identity.",
+      "question": "How did Sikhism begin, and why do gurdwaras serve free meals to everyone?",
+      "explanation": "Sikhism emerged in fifteenth-century Punjab through the teachings of Guru Nanak and the succeeding Sikh Gurus. Its emphasis on devotion, honest work and human equality is reflected in langar, the communal meal served in gurdwaras. People sit and eat together regardless of background, making a shared meal an expression of Sikh values.",
       "period": "medieval",
       "subPeriod": "Sikh",
       "theme": "Religion",
-      "dateLabel": "~1469 – 1708 CE"
+      "dateLabel": "~15th – 17th c. CE"
     },
     {
       "id": "taj-mahal-mughal-architecture",
-      "question": "Why is the Taj Mahal both a Mughal icon and uniquely Indian?",
-      "explanation": "One of the New Seven Wonders of the World, the Taj Mahal (1632–1653) was built by Shah Jahan for Mumtaz Mahal in Agra. It fused Persian symmetry, gardens, arches, and calligraphy with Indian Makrana marble, chhatri pavilions, and lotus finials—defining Indo-Islamic architecture seen across India today.",
+      "question": "Why is the Taj Mahal a blend of Persian and Indian architecture?",
+      "explanation": "Built by Mughal emperor Shah Jahan in memory of Mumtaz Mahal, the Taj Mahal combines architectural traditions from across the empire. Its symmetry, gardens and calligraphy reflect Persian and Central Asian influences, while features such as chhatris and lotus motifs draw on Indian design traditions. The monument represents the creative synthesis of Mughal architecture.",
       "period": "medieval",
       "subPeriod": "Mughal",
       "theme": "Culture",
@@ -368,8 +313,8 @@
     },
     {
       "id": "mughal-influence-indian-cuisine",
-      "question": "How did Mughal kitchens reshape everyday Indian restaurant and wedding food?",
-      "explanation": "Wedding staples like biryani, korma, kebabs, naan, samosas, and rich halwas carry medieval Persian and Central Asian roots. Mughal royal kitchens blended saffron, nuts, dried fruits, cream, rosewater, and slow dum cooking with Indian spices, rice, and ghee—creating the layered Mughlai flavours dominating menus today.",
+      "question": "How did Persian and Central Asian influences shape Indian cuisine?",
+      "explanation": "Centuries of migration, trade and royal patronage brought Persian and Central Asian culinary traditions into the Indian subcontinent. Mughal kitchens developed elaborate dishes using rice, meat, dried fruits, nuts and aromatic spices. These influences mixed with regional ingredients and cooking techniques, contributing to the diverse food traditions now associated with Mughlai cuisine.",
       "period": "medieval",
       "subPeriod": "Mughal",
       "theme": "Food",
@@ -377,8 +322,8 @@
     },
     {
       "id": "maratha-culture-origin",
-      "question": "How did Chhatrapati Shivaji transform Deccan hill forts into Maratha pride?",
-      "explanation": "In seventeenth-century Maharashtra, Chhatrapati Shivaji united peasant-warriors and Sahyadri hill forts against Mughal dominance using swift guerrilla tactics (ganimi kava). Founding a coastal navy and promoting Marathi administration, he sparked lasting pride in local language and self-rule—powering an eighteenth-century confederacy spanning much of India.",
+      "question": "How did Shivaji and the Marathas transform the political landscape of India?",
+      "explanation": "In the seventeenth century, Shivaji built a kingdom in the Deccan using hill forts, mobile forces and a strong regional administration. His coronation in 1674 established a powerful symbol of Maratha sovereignty. After his death, the Marathas expanded into a major political force, challenging Mughal authority and reshaping the balance of power in India.",
       "period": "medieval",
       "subPeriod": "Maratha",
       "theme": "Politics",
@@ -387,7 +332,7 @@
     {
       "id": "goa-portuguese-puducherry-french",
       "question": "Why does Goa feel Portuguese and Puducherry feel French?",
-      "explanation": "Britain never ruled all of India. Portugal seized Goa in 1510 and stayed 451 years until India ended Portuguese rule in 1961, leaving churches, surnames, and vindaloo. France settled Puducherry in the 1670s, transferring it peacefully in 1954—leaving yellow villas, tree-lined grids, bakeries, and Franco-Tamil culture.",
+      "explanation": "European colonial rule in India was not limited to the British. Portugal established control over Goa in 1510 and remained until 1961. France developed settlements including Puducherry, which came under Indian administration in 1954. Churches, architecture, street layouts, food and place names still reflect these distinct colonial histories.",
       "period": "modern",
       "subPeriod": "European Colonies",
       "theme": "Culture",
@@ -395,8 +340,8 @@
     },
     {
       "id": "why-delhi-is-capital",
-      "question": "Why is Delhi—and not Kolkata or Mumbai—the capital of India?",
-      "explanation": "Until 1911, Calcutta was British India’s capital. Seeking distance from Bengal’s growing nationalist movement and a more central seat, King George V moved the capital to Delhi, invoking the imperial prestige of past Sultanate and Mughal rulers. Architects Lutyens and Baker then designed New Delhi, inaugurated in 1931.",
+      "question": "Why did the British move their capital from Kolkata to Delhi?",
+      "explanation": "In 1911, the British announced that the capital of British India would move from Calcutta to Delhi. The decision reflected political and administrative calculations, as well as the symbolic importance of Delhi as a former seat of imperial power. The new capital, designed by British architects, was inaugurated in 1931 as New Delhi.",
       "period": "modern",
       "subPeriod": "British Raj",
       "theme": "Politics",
@@ -404,8 +349,8 @@
     },
     {
       "id": "why-delhi-is-called-new-delhi",
-      "question": "Why is there both “Delhi” and “New Delhi”?",
-      "explanation": "Over centuries, rulers built multiple capitals around Delhi, culminating in Shah Jahan’s walled seventeenth-century Shahjahanabad—today’s Old Delhi. After 1911, British planners built a spacious garden-city south of it with wide avenues, India Gate, and Rashtrapati Bhavan. Inaugurated in 1931, “New Delhi” is now one district inside wider Delhi.",
+      "question": "Why are there both Old Delhi and New Delhi?",
+      "explanation": "Delhi grew through successive cities built by different rulers. Shah Jahan founded Shahjahanabad in the seventeenth century, now known as Old Delhi. After the British announced their capital shift in 1911, they built New Delhi to the south, with broad avenues and monumental government buildings. Today, both form part of the larger National Capital Territory.",
       "period": "modern",
       "subPeriod": "British Raj",
       "theme": "Culture",
@@ -413,8 +358,8 @@
     },
     {
       "id": "gandhi-influence-satyagraha",
-      "question": "How did Mahatma Gandhi reshape both India’s freedom struggle and global protest?",
-      "explanation": "Using satyagraha (non-violent resistance) and khadi, Gandhi transformed an elite political push into a mass movement through campaigns like the 1930 Salt March and Quit India. While historians debate his strategies alongside revolutionary and constitutional efforts, his methods directly inspired Martin Luther King Jr. and Nelson Mandela.",
+      "question": "How did Gandhi's methods of protest influence movements around the world?",
+      "explanation": "Gandhi developed satyagraha, a method of resistance based on non-violence and the force of truth. Campaigns such as the Salt March turned this approach into a mass political strategy against British rule. His ideas later influenced leaders including Martin Luther King Jr. and movements for civil rights and political freedom around the world.",
       "period": "modern",
       "subPeriod": "Freedom Struggle",
       "theme": "Politics",
@@ -422,17 +367,17 @@
     },
     {
       "id": "bengal-freedom-fighters-metro",
-      "question": "Why are so many Kolkata Metro stations named after Bengal’s revolutionaries?",
-      "explanation": "Early twentieth-century Bengal became a hub of resistance against British rule, producing Subhas Chandra Bose, Khudiram Bose (executed at 18), Surya Sen, and Jatindra Nath Das. Kolkata Metro later honoured them across daily commutes—turning stations like Netaji, Masterda Surya Sen, and Shahid Khudiram into living memorials.",
+      "question": "Why are so many Kolkata Metro stations named after Bengal's freedom fighters?",
+      "explanation": "Bengal played a major role in India's freedom struggle, producing revolutionaries and political leaders such as Subhas Chandra Bose, Khudiram Bose and Surya Sen. Kolkata's public spaces and Metro stations commemorate several of these figures. Their names turn everyday journeys into reminders of the region's contribution to India's independence movement.",
       "period": "modern",
       "subPeriod": "Freedom Struggle",
       "theme": "Culture",
-      "dateLabel": "Early 20th c. – 2009"
+      "dateLabel": "Early 20th c. – Present"
     },
     {
       "id": "independence-day-august-15",
-      "question": "Why was August 15 specifically chosen as India’s Independence Day?",
-      "explanation": "After nearly two centuries of British rule, India’s freedom date wasn’t picked by an Indian leader. Last Viceroy Lord Mountbatten selected August 15, 1947, marking the second anniversary of Japan’s World War II surrender in 1945. Midnight brought Nehru’s “Tryst with Destiny” alongside the trauma of Partition.",
+      "question": "Why was August 15 chosen as India's Independence Day?",
+      "explanation": "India became independent on 15 August 1947. Lord Mountbatten, the last Viceroy, selected the date; he later explained that it was associated with the second anniversary of Japan's surrender in the Second World War. The transfer of power took place amid the enormous upheaval of Partition, making the date both celebratory and deeply painful.",
       "period": "modern",
       "subPeriod": "Independence",
       "theme": "Politics",
@@ -440,8 +385,8 @@
     },
     {
       "id": "why-partition-happened",
-      "question": "Why was British India partitioned into India and Pakistan in 1947?",
-      "explanation": "Historians cite multiple forces: British divide-and-rule and a rushed exit, Muslim League leaders fearing marginalisation in a united Hindu-majority state, failed power-sharing talks with Congress, and rising communal riots. Cyril Radcliffe’s hurried border displaced roughly 14 million people and claimed hundreds of thousands of lives.",
+      "question": "Why was British India partitioned into India and Pakistan?",
+      "explanation": "Partition in 1947 followed years of political disagreement over power-sharing, representation and the future of British India. The Muslim League demanded a separate state, while negotiations between major political parties failed to produce an agreed settlement. Britain's hurried withdrawal and escalating communal violence contributed to a division that displaced millions and caused immense suffering.",
       "period": "modern",
       "subPeriod": "Independence",
       "theme": "Politics",
@@ -449,8 +394,8 @@
     },
     {
       "id": "linguistic-reorganisation-states",
-      "question": "Why are most Indian states drawn around languages?",
-      "explanation": "British India’s provinces reflected colonial convenience, not local tongues. After Potti Sriramulu’s 1952 fast led to Telugu-speaking Andhra, the States Reorganisation Act (1956) redrew India along linguistic lines. Though some leaders feared disunity, many historians credit linguistic states with strengthening Indian democracy and regional identities.",
+      "question": "Why are most Indian states organised around linguistic identities?",
+      "explanation": "At independence, India's provincial boundaries did not consistently reflect the languages people spoke. Demands for linguistic states grew, especially after the movement for a Telugu-speaking Andhra state. The States Reorganisation Act of 1956 reorganised much of India along linguistic lines, helping accommodate regional identities within the Indian Union.",
       "period": "post-modern",
       "subPeriod": "Nation Building",
       "theme": "Language",
@@ -458,8 +403,8 @@
     },
     {
       "id": "iit-barc-isro-nehru-vision",
-      "question": "How did newly independent, impoverished India build IITs, BARC, and ISRO?",
-      "explanation": "Despite deep poverty after 1947, Jawaharlal Nehru backed scientists Homi Bhabha and Vikram Sarabhai to build elite institutions: IIT Kharagpur (1951), BARC’s precursor (1954), and ISRO’s precursor (1962, becoming ISRO in 1969). Critics note primary schooling lagged, yet these hubs powered India’s engineering, nuclear, and space ambitions.",
+      "question": "How did a newly independent India build institutions like the IITs, BARC and ISRO?",
+      "explanation": "After independence, India invested in scientific and technical institutions despite widespread poverty and limited resources. IIT Kharagpur opened in 1951, the Atomic Energy Establishment was set up in 1954, and the space programme developed into ISRO in 1969. These institutions became central to India's engineering, nuclear and space ambitions.",
       "period": "post-modern",
       "subPeriod": "Nation Building",
       "theme": "Science",
@@ -467,8 +412,8 @@
     },
     {
       "id": "gandhi-on-indian-currency",
-      "question": "Was Mahatma Gandhi always on Indian rupee notes?",
-      "explanation": "Surprisingly, no—after 1947, the Ashoka Lion replaced King George VI on banknotes. Gandhi appeared on 1969 centenary notes and a 1987 ₹500 note before becoming standard across all denominations in 1996. Cropped from a 1946 photograph, his face brought shared national recognition and a harder-to-counterfeit watermark.",
+      "question": "Was Mahatma Gandhi always on Indian currency notes?",
+      "explanation": "No. India's first banknotes after independence continued to feature the Ashoka Lion Capital. Gandhi appeared on commemorative currency in 1969, and later on a banknote in 1987. The familiar Gandhi portrait series was introduced in 1996, after which his image became a standard feature of Indian banknotes.",
       "period": "post-modern",
       "subPeriod": "Nation Building",
       "theme": "Culture",
@@ -476,8 +421,8 @@
     },
     {
       "id": "green-revolution-indian-diet",
-      "question": "How did a 1960s food crisis change what Indians eat every day?",
-      "explanation": "Severe mid-1960s droughts left India reliant on imported American wheat. Through M.S. Swaminathan and Norman Borlaug’s Green Revolution—high-yield wheat and rice seeds, irrigation, and fertilisers—India achieved food security. Yet everyday diets shifted heavily toward wheat and rice, sidelining traditional millets while straining Punjab and Haryana’s groundwater.",
+      "question": "How did the Green Revolution transform India's food production?",
+      "explanation": "In the 1960s, India faced serious food shortages and relied on imported grain. High-yielding varieties of wheat and rice, supported by irrigation, fertilisers and agricultural research, transformed production in regions such as Punjab and Haryana. The Green Revolution strengthened food security, but also contributed to groundwater depletion and a greater emphasis on wheat and rice.",
       "period": "post-modern",
       "subPeriod": "Nation Building",
       "theme": "Food",
@@ -485,8 +430,8 @@
     },
     {
       "id": "amul-white-revolution",
-      "question": "How did a small Gujarat farmers’ protest create Amul and the White Revolution?",
-      "explanation": "Tired of exploitative middlemen in 1946, dairy farmers in Anand formed a cooperative led by Tribhuvandas Patel. Under Verghese Kurien, Amul’s success inspired Operation Flood in 1970—the White Revolution. Connecting millions of rural producers directly to cities turned milk-scarce India into the world’s largest milk producer.",
+      "question": "How did a farmers' cooperative in Gujarat create Amul and the White Revolution?",
+      "explanation": "In 1946, dairy farmers in Anand, Gujarat, organised a cooperative to challenge the control of private milk traders. Under the leadership of Tribhuvandas Patel and later Verghese Kurien, the cooperative developed into Amul. Its success helped inspire Operation Flood, which transformed India's dairy industry and made the country a leading milk producer.",
       "period": "post-modern",
       "subPeriod": "Nation Building",
       "theme": "Food",
@@ -494,8 +439,8 @@
     },
     {
       "id": "1971-war-bangladesh-formation",
-      "question": "How did the 1971 Indo-Pak War create Bangladesh?",
-      "explanation": "After West Pakistan’s military launched a brutal crackdown on East Pakistan’s Bengali autonomy movement following the 1970 elections, roughly ten million refugees fled into India. In December 1971, a thirteen-day war ended with Pakistani forces surrendering in Dhaka—redrawing South Asia’s map and establishing independent Bangladesh.",
+      "question": "How did the 1971 war lead to the creation of Bangladesh?",
+      "explanation": "East Pakistan experienced growing political and linguistic tensions with West Pakistan. After the 1970 election results were not honoured and the Pakistani military launched a crackdown, millions of refugees fled to India. India's intervention in the December 1971 war ended with the surrender of Pakistani forces in Dhaka and the emergence of independent Bangladesh.",
       "period": "post-modern",
       "subPeriod": "Wars & Defence",
       "theme": "Politics",
@@ -503,8 +448,8 @@
     },
     {
       "id": "pokhran-nuclear-tests",
-      "question": "Why did India test nuclear weapons in Rajasthan’s Pokhran desert?",
-      "explanation": "Facing regional security threats, India first tested a nuclear device in 1974 (“Smiling Buddha”) under Indira Gandhi, followed by five Pokhran-II tests in 1998 under Atal Bihari Vajpayee and scientists including A.P.J. Abdul Kalam. Sanctions followed initially, before India’s No First Use doctrine gained diplomatic acceptance.",
+      "question": "Why did India conduct nuclear tests at Pokhran?",
+      "explanation": "India conducted its first nuclear test at Pokhran in Rajasthan in 1974, under Prime Minister Indira Gandhi. In 1998, the country carried out a further series of tests under Prime Minister Atal Bihari Vajpayee. These tests reflected India's security concerns and ambitions for strategic autonomy, while also bringing international sanctions and diplomatic consequences.",
       "period": "post-modern",
       "subPeriod": "Wars & Defence",
       "theme": "Science",
@@ -512,8 +457,8 @@
     },
     {
       "id": "why-kashmir-is-conflicted",
-      "question": "Why is Kashmir one of the world’s most disputed regions?",
-      "explanation": "In 1947, Muslim-majority Jammu and Kashmir’s Hindu ruler sought independence, then acceded to India after tribal fighters entered from Pakistan. Wars split the region along the Line of Control, with China controlling Aksai Chin. India cites accession, Pakistan urges a plebiscite, and local aspirations remain deeply contested.",
+      "question": "Why is Kashmir one of the world's most disputed regions?",
+      "explanation": "At the time of Partition in 1947, Jammu and Kashmir was a princely state ruled by Maharaja Hari Singh. Its accession to India amid conflict became the starting point of a prolonged dispute involving India and Pakistan, followed by further territorial changes and competing political claims. The region's people also hold diverse political aspirations.",
       "period": "post-modern",
       "subPeriod": "Modern Society",
       "theme": "Politics",
@@ -521,8 +466,8 @@
     },
     {
       "id": "kashmiri-pandit-exodus",
-      "question": "What caused the 1990 exodus of Kashmiri Pandits?",
-      "explanation": "As armed insurgency erupted in Kashmir in 1989–1990, targeted killings, threats, and insecurity drove most Kashmiri Pandits from the valley into camps across Jammu and Delhi. Displaced families cite militant intimidation and state failure; observers and political groups continue debating responsibility, exact figures, and safe return.",
+      "question": "What caused the exodus of Kashmiri Pandits in 1990?",
+      "explanation": "As armed insurgency intensified in Kashmir around 1989–1990, targeted killings, threats and widespread insecurity led most Kashmiri Pandits to leave the Valley. Many moved to Jammu and other parts of India. The exodus became a defining tragedy for the community, with lasting consequences for its homes, culture and sense of belonging.",
       "period": "post-modern",
       "subPeriod": "Modern Society",
       "theme": "Politics",
@@ -530,26 +475,26 @@
     },
     {
       "id": "obc-mandal-commission",
-      "question": "What is the Mandal Commission—and why does OBC reservation still spark debate?",
-      "explanation": "In 1990, V.P. Singh’s government implemented the 1979 Mandal Commission’s 27 percent central job quota for Other Backward Classes. Supporters view it as vital social justice for underrepresented groups; critics argue it affects merit and deepens caste divides. The Supreme Court upheld it in 1992.",
+      "question": "What is the Mandal Commission, and why does OBC reservation remain debated?",
+      "explanation": "The Mandal Commission was established in 1979 to identify socially and educationally backward classes in India. In 1990, the government announced the implementation of its recommendation for 27 percent reservation for Other Backward Classes in central government jobs. The policy reshaped debates about caste, representation, social justice and equality of opportunity.",
       "period": "post-modern",
       "subPeriod": "Modern Society",
       "theme": "Politics",
-      "dateLabel": "1979 – 1992"
+      "dateLabel": "1979 – 1990"
     },
     {
       "id": "babri-masjid-ram-mandir",
-      "question": "What is the history behind Ayodhya’s Babri Masjid–Ram Mandir dispute?",
-      "explanation": "Ayodhya’s sixteenth-century Babri Masjid—on land revered by Hindus as Lord Rama’s birthplace—sparked fierce legal and political battles, peaking when a mob demolished it in 1992. In 2019, India’s Supreme Court awarded the site for a temple (opened 2024), allotting alternate land for a mosque, amid ongoing debate.",
+      "question": "What is the history behind the Babri Masjid–Ram Mandir dispute?",
+      "explanation": "The Babri Masjid was built in Ayodhya in the sixteenth century, at a site that became the focus of competing religious and historical claims. The mosque was demolished by a crowd in 1992. In 2019, the Supreme Court awarded the disputed site for temple construction and directed that alternative land be provided for a mosque.",
       "period": "post-modern",
       "subPeriod": "Modern Society",
       "theme": "Religion",
-      "dateLabel": "1992 – 2024"
+      "dateLabel": "1992 – 2019"
     },
     {
       "id": "kargil-war-1999",
-      "question": "Why is the 1999 Kargil War remembered as India’s first televised conflict?",
-      "explanation": "In May 1999, Pakistani soldiers and militants crossed the Line of Control to occupy high-altitude Indian posts overlooking Ladakh’s Srinagar–Leh highway. Under Operation Vijay, Indian troops recaptured steep ridges including Tololing and Tiger Hill by July 26. Live TV coverage brought frontline sacrifice into Indian living rooms.",
+      "question": "Why is the Kargil War remembered as a landmark in Indian television coverage?",
+      "explanation": "The 1999 Kargil conflict brought war reporting into Indian homes on an unprecedented scale. Television channels carried regular updates, images and interviews from the conflict zone, shaping public understanding of the fighting. The war became a turning point in the relationship between television news, national sentiment and the public experience of military conflict.",
       "period": "post-modern",
       "subPeriod": "Wars & Defence",
       "theme": "Politics",
@@ -557,21 +502,21 @@
     },
     {
       "id": "india-it-boom-silicon-valley",
-      "question": "How did Bengaluru become India’s “Silicon Valley”?",
-      "explanation": "Decades before startups, Bengaluru hosted premier science and public-sector hubs like IISc, HAL, and ISRO. After 1991 economic liberalisation, private firms like Infosys, Wipro, and TCS tapped English-speaking engineers, satellite links, and the global Y2K bug rush—turning Bengaluru and India into a global software powerhouse.",
+      "question": "How did Bengaluru become India's Silicon Valley?",
+      "explanation": "Bengaluru's technology ecosystem grew from an earlier base of scientific and public-sector institutions, including IISc, HAL and ISRO. Economic liberalisation in 1991, a growing pool of engineering talent and global demand for software services helped attract technology companies. The Y2K transition further accelerated the city's emergence as a global IT hub.",
       "period": "post-modern",
       "subPeriod": "Digital India",
       "theme": "Science",
-      "dateLabel": "1985 – 2000s"
+      "dateLabel": "1991 – 2000s"
     },
     {
       "id": "indian-airports-political-names",
-      "question": "Why are almost all major Indian airports named after political leaders and icons?",
-      "explanation": "From Delhi’s Indira Gandhi and Mumbai’s Chhatrapati Shivaji Maharaj to Kolkata’s Netaji Subhas Chandra Bose and Bengaluru’s Kempegowda, Indian governments name airports after national leaders, freedom fighters, and regional founders. Supporters see public tribute, while critics note naming choices often reflect ruling-party politics and regional lobbying.",
+      "question": "Why are so many Indian airports named after historical and political figures?",
+      "explanation": "Indian airports often commemorate people associated with regional identity, political history or the freedom struggle. Examples include Kempegowda International Airport in Bengaluru, Chhatrapati Shivaji Maharaj International Airport in Mumbai and Netaji Subhas Chandra Bose International Airport in Kolkata. These names turn transport infrastructure into a form of public remembrance.",
       "period": "post-modern",
       "subPeriod": "Modern Society",
       "theme": "Culture",
-      "dateLabel": "1980s – Present"
+      "dateLabel": "Post-1947"
     }
   ]
 }
