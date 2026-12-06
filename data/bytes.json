@@ -82,6 +82,33 @@
       "dateLabel": "~2500 – 1700 BCE"
     },
     {
+      "id": "undeciphered-indus-script",
+      "question": "Why can’t modern scholars—or even AI—read the 4,500-year-old Indus script?",
+      "explanation": "Over 3,000 Indus inscriptions preserve roughly 400 symbols, often written alternating right-to-left and left-to-right. Yet the script remains unread because no bilingual key like Egypt’s Rosetta Stone exists, and surviving texts are tiny—averaging five symbols, with the longest barely twenty—leaving Harappan voices silent today.",
+      "period": "ancient",
+      "subPeriod": "Indus",
+      "theme": "Language",
+      "dateLabel": "~2600 – 1700 BCE"
+    },
+    {
+      "id": "indus-civilisation-disappearance",
+      "question": "What actually caused the Indus Valley Civilisation to disappear?",
+      "explanation": "No single sudden invasion erased the Indus cities. Evidence points to gradual de-urbanisation after ~1900–1700 BCE: prolonged monsoon shifts and droughts, the drying Saraswati channel, soil salination, floods, and collapsing West Asian trade strained civic order—leading residents to leave planned brick cities for smaller farming villages.",
+      "period": "ancient",
+      "subPeriod": "Indus",
+      "theme": "Science",
+      "dateLabel": "~1900 – 1700 BCE"
+    },
+    {
+      "id": "lost-saraswati-river",
+      "question": "Was the legendary Saraswati River ever real—and where did it go?",
+      "explanation": "Rigvedic hymns hailed the Saraswati as the “mother of rivers,” flowing across northwestern India; today it lives symbolically at Prayagraj’s Sangam. Satellite maps reveal dried beds across Rajasthan dotted with Harappan sites—linking it to the Ghaggar channel, likely lost after tectonic shifts diverted its waters.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Science",
+      "dateLabel": "~3rd – 2nd millennium BCE"
+    },
+    {
       "id": "sanskrit-varsha-rain-year",
       "question": "Why does the Sanskrit word varsha mean both “rain” and “year”?",
       "explanation": "The Himalayas act as a giant climate wall, blocking freezing Central Asian winds while trapping monsoon clouds inside India. Together, the summer and retreating winter monsoons governed farming and life so completely that ancient Indians measured time by them: in Sanskrit, varsha means both rain and year.",
@@ -98,6 +125,24 @@
       "subPeriod": "Vedic",
       "theme": "Culture",
       "dateLabel": "~1500 – 500 BCE"
+    },
+    {
+      "id": "gayatri-mantra-rigveda",
+      "question": "Why is the Gayatri Mantra called “Gayatri”—and who does it pray to?",
+      "explanation": "One of Hinduism’s most chanted verses comes straight from the 3,000-year-old Rigveda. It is named after its poetic metre—Gayatri, three lines of eight syllables each—rather than a goddess. Dedicated to solar deity Savitr, the prayer asks for divine light to awaken and sharpen the human intellect.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Religion",
+      "dateLabel": "~1500 – 1000 BCE"
+    },
+    {
+      "id": "aryan-dravidian-language-not-race",
+      "question": "Are North and South Indians really separate “Aryan” and “Dravidian” races?",
+      "explanation": "No. “Aryan” originally described language and culture, not a superior race. Nineteenth-century European scholars and later Nazi ideology twisted linguistics into a racist supremacy myth. India’s main north–south divide is linguistic (Indo-Aryan versus Dravidian); millennia of mixing left almost all Indians sharing deep, overlapping ancestry.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Politics",
+      "dateLabel": "~2nd millennium BCE – Modern"
     },
     {
       "id": "vedic-caste-system-origin",
