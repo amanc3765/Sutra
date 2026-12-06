@@ -42,12 +42,14 @@
       "Mauryan",
       "Ashoka",
       "Gupta",
+      "Maritime Trade",
       "Chola",
       "Rajput",
       "Sultanate",
       "Mughal",
       "Sikh",
       "Maratha",
+      "European Colonies",
       "British Raj",
       "Freedom Struggle",
       "Independence",
@@ -95,6 +97,15 @@
       "dateLabel": "~2500 – 1700 BCE"
     },
     {
+      "id": "why-indian-women-apply-sindoor",
+      "question": "Why do married Hindu women apply sindoor in their hair parting?",
+      "explanation": "Archaeologists found red pigment along hair partings on ancient female figurines from Mehrgarh and Harappan sites, hinting at millennia-old roots. Later Hindu tradition codified vermilion sindoor—made from turmeric, lime, or cinnabar—as a mark of marriage, vitality, and auspiciousness associated with the goddess Parvati.",
+      "period": "ancient",
+      "subPeriod": "Indus",
+      "theme": "Culture",
+      "dateLabel": "~3000 BCE onward"
+    },
+    {
       "id": "undeciphered-indus-script",
       "question": "Why can’t modern scholars—or even AI—read the 4,500-year-old Indus script?",
       "explanation": "Over 3,000 Indus inscriptions preserve roughly 400 symbols, often written alternating right-to-left and left-to-right. Yet the script remains unread because no bilingual key like Egypt’s Rosetta Stone exists, and surviving texts are tiny—averaging five symbols, with the longest barely twenty—leaving Harappan voices silent today.",
@@ -138,6 +149,15 @@
       "subPeriod": "Vedic",
       "theme": "Culture",
       "dateLabel": "~1500 – 500 BCE"
+    },
+    {
+      "id": "why-hindus-cremate-the-dead",
+      "question": "Why do Hindus cremate the dead instead of burying them?",
+      "explanation": "Early Vedic texts mention both burial and cremation, before cremation (antyeshti, “final sacrifice”) became standard. Viewing the body as a temporary vessel of five elements, Hindu tradition uses sacred fire (Agni) to release the soul swiftly for its onward journey—though infants and certain ascetics are still traditionally buried.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Religion",
+      "dateLabel": "~1500 BCE onward"
     },
     {
       "id": "gayatri-mantra-rigveda",
@@ -275,6 +295,15 @@
       "dateLabel": "~4th – 5th c. CE"
     },
     {
+      "id": "kerala-christians-and-muslims",
+      "question": "Why does Kerala have some of India’s oldest Christian and Muslim communities?",
+      "explanation": "Long before European ships or northern conquests, monsoon winds turned Kerala’s pepper-rich Malabar coast into a global trading hub. Welcomed by local rulers, early Christians (traditionally traced to St. Thomas in 52 CE), Jewish merchants, and seventh-century Arab Muslim traders settled peacefully—shaping Kerala’s diverse coastal heritage.",
+      "period": "medieval",
+      "subPeriod": "Maritime Trade",
+      "theme": "Religion",
+      "dateLabel": "~1st – 8th c. CE"
+    },
+    {
       "id": "advent-of-islam-in-india",
       "question": "How did Islam first arrive in India—by invasion or by sea?",
       "explanation": "Centuries before overland armies or the Delhi Sultanate (1206 CE), Islam reached India peacefully by sea. From the seventh century CE, Arab spice traders settled along Kerala’s Malabar coast and Gujarat, intermarrying and building mosques. Later medieval rulers, migrants, and Sufi mystics spread Islam inland across northern India.",
@@ -356,6 +385,15 @@
       "dateLabel": "~17th – 18th c. CE"
     },
     {
+      "id": "goa-portuguese-puducherry-french",
+      "question": "Why does Goa feel Portuguese and Puducherry feel French?",
+      "explanation": "Britain never ruled all of India. Portugal seized Goa in 1510 and stayed 451 years until India ended Portuguese rule in 1961, leaving churches, surnames, and vindaloo. France settled Puducherry in the 1670s, transferring it peacefully in 1954—leaving yellow villas, tree-lined grids, bakeries, and Franco-Tamil culture.",
+      "period": "modern",
+      "subPeriod": "European Colonies",
+      "theme": "Culture",
+      "dateLabel": "1510 – 1961"
+    },
+    {
       "id": "why-delhi-is-capital",
       "question": "Why is Delhi—and not Kolkata or Mumbai—the capital of India?",
       "explanation": "Until 1911, Calcutta was British India’s capital. Seeking distance from Bengal’s growing nationalist movement and a more central seat, King George V moved the capital to Delhi, invoking the imperial prestige of past Sultanate and Mughal rulers. Architects Lutyens and Baker then designed New Delhi, inaugurated in 1931.",
@@ -363,6 +401,15 @@
       "subPeriod": "British Raj",
       "theme": "Politics",
       "dateLabel": "1911 – 1931"
+    },
+    {
+      "id": "why-delhi-is-called-new-delhi",
+      "question": "Why is there both “Delhi” and “New Delhi”?",
+      "explanation": "Over centuries, rulers built multiple capitals around Delhi, culminating in Shah Jahan’s walled seventeenth-century Shahjahanabad—today’s Old Delhi. After 1911, British planners built a spacious garden-city south of it with wide avenues, India Gate, and Rashtrapati Bhavan. Inaugurated in 1931, “New Delhi” is now one district inside wider Delhi.",
+      "period": "modern",
+      "subPeriod": "British Raj",
+      "theme": "Culture",
+      "dateLabel": "1639 – 1931"
     },
     {
       "id": "gandhi-influence-satyagraha",
@@ -462,6 +509,15 @@
       "subPeriod": "Wars & Defence",
       "theme": "Science",
       "dateLabel": "1974 & 1998"
+    },
+    {
+      "id": "why-kashmir-is-conflicted",
+      "question": "Why is Kashmir one of the world’s most disputed regions?",
+      "explanation": "In 1947, Muslim-majority Jammu and Kashmir’s Hindu ruler sought independence, then acceded to India after tribal fighters entered from Pakistan. Wars split the region along the Line of Control, with China controlling Aksai Chin. India cites accession, Pakistan urges a plebiscite, and local aspirations remain deeply contested.",
+      "period": "post-modern",
+      "subPeriod": "Modern Society",
+      "theme": "Politics",
+      "dateLabel": "1947 – Present"
     },
     {
       "id": "kashmiri-pandit-exodus",
