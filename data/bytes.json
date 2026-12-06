@@ -47,7 +47,13 @@
       "Sultanate",
       "Mughal",
       "Sikh",
-      "Maratha"
+      "Maratha",
+      "Freedom Struggle",
+      "Independence",
+      "Nation Building",
+      "Wars & Defence",
+      "Modern Society",
+      "Digital India"
     ],
     "themes": [
       "Culture",
@@ -347,6 +353,141 @@
       "subPeriod": "Maratha",
       "theme": "Politics",
       "dateLabel": "~17th – 18th c. CE"
+    },
+    {
+      "id": "gandhi-influence-satyagraha",
+      "question": "How did Mahatma Gandhi reshape both India’s freedom struggle and global protest?",
+      "explanation": "Using satyagraha (non-violent resistance) and khadi, Gandhi transformed an elite political push into a mass movement through campaigns like the 1930 Salt March and Quit India. While historians debate his strategies alongside revolutionary and constitutional efforts, his methods directly inspired Martin Luther King Jr. and Nelson Mandela.",
+      "period": "modern",
+      "subPeriod": "Freedom Struggle",
+      "theme": "Politics",
+      "dateLabel": "1915 – 1948"
+    },
+    {
+      "id": "bengal-freedom-fighters-metro",
+      "question": "Why are so many Kolkata Metro stations named after Bengal’s revolutionaries?",
+      "explanation": "Early twentieth-century Bengal became a hub of resistance against British rule, producing Subhas Chandra Bose, Khudiram Bose (executed at 18), Surya Sen, and Jatindra Nath Das. Kolkata Metro later honoured them across daily commutes—turning stations like Netaji, Masterda Surya Sen, and Shahid Khudiram into living memorials.",
+      "period": "modern",
+      "subPeriod": "Freedom Struggle",
+      "theme": "Culture",
+      "dateLabel": "Early 20th c. – 2009"
+    },
+    {
+      "id": "independence-day-august-15",
+      "question": "Why was August 15 specifically chosen as India’s Independence Day?",
+      "explanation": "After nearly two centuries of British rule, India’s freedom date wasn’t picked by an Indian leader. Last Viceroy Lord Mountbatten selected August 15, 1947, marking the second anniversary of Japan’s World War II surrender in 1945. Midnight brought Nehru’s “Tryst with Destiny” alongside the trauma of Partition.",
+      "period": "modern",
+      "subPeriod": "Independence",
+      "theme": "Politics",
+      "dateLabel": "15 August 1947"
+    },
+    {
+      "id": "why-partition-happened",
+      "question": "Why was British India partitioned into India and Pakistan in 1947?",
+      "explanation": "Historians cite multiple forces: British divide-and-rule and a rushed exit, Muslim League leaders fearing marginalisation in a united Hindu-majority state, failed power-sharing talks with Congress, and rising communal riots. Cyril Radcliffe’s hurried border displaced roughly 14 million people and claimed hundreds of thousands of lives.",
+      "period": "modern",
+      "subPeriod": "Independence",
+      "theme": "Politics",
+      "dateLabel": "1947"
+    },
+    {
+      "id": "linguistic-reorganisation-states",
+      "question": "Why are most Indian states drawn around languages?",
+      "explanation": "British India’s provinces reflected colonial convenience, not local tongues. After Potti Sriramulu’s 1952 fast led to Telugu-speaking Andhra, the States Reorganisation Act (1956) redrew India along linguistic lines. Though some leaders feared disunity, many historians credit linguistic states with strengthening Indian democracy and regional identities.",
+      "period": "post-modern",
+      "subPeriod": "Nation Building",
+      "theme": "Language",
+      "dateLabel": "1953 – 1956"
+    },
+    {
+      "id": "green-revolution-indian-diet",
+      "question": "How did a 1960s food crisis change what Indians eat every day?",
+      "explanation": "Severe mid-1960s droughts left India reliant on imported American wheat. Through M.S. Swaminathan and Norman Borlaug’s Green Revolution—high-yield wheat and rice seeds, irrigation, and fertilisers—India achieved food security. Yet everyday diets shifted heavily toward wheat and rice, sidelining traditional millets while straining Punjab and Haryana’s groundwater.",
+      "period": "post-modern",
+      "subPeriod": "Nation Building",
+      "theme": "Food",
+      "dateLabel": "1960s – 1970s"
+    },
+    {
+      "id": "amul-white-revolution",
+      "question": "How did a small Gujarat farmers’ protest create Amul and the White Revolution?",
+      "explanation": "Tired of exploitative middlemen in 1946, dairy farmers in Anand formed a cooperative led by Tribhuvandas Patel. Under Verghese Kurien, Amul’s success inspired Operation Flood in 1970—the White Revolution. Connecting millions of rural producers directly to cities turned milk-scarce India into the world’s largest milk producer.",
+      "period": "post-modern",
+      "subPeriod": "Nation Building",
+      "theme": "Food",
+      "dateLabel": "1946 – 1970s"
+    },
+    {
+      "id": "1971-war-bangladesh-formation",
+      "question": "How did the 1971 Indo-Pak War create Bangladesh?",
+      "explanation": "After West Pakistan’s military launched a brutal crackdown on East Pakistan’s Bengali autonomy movement following the 1970 elections, roughly ten million refugees fled into India. In December 1971, a thirteen-day war ended with Pakistani forces surrendering in Dhaka—redrawing South Asia’s map and establishing independent Bangladesh.",
+      "period": "post-modern",
+      "subPeriod": "Wars & Defence",
+      "theme": "Politics",
+      "dateLabel": "December 1971"
+    },
+    {
+      "id": "pokhran-nuclear-tests",
+      "question": "Why did India test nuclear weapons in Rajasthan’s Pokhran desert?",
+      "explanation": "Facing regional security threats, India first tested a nuclear device in 1974 (“Smiling Buddha”) under Indira Gandhi, followed by five Pokhran-II tests in 1998 under Atal Bihari Vajpayee and scientists including A.P.J. Abdul Kalam. Sanctions followed initially, before India’s No First Use doctrine gained diplomatic acceptance.",
+      "period": "post-modern",
+      "subPeriod": "Wars & Defence",
+      "theme": "Science",
+      "dateLabel": "1974 & 1998"
+    },
+    {
+      "id": "kashmiri-pandit-exodus",
+      "question": "What caused the 1990 exodus of Kashmiri Pandits?",
+      "explanation": "As armed insurgency erupted in Kashmir in 1989–1990, targeted killings, threats, and insecurity drove most Kashmiri Pandits from the valley into camps across Jammu and Delhi. Displaced families cite militant intimidation and state failure; observers and political groups continue debating responsibility, exact figures, and safe return.",
+      "period": "post-modern",
+      "subPeriod": "Modern Society",
+      "theme": "Politics",
+      "dateLabel": "1989 – 1990"
+    },
+    {
+      "id": "obc-mandal-commission",
+      "question": "What is the Mandal Commission—and why does OBC reservation still spark debate?",
+      "explanation": "In 1990, V.P. Singh’s government implemented the 1979 Mandal Commission’s 27 percent central job quota for Other Backward Classes. Supporters view it as vital social justice for underrepresented groups; critics argue it affects merit and deepens caste divides. The Supreme Court upheld it in 1992.",
+      "period": "post-modern",
+      "subPeriod": "Modern Society",
+      "theme": "Politics",
+      "dateLabel": "1979 – 1992"
+    },
+    {
+      "id": "babri-masjid-ram-mandir",
+      "question": "What is the history behind Ayodhya’s Babri Masjid–Ram Mandir dispute?",
+      "explanation": "Ayodhya’s sixteenth-century Babri Masjid—on land revered by Hindus as Lord Rama’s birthplace—sparked fierce legal and political battles, peaking when a mob demolished it in 1992. In 2019, India’s Supreme Court awarded the site for a temple (opened 2024), allotting alternate land for a mosque, amid ongoing debate.",
+      "period": "post-modern",
+      "subPeriod": "Modern Society",
+      "theme": "Religion",
+      "dateLabel": "1992 – 2024"
+    },
+    {
+      "id": "kargil-war-1999",
+      "question": "Why is the 1999 Kargil War remembered as India’s first televised conflict?",
+      "explanation": "In May 1999, Pakistani soldiers and militants crossed the Line of Control to occupy high-altitude Indian posts overlooking Ladakh’s Srinagar–Leh highway. Under Operation Vijay, Indian troops recaptured steep ridges including Tololing and Tiger Hill by July 26. Live TV coverage brought frontline sacrifice into Indian living rooms.",
+      "period": "post-modern",
+      "subPeriod": "Wars & Defence",
+      "theme": "Politics",
+      "dateLabel": "May – July 1999"
+    },
+    {
+      "id": "india-it-boom-silicon-valley",
+      "question": "How did Bengaluru become India’s “Silicon Valley”?",
+      "explanation": "Decades before startups, Bengaluru hosted premier science and public-sector hubs like IISc, HAL, and ISRO. After 1991 economic liberalisation, private firms like Infosys, Wipro, and TCS tapped English-speaking engineers, satellite links, and the global Y2K bug rush—turning Bengaluru and India into a global software powerhouse.",
+      "period": "post-modern",
+      "subPeriod": "Digital India",
+      "theme": "Science",
+      "dateLabel": "1985 – 2000s"
+    },
+    {
+      "id": "indian-airports-political-names",
+      "question": "Why are almost all major Indian airports named after political leaders and icons?",
+      "explanation": "From Delhi’s Indira Gandhi and Mumbai’s Chhatrapati Shivaji Maharaj to Kolkata’s Netaji Subhas Chandra Bose and Bengaluru’s Kempegowda, Indian governments name airports after national leaders, freedom fighters, and regional founders. Supporters see public tribute, while critics note naming choices often reflect ruling-party politics and regional lobbying.",
+      "period": "post-modern",
+      "subPeriod": "Modern Society",
+      "theme": "Culture",
+      "dateLabel": "1980s – Present"
     }
   ]
 }
