@@ -48,6 +48,7 @@
       "Mughal",
       "Sikh",
       "Maratha",
+      "British Raj",
       "Freedom Struggle",
       "Independence",
       "Nation Building",
@@ -355,6 +356,15 @@
       "dateLabel": "~17th – 18th c. CE"
     },
     {
+      "id": "why-delhi-is-capital",
+      "question": "Why is Delhi—and not Kolkata or Mumbai—the capital of India?",
+      "explanation": "Until 1911, Calcutta was British India’s capital. Seeking distance from Bengal’s growing nationalist movement and a more central seat, King George V moved the capital to Delhi, invoking the imperial prestige of past Sultanate and Mughal rulers. Architects Lutyens and Baker then designed New Delhi, inaugurated in 1931.",
+      "period": "modern",
+      "subPeriod": "British Raj",
+      "theme": "Politics",
+      "dateLabel": "1911 – 1931"
+    },
+    {
       "id": "gandhi-influence-satyagraha",
       "question": "How did Mahatma Gandhi reshape both India’s freedom struggle and global protest?",
       "explanation": "Using satyagraha (non-violent resistance) and khadi, Gandhi transformed an elite political push into a mass movement through campaigns like the 1930 Salt March and Quit India. While historians debate his strategies alongside revolutionary and constitutional efforts, his methods directly inspired Martin Luther King Jr. and Nelson Mandela.",
@@ -398,6 +408,24 @@
       "subPeriod": "Nation Building",
       "theme": "Language",
       "dateLabel": "1953 – 1956"
+    },
+    {
+      "id": "iit-barc-isro-nehru-vision",
+      "question": "How did newly independent, impoverished India build IITs, BARC, and ISRO?",
+      "explanation": "Despite deep poverty after 1947, Jawaharlal Nehru backed scientists Homi Bhabha and Vikram Sarabhai to build elite institutions: IIT Kharagpur (1951), BARC’s precursor (1954), and ISRO’s precursor (1962, becoming ISRO in 1969). Critics note primary schooling lagged, yet these hubs powered India’s engineering, nuclear, and space ambitions.",
+      "period": "post-modern",
+      "subPeriod": "Nation Building",
+      "theme": "Science",
+      "dateLabel": "1951 – 1969"
+    },
+    {
+      "id": "gandhi-on-indian-currency",
+      "question": "Was Mahatma Gandhi always on Indian rupee notes?",
+      "explanation": "Surprisingly, no—after 1947, the Ashoka Lion replaced King George VI on banknotes. Gandhi appeared on 1969 centenary notes and a 1987 ₹500 note before becoming standard across all denominations in 1996. Cropped from a 1946 photograph, his face brought shared national recognition and a harder-to-counterfeit watermark.",
+      "period": "post-modern",
+      "subPeriod": "Nation Building",
+      "theme": "Culture",
+      "dateLabel": "1969 – 1996"
     },
     {
       "id": "green-revolution-indian-diet",
