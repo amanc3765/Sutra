@@ -141,6 +141,15 @@
       "dateLabel": "~1000 BCE – 4th c. CE"
     },
     {
+      "id": "ramayana-living-epic",
+      "question": "The Ramayana: An Epic That Lives Around Us",
+      "explanation": "As a modern Indian, you may encounter the Ramayana more often than you realise. You visit a Hanuman temple, recite or hear the Hanuman Chalisa, celebrate Ram Navami, watch Ravana's effigy burn on Dussehra, or light diyas on Diwali, remembering Rama's return to Ayodhya. You might watch a television adaptation, a film, an animated series or a theatrical Ramlila. You see its stories depicted in paintings, sculptures, dance performances and traditional puppetry. Its characters have become part of everyday language and imagination: Rama is invoked as an ideal of duty and just rule, Hanuman as a symbol of strength and devotion, and Ravana as a figure in discussions about arrogance and power. Even the phrase Ram Rajya carries the epic into conversations about governance and society. The Ramayana also shapes places and public life: Ayodhya is a major pilgrimage destination, while the Babri Masjid dispute and the Ram Janmabhoomi movement made it central to modern India's political and legal history. Across centuries, the story has travelled from Sanskrit poetry into regional languages, homes, temples, television screens and public debates. The Ramayana is not simply an ancient epic we read; it is a tradition we continue to worship, celebrate, perform, watch, interpret and debate.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Culture",
+      "dateLabel": "~6th c. BCE – Present"
+    },
+    {
       "id": "gotra-cow-pen",
       "question": "Why does gotra matter in many Indian marriages?",
       "explanation": "In many Hindu communities, gotra identifies a lineage traditionally associated with an ancestral sage. Some communities use it as a rule against marriage within the same gotra, treating members as belonging to a shared lineage. Gotra practices vary considerably across regions and communities, and their historical development is more complex than a single ancient rule.",
