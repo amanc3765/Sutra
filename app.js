@@ -1,30 +1,30 @@
 /**
  * Sutra — Everyday India, Traced Back in Time
- * Zero-dependency vanilla ES module powering filtering, search, hash routing,
+ * Zero-dependency vanilla ES module powering text-only history bytes,
+ * 3-pill filtering (Period, Sub-Period, Theme), search, hash routing,
  * and the reader modal directly from data/bytes.json.
  */
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{3,8}$/;
-const SAFE_IMAGE_PATH_RE = /^[a-zA-Z0-9._/-]+$/;
 
 const state = {
   meta: null,
   bytes: [],
   period: "all",
+  subPeriod: "all",
   theme: "all",
-  tag: "all",
   query: "",
   activeByteId: null,
-  tagsExpanded: false,
+  subPeriodsExpanded: false,
 };
 
 const els = {
   heroStats: document.getElementById("hero-stats"),
   periodFilters: document.getElementById("period-filters"),
   periodSummary: document.getElementById("period-summary"),
+  subPeriodFilters: document.getElementById("subperiod-filters"),
+  toggleSubPeriodsBtn: document.getElementById("toggle-subperiods-btn"),
   themeFilters: document.getElementById("theme-filters"),
-  tagFilters: document.getElementById("culture-filters"),
-  toggleTagsBtn: document.getElementById("toggle-cultures-btn"),
   searchInput: document.getElementById("search-input"),
   resultsCount: document.getElementById("results-count"),
   activeChips: document.getElementById("active-chips"),
@@ -44,8 +44,7 @@ const els = {
   readerNext: document.getElementById("reader-next"),
   readerPosition: document.getElementById("reader-position"),
   readerCopyLink: document.getElementById("reader-copy-link"),
-  readerMedia: document.getElementById("reader-media"),
-  readerMetaRow: document.getElementById("reader-meta-row"),
+  readerDate: document.getElementById("reader-date"),
   readerHook: document.getElementById("reader-hook"),
   readerExplanation: document.getElementById("reader-explanation"),
   readerTags: document.getElementById("reader-tags"),
@@ -62,13 +61,6 @@ function safeAccent(color) {
   return typeof color === "string" && HEX_COLOR_RE.test(color) ? color : "#D49A52";
 }
 
-function safeImagePath(path) {
-  if (typeof path !== "string") return null;
-  if (!SAFE_IMAGE_PATH_RE.test(path)) return null;
-  if (path.startsWith("/") || path.includes("..")) return null;
-  return path;
-}
-
 function getPeriodMeta(periodId) {
   return (
     state.meta?.periods?.find((p) => p.id === periodId) || {
@@ -81,20 +73,16 @@ function getPeriodMeta(periodId) {
   );
 }
 
+function getAllSubPeriods() {
+  const configured = state.meta?.subPeriods || [];
+  const discovered = state.bytes.map((b) => b.subPeriod).filter(Boolean);
+  return [...new Set([...configured, ...discovered])];
+}
+
 function getAllThemes() {
   const configured = state.meta?.themes || [];
   const discovered = state.bytes.map((b) => b.theme).filter(Boolean);
   return [...new Set([...configured, ...discovered])];
-}
-
-function getAllTagsWithCounts() {
-  const counts = new Map();
-  for (const item of state.bytes) {
-    for (const tag of item.tags || []) {
-      counts.set(tag, (counts.get(tag) || 0) + 1);
-    }
-  }
-  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
 function matchesSearch(item, q) {
@@ -104,10 +92,11 @@ function matchesSearch(item, q) {
     item.question,
     item.explanation,
     item.dateLabel,
-    item.theme,
     periodLabel,
-    ...(item.tags || []),
+    item.subPeriod,
+    item.theme,
   ]
+    .filter(Boolean)
     .join(" ")
     .toLowerCase();
   return haystack.includes(q);
@@ -117,8 +106,8 @@ function getFilteredBytes() {
   const q = state.query.trim().toLowerCase();
   return state.bytes.filter((item) => {
     if (state.period !== "all" && item.period !== state.period) return false;
+    if (state.subPeriod !== "all" && item.subPeriod !== state.subPeriod) return false;
     if (state.theme !== "all" && item.theme !== state.theme) return false;
-    if (state.tag !== "all" && !(item.tags || []).includes(state.tag)) return false;
     return matchesSearch(item, q);
   });
 }
@@ -127,8 +116,8 @@ function renderStats() {
   const stats = [
     { value: state.bytes.length, label: "Bytes" },
     { value: state.meta.periods.length, label: "Periods" },
+    { value: getAllSubPeriods().length, label: "Sub-Periods" },
     { value: getAllThemes().length, label: "Themes" },
-    { value: getAllTagsWithCounts().length, label: "Tags" },
   ];
 
   const nodes = stats.map(({ value, label }) => {
@@ -188,11 +177,49 @@ function renderPeriodFilters() {
   }
 }
 
+function renderSubPeriodFilters() {
+  const subPeriods = getAllSubPeriods();
+  const counts = new Map();
+  for (const item of state.bytes) {
+    if (item.subPeriod) {
+      counts.set(item.subPeriod, (counts.get(item.subPeriod) || 0) + 1);
+    }
+  }
+
+  const allBtn = el(
+    "button",
+    `filter-pill${state.subPeriod === "all" ? " is-active" : ""}`,
+    "All Sub-Periods"
+  );
+  allBtn.type = "button";
+  allBtn.dataset.subperiod = "all";
+
+  const subBtns = subPeriods.map((sub) => {
+    const btn = el("button", `filter-pill${state.subPeriod === sub ? " is-active" : ""}`);
+    btn.type = "button";
+    btn.dataset.subperiod = sub;
+    btn.append(el("span", "", sub), el("span", "filter-pill-count", counts.get(sub) || 0));
+    return btn;
+  });
+
+  els.subPeriodFilters.replaceChildren(allBtn, ...subBtns);
+  els.subPeriodFilters.classList.toggle("is-expanded", state.subPeriodsExpanded);
+
+  const hasOverflow = subPeriods.length > 10;
+  els.toggleSubPeriodsBtn.hidden = !hasOverflow;
+  els.toggleSubPeriodsBtn.textContent = state.subPeriodsExpanded
+    ? "Show fewer"
+    : `Show all (${subPeriods.length})`;
+  els.toggleSubPeriodsBtn.setAttribute("aria-expanded", String(state.subPeriodsExpanded));
+}
+
 function renderThemeFilters() {
   const themes = getAllThemes();
   const counts = new Map();
   for (const item of state.bytes) {
-    counts.set(item.theme, (counts.get(item.theme) || 0) + 1);
+    if (item.theme) {
+      counts.set(item.theme, (counts.get(item.theme) || 0) + 1);
+    }
   }
 
   const allBtn = el("button", `filter-pill${state.theme === "all" ? " is-active" : ""}`, "All Themes");
@@ -210,30 +237,6 @@ function renderThemeFilters() {
   els.themeFilters.replaceChildren(allBtn, ...themeBtns);
 }
 
-function renderTagFilters() {
-  const tags = getAllTagsWithCounts();
-
-  const allBtn = el("button", `filter-pill${state.tag === "all" ? " is-active" : ""}`, "All Tags");
-  allBtn.type = "button";
-  allBtn.dataset.tag = "all";
-
-  const tagBtns = tags.map(([tag, count]) => {
-    const btn = el("button", `filter-pill${state.tag === tag ? " is-active" : ""}`);
-    btn.type = "button";
-    btn.dataset.tag = tag;
-    btn.append(el("span", "", tag), el("span", "filter-pill-count", count));
-    return btn;
-  });
-
-  els.tagFilters.replaceChildren(allBtn, ...tagBtns);
-  els.tagFilters.classList.toggle("is-expanded", state.tagsExpanded);
-
-  const hasOverflow = tags.length + 1 > 8;
-  els.toggleTagsBtn.hidden = !hasOverflow;
-  els.toggleTagsBtn.textContent = state.tagsExpanded ? "Show fewer" : `Show all (${tags.length})`;
-  els.toggleTagsBtn.setAttribute("aria-expanded", String(state.tagsExpanded));
-}
-
 function renderActiveStatus(filteredCount) {
   const total = state.bytes.length;
   els.resultsCount.textContent =
@@ -245,11 +248,11 @@ function renderActiveStatus(filteredCount) {
   if (state.period !== "all") {
     chips.push({ kind: "period", label: `Period: ${getPeriodMeta(state.period).label}` });
   }
+  if (state.subPeriod !== "all") {
+    chips.push({ kind: "subPeriod", label: `Sub-Period: ${state.subPeriod}` });
+  }
   if (state.theme !== "all") {
     chips.push({ kind: "theme", label: `Theme: ${state.theme}` });
-  }
-  if (state.tag !== "all") {
-    chips.push({ kind: "tag", label: `Tag: ${state.tag}` });
   }
   if (state.query.trim()) {
     chips.push({ kind: "query", label: `Search: "${state.query.trim()}"` });
@@ -269,24 +272,43 @@ function renderActiveStatus(filteredCount) {
   els.clearFiltersBtn.hidden = chips.length === 0;
 }
 
-function buildMediaNode(item) {
-  const src = safeImagePath(item.image);
-  if (!src) {
-    const fallback = el("div", "media-fallback");
-    fallback.append(el("span", "media-fallback-era", getPeriodMeta(item.period).label));
-    return fallback;
-  }
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = item.imageAlt || item.question || "";
-  img.loading = "lazy";
-  return img;
-}
-
 function buildEraDot() {
   const dot = el("span", "era-dot");
   dot.setAttribute("aria-hidden", "true");
   return dot;
+}
+
+function buildThreePills(item, periodMeta, variant) {
+  const isCard = variant === "card";
+  const base = isCard ? "tag-mini" : "filter-pill";
+  const accent = safeAccent(periodMeta.accent);
+  const pills = [];
+
+  const periodPill = el("button", `${base} ${base}--period`);
+  periodPill.type = "button";
+  periodPill.style.setProperty("--era-color", accent);
+  periodPill.dataset[isCard ? "cardPeriod" : "jumpPeriod"] = item.period;
+  periodPill.title = `Filter by period: ${periodMeta.label}`;
+  periodPill.append(buildEraDot(), el("span", "", periodMeta.label));
+  pills.push(periodPill);
+
+  if (item.subPeriod) {
+    const subPill = el("button", `${base} ${base}--subperiod`, item.subPeriod);
+    subPill.type = "button";
+    subPill.dataset[isCard ? "cardSubperiod" : "jumpSubperiod"] = item.subPeriod;
+    subPill.title = `Filter by sub-period: ${item.subPeriod}`;
+    pills.push(subPill);
+  }
+
+  if (item.theme) {
+    const themePill = el("button", `${base} ${base}--theme`, item.theme);
+    themePill.type = "button";
+    themePill.dataset[isCard ? "cardTheme" : "jumpTheme"] = item.theme;
+    themePill.title = `Filter by theme: ${item.theme}`;
+    pills.push(themePill);
+  }
+
+  return pills;
 }
 
 function renderGrid() {
@@ -302,27 +324,17 @@ function renderGrid() {
   els.emptyState.hidden = true;
   const cards = filtered.map((item) => {
     const periodMeta = getPeriodMeta(item.period);
-    const article = el("article", "byte-card");
+    const article = el("article", "byte-card byte-card--text");
     article.dataset.byteId = item.id;
+    article.style.setProperty("--era-color", safeAccent(periodMeta.accent));
     article.tabIndex = 0;
     article.setAttribute("role", "button");
     article.setAttribute("aria-label", `Open byte: ${item.question}`);
 
-    const media = el("div", "byte-card-media");
-    media.append(buildMediaNode(item));
-
-    const badge = el("span", "card-era-badge");
-    badge.style.setProperty("--era-color", safeAccent(periodMeta.accent));
-    const badgeLabel = item.dateLabel ? `${periodMeta.label} \u00b7 ${item.dateLabel}` : periodMeta.label;
-    badge.append(buildEraDot(), el("span", "", badgeLabel));
-    media.append(badge);
-
     const body = el("div", "byte-card-body");
 
-    if (item.theme) {
-      const kicker = el("div", "card-kicker");
-      kicker.append(el("span", "card-theme", item.theme));
-      body.append(kicker);
+    if (item.dateLabel) {
+      body.append(el("p", "card-date", item.dateLabel));
     }
 
     body.append(
@@ -331,17 +343,12 @@ function renderGrid() {
     );
 
     const footer = el("div", "card-footer");
-    const tagsWrap = el("div", "card-tags");
-    for (const tag of item.tags || []) {
-      const tagBtn = el("button", "tag-mini", tag);
-      tagBtn.type = "button";
-      tagBtn.dataset.cardTag = tag;
-      tagsWrap.append(tagBtn);
-    }
-    footer.append(tagsWrap, el("span", "card-read-cue", "Focus \u2192"));
+    const pillsWrap = el("div", "card-tags");
+    pillsWrap.append(...buildThreePills(item, periodMeta, "card"));
+    footer.append(pillsWrap, el("span", "card-read-cue", "Focus \u2192"));
     body.append(footer);
 
-    article.append(media, body);
+    article.append(body);
     return article;
   });
 
@@ -350,15 +357,15 @@ function renderGrid() {
 
 function renderAll() {
   renderPeriodFilters();
+  renderSubPeriodFilters();
   renderThemeFilters();
-  renderTagFilters();
   renderGrid();
 }
 
 function resetFilters() {
   state.period = "all";
+  state.subPeriod = "all";
   state.theme = "all";
-  state.tag = "all";
   state.query = "";
   els.searchInput.value = "";
   renderAll();
@@ -384,49 +391,17 @@ function openByte(byteId, updateHash = true) {
   const navList = getCurrentListForNavigation();
   const idx = navList.findIndex((b) => b.id === item.id);
 
+  els.readerDialog.style.setProperty("--era-color", safeAccent(periodMeta.accent));
   els.readerPosition.textContent = `${idx + 1} / ${navList.length}`;
   els.readerPrev.disabled = navList.length <= 1;
   els.readerNext.disabled = navList.length <= 1;
 
-  els.readerMedia.replaceChildren(buildMediaNode(item));
-
-  const metaNodes = [];
-  const periodBadge = el("span", "meta-badge");
-  periodBadge.style.setProperty("--era-color", safeAccent(periodMeta.accent));
-  periodBadge.append(buildEraDot(), el("span", "", periodMeta.label));
-  metaNodes.push(periodBadge);
-
-  if (item.dateLabel) {
-    metaNodes.push(el("span", "meta-badge", item.dateLabel));
-  }
-  if (item.theme) {
-    metaNodes.push(el("span", "meta-badge meta-badge--theme", item.theme));
-  }
-  els.readerMetaRow.replaceChildren(...metaNodes);
-
+  els.readerDate.textContent = item.dateLabel || "";
+  els.readerDate.hidden = !item.dateLabel;
   els.readerHook.textContent = item.question;
   els.readerExplanation.textContent = item.explanation;
 
-  const tagButtons = [];
-  const jumpPeriod = el("button", "filter-pill", `${periodMeta.label} Period`);
-  jumpPeriod.type = "button";
-  jumpPeriod.dataset.jumpPeriod = item.period;
-  tagButtons.push(jumpPeriod);
-
-  if (item.theme) {
-    const jumpTheme = el("button", "filter-pill", item.theme);
-    jumpTheme.type = "button";
-    jumpTheme.dataset.jumpTheme = item.theme;
-    tagButtons.push(jumpTheme);
-  }
-
-  for (const tag of item.tags || []) {
-    const jumpTag = el("button", "filter-pill", tag);
-    jumpTag.type = "button";
-    jumpTag.dataset.jumpTag = tag;
-    tagButtons.push(jumpTag);
-  }
-  els.readerTags.replaceChildren(...tagButtons);
+  els.readerTags.replaceChildren(...buildThreePills(item, periodMeta, "reader"));
 
   els.readerBackdrop.hidden = false;
   document.body.classList.add("modal-open");
@@ -490,23 +465,23 @@ function bindEvents() {
     renderAll();
   });
 
+  els.subPeriodFilters.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-subperiod]");
+    if (!btn) return;
+    state.subPeriod = btn.dataset.subperiod;
+    renderAll();
+  });
+
+  els.toggleSubPeriodsBtn.addEventListener("click", () => {
+    state.subPeriodsExpanded = !state.subPeriodsExpanded;
+    renderSubPeriodFilters();
+  });
+
   els.themeFilters.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-theme]");
     if (!btn) return;
     state.theme = btn.dataset.theme;
     renderAll();
-  });
-
-  els.tagFilters.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-tag]");
-    if (!btn) return;
-    state.tag = btn.dataset.tag;
-    renderAll();
-  });
-
-  els.toggleTagsBtn.addEventListener("click", () => {
-    state.tagsExpanded = !state.tagsExpanded;
-    renderTagFilters();
   });
 
   els.searchInput.addEventListener("input", (e) => {
@@ -519,8 +494,8 @@ function bindEvents() {
     if (!btn) return;
     const kind = btn.dataset.removeFilter;
     if (kind === "period") state.period = "all";
+    if (kind === "subPeriod") state.subPeriod = "all";
     if (kind === "theme") state.theme = "all";
-    if (kind === "tag") state.tag = "all";
     if (kind === "query") {
       state.query = "";
       els.searchInput.value = "";
@@ -544,12 +519,26 @@ function bindEvents() {
     openByte(choice.id);
   });
 
-  // Card clicks & tag pivots
+  // Card clicks & 3-pill pivots
   els.byteGrid.addEventListener("click", (e) => {
-    const tagBtn = e.target.closest("[data-card-tag]");
-    if (tagBtn) {
+    const periodBtn = e.target.closest("[data-card-period]");
+    if (periodBtn) {
       e.stopPropagation();
-      state.tag = tagBtn.dataset.cardTag;
+      state.period = periodBtn.dataset.cardPeriod;
+      renderAll();
+      return;
+    }
+    const subBtn = e.target.closest("[data-card-subperiod]");
+    if (subBtn) {
+      e.stopPropagation();
+      state.subPeriod = subBtn.dataset.cardSubperiod;
+      renderAll();
+      return;
+    }
+    const themeBtn = e.target.closest("[data-card-theme]");
+    if (themeBtn) {
+      e.stopPropagation();
+      state.theme = themeBtn.dataset.cardTheme;
       renderAll();
       return;
     }
@@ -592,14 +581,14 @@ function bindEvents() {
 
   els.readerTags.addEventListener("click", (e) => {
     const periodBtn = e.target.closest("[data-jump-period]");
+    const subBtn = e.target.closest("[data-jump-subperiod]");
     const themeBtn = e.target.closest("[data-jump-theme]");
-    const tagBtn = e.target.closest("[data-jump-tag]");
-    if (!periodBtn && !themeBtn && !tagBtn) return;
+    if (!periodBtn && !subBtn && !themeBtn) return;
 
     resetFilters();
     if (periodBtn) state.period = periodBtn.dataset.jumpPeriod;
+    if (subBtn) state.subPeriod = subBtn.dataset.jumpSubperiod;
     if (themeBtn) state.theme = themeBtn.dataset.jumpTheme;
-    if (tagBtn) state.tag = tagBtn.dataset.jumpTag;
     closeByte();
     renderAll();
   });

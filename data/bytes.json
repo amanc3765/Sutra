@@ -2,14 +2,14 @@
   "meta": {
     "siteTitle": "Sutra",
     "subtitle": "Everyday India, Traced Back in Time",
-    "description": "Short 50-word history bytes connecting everyday Indian life back to the eras that shaped it.",
+    "description": "Short 50-word text bytes connecting everyday Indian life back to the eras that shaped it.",
     "periods": [
       {
         "id": "ancient",
         "label": "Ancient",
         "span": "~3300 BCE – 600 CE",
         "accent": "#D49A52",
-        "summary": "Indus Valley cities, Vedic traditions, classical empires, and foundational sciences."
+        "summary": "Indus Valley cities, Vedic traditions, Buddhism & Jainism, Mauryan & Gupta empires."
       },
       {
         "id": "medieval",
@@ -23,36 +23,198 @@
         "label": "Modern",
         "span": "1750 – 1947",
         "accent": "#7EA394",
-        "summary": "Colonial encounters, railways, social reform movements, and the freedom struggle."
+        "summary": "Colonial encounters, social reform movements, and the freedom struggle."
       },
       {
         "id": "post-modern",
         "label": "Post-Modern",
         "span": "1947 – Present",
         "accent": "#B38A9E",
-        "summary": "Independent India, agricultural transformation, pop culture, and digital public infrastructure."
+        "summary": "Independent India, agricultural transformation, pop culture, and digital infrastructure."
       }
     ],
+    "subPeriods": [
+      "Indus",
+      "Vedic",
+      "Buddhism",
+      "Jainism",
+      "Buddhism & Jainism",
+      "Mauryan",
+      "Ashoka",
+      "Gupta"
+    ],
     "themes": [
-      "Rituals",
+      "Culture",
+      "Religion",
+      "Language",
+      "Science",
       "Food",
-      "Clothes",
-      "Music",
-      "Health",
-      "Science"
+      "Clothing",
+      "Politics"
     ]
   },
   "bytes": [
     {
+      "id": "india-hindu-sindhu-name",
+      "question": "Why do “India” and “Hindu” both come from the same river?",
+      "explanation": "Historically, locals called their land Bharat or Jambudvipa (rose-apple island), not India. The English name began with Sanskrit Sindhu, meaning the Indus River. Ancient Persians shifted it to Hindu, Greeks reshaped that into Indus, and Europeans derived India—tying both words to one river.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Language",
+      "dateLabel": "~1st millennium BCE onward"
+    },
+    {
+      "id": "indus-earliest-civilisation",
+      "question": "What was India’s earliest civilisation—and how big was it?",
+      "explanation": "Long before classical empires, the Indus Civilisation flourished roughly 4,500 years ago across Harappa, Mohenjo-daro, and port-city Lothal. Spanning about 1.3 million square kilometres alongside Mesopotamia and Egypt, it was India’s earliest urban culture—known for standardised bricks, weights, overseas trade, and a still-undeciphered script.",
+      "period": "ancient",
+      "subPeriod": "Indus",
+      "theme": "Culture",
+      "dateLabel": "~2500 – 1700 BCE"
+    },
+    {
+      "id": "indus-urban-sanitation",
+      "question": "How did 4,500-year-old Indus cities plan drainage better than many modern towns and villages?",
+      "explanation": "Mohenjo-daro’s lower city used a right-angled street grid with covered brick sewers and manhole covers. Nearly every home had a watertight brick bathroom sloping outward. Wastewater entered settling pits so solids sank before reaching main drains, while wall chutes dropped household garbage straight into street bins.",
+      "period": "ancient",
+      "subPeriod": "Indus",
+      "theme": "Science",
+      "dateLabel": "~2500 – 1700 BCE"
+    },
+    {
+      "id": "sanskrit-varsha-rain-year",
+      "question": "Why does the Sanskrit word varsha mean both “rain” and “year”?",
+      "explanation": "The Himalayas act as a giant climate wall, blocking freezing Central Asian winds while trapping monsoon clouds inside India. Together, the summer and retreating winter monsoons governed farming and life so completely that ancient Indians measured time by them: in Sanskrit, varsha means both rain and year.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Language",
+      "dateLabel": "~1500 BCE onward"
+    },
+    {
       "id": "vedic-wedding-fire",
       "question": "Why do couples walk around fire at Indian weddings?",
       "explanation": "In early Vedic culture (~1500 BCE), fire (Agni) anchored every home as the divine witness whose light left nothing hidden. Couples circled Agni and took seven steps (Saptapadi) sealing lifelong friendship—a 3,000-year-old rite that still legally completes Hindu marriages in India today.",
-      "image": "images/vedic-wedding-fire.jpg",
-      "imageAlt": "A glowing Vedic sacred fire in a carved hearth surrounded by marigold petals and brass lamps as a wedding couple circles it",
       "period": "ancient",
-      "dateLabel": "~1500 – 500 BCE",
-      "theme": "Rituals",
-      "tags": ["Vedic", "Sanskrit Tradition", "Pan-Indian"]
+      "subPeriod": "Vedic",
+      "theme": "Culture",
+      "dateLabel": "~1500 – 500 BCE"
+    },
+    {
+      "id": "vedic-caste-system-origin",
+      "question": "How did the caste system start in Vedic India?",
+      "explanation": "Early Rigvedic hymns describe fluid occupations inside one family—a poet with a healer father and corn-grinding mother. The fourfold varna hierarchy appears only once, in a late hymn (Purusha Sukta). Over later Vedic centuries, status hardened around birth, purity rules, and occupation into endogamous jatis.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Culture",
+      "dateLabel": "~1500 – 500 BCE"
+    },
+    {
+      "id": "ramayana-mahabharata-vedic-roots",
+      "question": "How are the Ramayana and Mahabharata connected to Vedic India?",
+      "explanation": "Both epics evolved out of northern India’s late Vedic kingdoms. The Mahabharata echoes a clan war around Hastinapura and Indraprastha (modern Delhi), reaching its final shape around the fourth century CE. Valmiki’s core Ramayana began around the sixth century BCE, picturing settled kingdoms like Ayodhya.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Religion",
+      "dateLabel": "~1000 BCE – 4th c. CE"
+    },
+    {
+      "id": "gotra-cow-pen",
+      "question": "Why does “gotra” matter at Indian weddings when it literally means a cow pen?",
+      "explanation": "In early Vedic pastoral communities, gotra meant a shared cow pen, and later the clan sharing it. Priestly families eventually traced these clans to legendary sages. While jati required marrying within one’s caste, gotra required marrying outside one’s lineage—a rule absent from the earliest hymns.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Culture",
+      "dateLabel": "~1500 – 500 BCE"
+    },
+    {
+      "id": "sanskrit-mother-of-languages",
+      "question": "Is Sanskrit really the mother of Indian languages?",
+      "explanation": "Sanskrit shaped most modern northern Indian languages—like Hindi, Bengali, Marathi, and Gujarati—through regional Prakrits. South India’s Dravidian tongues (like Tamil and Telugu) evolved independently yet absorbed deep Sanskrit vocabulary. Globally, Sanskrit belongs to the Indo-European family, sharing ancient roots with Persian, Greek, Latin, and English.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Language",
+      "dateLabel": "~1500 BCE onward"
+    },
+    {
+      "id": "why-cow-is-sacred-india",
+      "question": "Why is the cow sacred—and beef taboo—in India?",
+      "explanation": "In Vedic pastoral life, milk cows were prized as aghnya (“not to be killed”), though older cattle were sometimes sacrificed and eaten. As settled farming expanded and Buddhist and Jain non-violence (ahimsa) gained prestige, beef became taboo; by the Epics, the cow’s sacred status was firmly established.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Food",
+      "dateLabel": "~1500 BCE – 4th c. CE"
+    },
+    {
+      "id": "karma-rebirth-not-always-vedic",
+      "question": "Have Indians always believed in karma and rebirth?",
+      "explanation": "The earliest Vedic hymns show no clear belief in rebirth, picturing instead a happy afterlife with ancestors. Later ritual texts introduced dying again once earned merit ran out. Only in the early Upanishads did rebirth shift back to earth, tied directly to desire and karma.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Religion",
+      "dateLabel": "~7th – 4th c. BCE"
+    },
+    {
+      "id": "india-birthplace-buddhism-jainism",
+      "question": "How did India become the birthplace of both Buddhism and Jainism?",
+      "explanation": "Around the sixth to fifth centuries BCE, rising Gangetic towns and skepticism toward costly Vedic sacrifices sparked a spiritual revolution in eastern India. Both Mahavira (Jainism) and Gautama Buddha (Buddhism) emerged from this ferment, answering ritual hierarchy with non-violence (ahimsa) and personal ethics that reshaped Asia.",
+      "period": "ancient",
+      "subPeriod": "Buddhism & Jainism",
+      "theme": "Religion",
+      "dateLabel": "~6th – 5th c. BCE"
+    },
+    {
+      "id": "why-jain-food-skips-roots",
+      "question": "Why do Jain meals skip root vegetables and eating after sunset?",
+      "explanation": "Classical Jainism teaches that living souls inhabit animals, plants, microbes, earth, water, air, and fire. Because harming life coats the soul with subtle karma, traditional rules skip meat, root vegetables, honey, alcohol, and meals after sunset to protect even tiny, unseen organisms.",
+      "period": "ancient",
+      "subPeriod": "Jainism",
+      "theme": "Food",
+      "dateLabel": "~6th – 5th c. BCE onward"
+    },
+    {
+      "id": "saffron-robes-hindu-buddhist",
+      "question": "Why do both Hindu sadhus and Buddhist monks wear saffron robes?",
+      "explanation": "Both Hindu sadhus and Buddhist monks draw from ancient India’s shared ascetic tradition. Renouncers wore simple cloth stained earthy saffron, ochre, or yellow using inexpensive natural dyes like mud, bark, or turmeric. Over time, the colour symbolised renunciation, humility, and purifying fire across both traditions.",
+      "period": "ancient",
+      "subPeriod": "Buddhism",
+      "theme": "Clothing",
+      "dateLabel": "~6th c. BCE onward"
+    },
+    {
+      "id": "chanakya-politics-and-strategy",
+      "question": "Why do Indians still call sharp political strategy “Chanakya-niti”?",
+      "explanation": "Attributed to Kautilya (Chanakya), the Arthashastra detailed cold-eyed statecraft roughly 1,800 years before Machiavelli. Covering taxation, spies, and diplomacy, it framed the famous Mandala theory: your immediate neighbour acts as a natural rival, while your enemy’s enemy becomes your natural ally—still invoked in Indian politics today.",
+      "period": "ancient",
+      "subPeriod": "Mauryan",
+      "theme": "Politics",
+      "dateLabel": "~4th c. BCE – 3rd c. CE"
+    },
+    {
+      "id": "chandashoka-to-dharmashoka",
+      "question": "How did ruthless “Chandashoka” become peaceful “Dharmashoka”?",
+      "explanation": "Later Buddhist chronicles dramatised young Ashoka as ruthless Chandashoka (“fierce Ashoka”) before becoming virtuous Dharmashoka. His own rock edicts show he turned earnest after the bloody Kalinga war—replacing military conquest with dharma (ethical rule and tolerance), while keeping his empire intact as a pragmatic ruler.",
+      "period": "ancient",
+      "subPeriod": "Ashoka",
+      "theme": "Politics",
+      "dateLabel": "~270 – 232 BCE"
+    },
+    {
+      "id": "ashoka-emblem-and-chakra",
+      "question": "How is Emperor Ashoka connected to India’s national emblem and flag?",
+      "explanation": "India’s national emblem—four back-to-back lions on every passport and coin—comes from Emperor Ashoka’s 2,200-year-old sandstone pillar at Sarnath. The 24-spoke wheel spinning on India’s tricolour flag comes from that pillar’s dharmachakra (wheel of law), adopted in 1947 to signify ethical governance and constant progress.",
+      "period": "ancient",
+      "subPeriod": "Ashoka",
+      "theme": "Culture",
+      "dateLabel": "~3rd c. BCE"
+    },
+    {
+      "id": "delhi-iron-pillar-metallurgy",
+      "question": "Why hasn’t Delhi’s 1,600-year-old Iron Pillar rusted?",
+      "explanation": "Standing over seven metres tall in Delhi’s Qutb complex, this Gupta-era wrought-iron pillar has barely rusted outdoors. Ancient Indian smiths forge-welded high-phosphorus iron, naturally forming a thin, tightly bonded protective iron-phosphate oxide layer on its surface that shields the metal from monsoon corrosion.",
+      "period": "ancient",
+      "subPeriod": "Gupta",
+      "theme": "Science",
+      "dateLabel": "~4th – 5th c. CE"
     }
   ]
 }

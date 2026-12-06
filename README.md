@@ -12,7 +12,7 @@ Built with plain **HTML, CSS, JavaScript, and a single JSON dataset (`data/bytes
 Sutra/
 ├── index.html          # Page layout & reader modal
 ├── styles.css          # Warm archival dark theme & responsive styles
-├── app.js              # Filtering (Period, Theme, Culture), search, hash URLs
+├── app.js              # Filtering (Period, Sub-Period, Theme), search, hash URLs
 ├── server.py           # Lightweight local Python server (default port 8080)
 ├── data/
 │   └── bytes.json      # All history bytes & period/theme definitions (edit here!)
@@ -47,26 +47,23 @@ Every future commit (or edit made directly in GitHub's web editor) updates the l
 
 ## How to Add a New History Byte
 
-1. *(Optional)* Drop an image into `images/` (landscape `16:10` works best; if omitted, the site renders a clean archival placeholder automatically).
-2. Open `data/bytes.json` and append a new object inside the `"bytes"` array:
+Open `data/bytes.json` and append a new text-only object inside the `"bytes"` array with its **3 pills** (`period`, `subPeriod`, and `theme`):
 
 ```json
 {
   "id": "unique-url-slug",
   "question": "Why do we do X today?",
   "explanation": "A crisp ~50-word explanation connecting today's everyday habit directly back to its historical roots.",
-  "image": "images/your-image.jpg",
-  "imageAlt": "Accessible description of the image",
   "period": "ancient",
-  "dateLabel": "~1500 – 500 BCE",
-  "theme": "Rituals",
-  "tags": ["Vedic", "Pan-Indian"]
+  "subPeriod": "Vedic",
+  "theme": "Culture",
+  "dateLabel": "~1500 – 500 BCE"
 }
 ```
 
 ### Good to Know
 - **Valid `period` values**: `"ancient"`, `"medieval"`, `"modern"`, `"post-modern"`.
-- **New themes & tags are automatic**: If you add `"theme": "Architecture"` or `"tags": ["Chola"]` to any byte, the UI automatically creates the filter pill and counts — no JS edits required.
+- **New sub-periods & themes are automatic**: Adding a new `"subPeriod"` (e.g. `"Chola"`) or `"theme"` (e.g. `"Music"`) automatically creates its filter pill and count — no JS edits required.
 - **Direct shareable links**: Every byte automatically gets a shareable URL hash: `#byte/<id>` (for example, `#byte/vedic-wedding-fire`).
 
 ---

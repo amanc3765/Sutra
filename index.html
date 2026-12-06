@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sutra — Everyday India, Traced Back in Time</title>
-  <meta name="description" content="Short, visual history bytes connecting everyday Indian rituals, food, clothes, music, health, and science back to their Ancient, Medieval, Modern, and Post-Modern roots." />
+  <meta name="description" content="Short, text-only history bytes connecting everyday Indian culture, religion, language, science, food, and clothing back to their Ancient, Medieval, Modern, and Post-Modern roots." />
   <meta name="theme-color" content="#12100E" />
 
   <!-- Open Graph metadata for sharing -->
@@ -42,7 +42,7 @@
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="Search questions, eras, rituals, tags..."
+            placeholder="Search questions, periods, themes..."
             aria-label="Search history bytes"
             autocomplete="off"
           />
@@ -70,7 +70,7 @@
           <p class="eyebrow">Collection 01 · Indian History</p>
           <h1>History isn't in the past—it's hiding in plain sight today.</h1>
           <p class="hero-lead">
-            Short, visual bytes connecting everyday Indian rituals, food, clothes, music, health, and technology back to the eras that shaped them.
+            Short 50-word bytes connecting everyday Indian culture, religion, language, food, clothing, and science back to the eras that shaped them.
           </p>
         </div>
         <div class="hero-stats" id="hero-stats" aria-live="polite">
@@ -92,21 +92,21 @@
           </div>
         </div>
 
-        <!-- Theme & Culture Filters -->
+        <!-- Sub-Period & Theme Filters -->
         <div class="filter-rows">
           <div class="control-block">
-            <span class="control-label">Theme</span>
-            <div class="pill-row" id="theme-filters" role="group" aria-label="Filter by theme">
+            <div class="control-label-row">
+              <span class="control-label">Sub-Period</span>
+              <button type="button" class="text-btn" id="toggle-subperiods-btn" aria-expanded="false" hidden>Show all</button>
+            </div>
+            <div class="pill-row pill-row--subperiods" id="subperiod-filters" role="group" aria-label="Filter by sub-period">
               <!-- Populated dynamically -->
             </div>
           </div>
 
           <div class="control-block">
-            <div class="control-label-row">
-              <span class="control-label">Tags</span>
-              <button type="button" class="text-btn" id="toggle-cultures-btn" aria-expanded="false">Show all</button>
-            </div>
-            <div class="pill-row pill-row--cultures" id="culture-filters" role="group" aria-label="Filter by culture tag">
+            <span class="control-label">Theme</span>
+            <div class="pill-row" id="theme-filters" role="group" aria-label="Filter by theme">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -129,7 +129,7 @@
 
         <div class="empty-state" id="empty-state" hidden>
           <h3>No matching threads found</h3>
-          <p>Try clearing one of your period, theme, or culture filters—or search with a broader keyword.</p>
+          <p>Try clearing one of your period, sub-period, or theme filters—or search with a broader keyword.</p>
           <button type="button" class="btn-thread" id="empty-reset-btn">Show all bytes</button>
         </div>
       </div>
@@ -183,17 +183,12 @@
       </div>
 
       <div class="reader-scroll" id="reader-scroll">
-        <div class="reader-media" id="reader-media"></div>
-
         <div class="reader-body">
-          <div class="reader-meta-row" id="reader-meta-row"></div>
+          <p class="reader-date" id="reader-date"></p>
           <h2 class="reader-hook" id="reader-hook"></h2>
           <p class="reader-short-byte" id="reader-explanation"></p>
 
-          <section class="reader-section">
-            <h3>Tags</h3>
-            <div class="reader-tags" id="reader-tags"></div>
-          </section>
+          <div class="reader-tags" id="reader-tags" aria-label="Byte categories"></div>
         </div>
       </div>
     </article>
