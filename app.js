@@ -7,6 +7,24 @@
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{3,8}$/;
 
+const MEDIEVAL_SECTION_ORDER = [
+  "Delhi Sultanate",
+  "Mughal Empire",
+  "Rajput",
+  "Maritime Trade",
+  "Sikh",
+  "Maratha",
+];
+
+const MEDIEVAL_SECTION_META = {
+  "Delhi Sultanate": { span: "1206 – 1526 CE", major: true },
+  "Mughal Empire": { span: "1526 – 1750 CE", major: true },
+  Rajput: { span: "~6th – 12th c. CE", major: false },
+  "Maritime Trade": { span: "~1st – 13th c. CE", major: false },
+  Sikh: { span: "~15th – 17th c. CE", major: false },
+  Maratha: { span: "~17th – 18th c. CE", major: false },
+};
+
 const state = {
   meta: null,
   bytes: [],
@@ -73,10 +91,19 @@ function getPeriodMeta(periodId) {
   );
 }
 
-function getAllSubPeriods() {
+function getAllSubPeriods(periodFilter = "all") {
   const configured = state.meta?.subPeriods || [];
-  const discovered = state.bytes.map((b) => b.subPeriod).filter(Boolean);
-  return [...new Set([...configured, ...discovered])];
+  const source =
+    periodFilter === "all"
+      ? state.bytes
+      : state.bytes.filter((b) => b.period === periodFilter);
+  const present = new Set(source.map((b) => b.subPeriod).filter(Boolean));
+  if (periodFilter === "all") {
+    return [...new Set([...configured, ...present])];
+  }
+  const ordered = configured.filter((sp) => present.has(sp));
+  const extras = [...present].filter((sp) => !configured.includes(sp));
+  return [...ordered, ...extras];
 }
 
 function getAllThemes() {
@@ -178,9 +205,13 @@ function renderPeriodFilters() {
 }
 
 function renderSubPeriodFilters() {
-  const subPeriods = getAllSubPeriods();
+  const subPeriods = getAllSubPeriods(state.period);
+  const source =
+    state.period === "all"
+      ? state.bytes
+      : state.bytes.filter((b) => b.period === state.period);
   const counts = new Map();
-  for (const item of state.bytes) {
+  for (const item of source) {
     if (item.subPeriod) {
       counts.set(item.subPeriod, (counts.get(item.subPeriod) || 0) + 1);
     }
@@ -311,48 +342,145 @@ function buildThreePills(item, periodMeta, variant) {
   return pills;
 }
 
+function buildByteCard(item) {
+  const periodMeta = getPeriodMeta(item.period);
+  const article = el("article", "byte-card byte-card--text");
+  article.dataset.byteId = item.id;
+  article.style.setProperty("--era-color", safeAccent(periodMeta.accent));
+  article.tabIndex = 0;
+  article.setAttribute("role", "button");
+  article.setAttribute("aria-label", `Open byte: ${item.question}`);
+
+  const body = el("div", "byte-card-body");
+
+  if (item.dateLabel) {
+    body.append(el("p", "card-date", item.dateLabel));
+  }
+
+  body.append(
+    el("h2", "card-hook", item.question),
+    el("p", "card-summary", item.explanation)
+  );
+
+  const footer = el("div", "card-footer");
+  const pillsWrap = el("div", "card-tags");
+  pillsWrap.append(...buildThreePills(item, periodMeta, "card"));
+  footer.append(pillsWrap, el("span", "card-read-cue", "Focus \u2192"));
+  body.append(footer);
+
+  article.append(body);
+  return article;
+}
+
+function buildSectionBlock({ kicker, title, span, accent, items }) {
+  const section = el("section", "byte-section");
+  section.style.setProperty("--era-color", safeAccent(accent));
+
+  const header = el("div", "byte-section-header");
+  const headingWrap = el("div", "byte-section-heading");
+
+  if (kicker) {
+    const kickerEl = el("span", "byte-section-kicker");
+    kickerEl.append(buildEraDot(), el("span", "", kicker));
+    headingWrap.append(kickerEl);
+  }
+
+  headingWrap.append(el("h2", "byte-section-title", title));
+
+  const countLabel = `${items.length} ${items.length === 1 ? "byte" : "bytes"}`;
+  const metaText = span ? `${span} \u00b7 ${countLabel}` : countLabel;
+  header.append(headingWrap, el("span", "byte-section-meta", metaText));
+
+  const grid = el("div", "byte-section-grid");
+  grid.append(...items.map(buildByteCard));
+
+  section.append(header, grid);
+  return section;
+}
+
+function groupMedievalBytes(items) {
+  const buckets = new Map();
+  for (const item of items) {
+    const key = item.subPeriod || "Other";
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(item);
+  }
+
+  const orderedKeys = [
+    ...MEDIEVAL_SECTION_ORDER.filter((k) => buckets.has(k)),
+    ...[...buckets.keys()].filter((k) => !MEDIEVAL_SECTION_ORDER.includes(k)),
+  ];
+
+  const medievalMeta = getPeriodMeta("medieval");
+  return orderedKeys.map((key) => {
+    const info = MEDIEVAL_SECTION_META[key];
+    return {
+      kicker: info?.major ? "Medieval \u00b7 Major Era" : "Medieval",
+      title: key,
+      span: info?.span || "",
+      accent: medievalMeta.accent,
+      items: buckets.get(key),
+    };
+  });
+}
+
+function buildGroupedSections(filtered) {
+  if (state.period === "medieval") {
+    return groupMedievalBytes(filtered);
+  }
+
+  if (state.period === "all" && state.subPeriod === "all") {
+    const sections = [];
+    for (const period of state.meta.periods) {
+      const pItems = filtered.filter((b) => b.period === period.id);
+      if (pItems.length === 0) continue;
+      if (period.id === "medieval") {
+        sections.push(...groupMedievalBytes(pItems));
+      } else {
+        sections.push({
+          kicker: "Period",
+          title: period.label,
+          span: period.span,
+          accent: period.accent,
+          items: pItems,
+        });
+      }
+    }
+    return sections;
+  }
+
+  return null;
+}
+
 function renderGrid() {
   const filtered = getFilteredBytes();
   renderActiveStatus(filtered.length);
 
   if (filtered.length === 0) {
+    els.byteGrid.classList.remove("byte-grid--grouped");
     els.byteGrid.replaceChildren();
     els.emptyState.hidden = false;
     return;
   }
 
   els.emptyState.hidden = true;
-  const cards = filtered.map((item) => {
-    const periodMeta = getPeriodMeta(item.period);
-    const article = el("article", "byte-card byte-card--text");
-    article.dataset.byteId = item.id;
-    article.style.setProperty("--era-color", safeAccent(periodMeta.accent));
-    article.tabIndex = 0;
-    article.setAttribute("role", "button");
-    article.setAttribute("aria-label", `Open byte: ${item.question}`);
+  const sections = buildGroupedSections(filtered);
 
-    const body = el("div", "byte-card-body");
+  if (sections && sections.length > 0) {
+    els.byteGrid.classList.add("byte-grid--grouped");
+    const fragmentNodes = [];
+    sections.forEach((sec, index) => {
+      if (index > 0) {
+        fragmentNodes.push(el("hr", "byte-section-divider"));
+      }
+      fragmentNodes.push(buildSectionBlock(sec));
+    });
+    els.byteGrid.replaceChildren(...fragmentNodes);
+    return;
+  }
 
-    if (item.dateLabel) {
-      body.append(el("p", "card-date", item.dateLabel));
-    }
-
-    body.append(
-      el("h2", "card-hook", item.question),
-      el("p", "card-summary", item.explanation)
-    );
-
-    const footer = el("div", "card-footer");
-    const pillsWrap = el("div", "card-tags");
-    pillsWrap.append(...buildThreePills(item, periodMeta, "card"));
-    footer.append(pillsWrap, el("span", "card-read-cue", "Focus \u2192"));
-    body.append(footer);
-
-    article.append(body);
-    return article;
-  });
-
-  els.byteGrid.replaceChildren(...cards);
+  els.byteGrid.classList.remove("byte-grid--grouped");
+  els.byteGrid.replaceChildren(...filtered.map(buildByteCard));
 }
 
 function renderAll() {
@@ -462,6 +590,12 @@ function bindEvents() {
     const btn = e.target.closest("[data-period]");
     if (!btn) return;
     state.period = btn.dataset.period;
+    if (
+      state.subPeriod !== "all" &&
+      !getAllSubPeriods(state.period).includes(state.subPeriod)
+    ) {
+      state.subPeriod = "all";
+    }
     renderAll();
   });
 
@@ -525,6 +659,12 @@ function bindEvents() {
     if (periodBtn) {
       e.stopPropagation();
       state.period = periodBtn.dataset.cardPeriod;
+      if (
+        state.subPeriod !== "all" &&
+        !getAllSubPeriods(state.period).includes(state.subPeriod)
+      ) {
+        state.subPeriod = "all";
+      }
       renderAll();
       return;
     }

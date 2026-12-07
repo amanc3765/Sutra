@@ -42,10 +42,10 @@
       "Mauryan",
       "Ashoka",
       "Gupta",
-      "Maritime Trade",
-      "Rajput",
       "Delhi Sultanate",
       "Mughal Empire",
+      "Rajput",
+      "Maritime Trade",
       "Sikh",
       "Maratha",
       "European Colonies",
@@ -249,15 +249,6 @@
       "dateLabel": "~4th – 5th c. CE"
     },
     {
-      "id": "kerala-christians-and-muslims",
-      "question": "Why does Kerala have some of India's oldest Christian and Muslim communities?",
-      "explanation": "Kerala's Malabar Coast was part of Indian Ocean trade networks long before European colonial expansion. Merchants travelled between the coast and West Asia, bringing religious and cultural traditions with them. Kerala's Christian community preserves a tradition linking its beginnings to St Thomas, while Arab Muslim traders helped establish early Muslim communities along the coast.",
-      "period": "medieval",
-      "subPeriod": "Maritime Trade",
-      "theme": "Religion",
-      "dateLabel": "~1st – 8th c. CE"
-    },
-    {
       "id": "advent-of-islam-in-india",
       "question": "How did Islam first arrive in India: by sea or through conquest?",
       "explanation": "Islam reached the Indian subcontinent through multiple routes. Arab merchants carried it to coastal trading centres, including the Malabar Coast, where Muslim communities developed through trade and settlement. Military campaigns also brought Muslim rule to parts of the subcontinent, beginning with the conquest of Sindh in the eighth century. India's Muslim history has many beginnings.",
@@ -265,42 +256,6 @@
       "subPeriod": "Delhi Sultanate",
       "theme": "Religion",
       "dateLabel": "~7th – 16th c. CE"
-    },
-    {
-      "id": "chola-influence-southeast-asia",
-      "question": "How did Indian culture influence Southeast Asia?",
-      "explanation": "Indian religious ideas, languages, literature and political traditions travelled across the Bay of Bengal through trade and cultural exchange. Sanskrit inscriptions, Hindu temples and Buddhist monuments appeared across Southeast Asia. Local rulers and communities adapted these influences to their own traditions, creating distinctive cultures rather than simply copying Indian models.",
-      "period": "medieval",
-      "subPeriod": "Maritime Trade",
-      "theme": "Culture",
-      "dateLabel": "~1st – 13th c. CE"
-    },
-    {
-      "id": "ramayana-in-southeast-asia",
-      "question": "Why are Ramayana stories found across Southeast Asia?",
-      "explanation": "The Ramayana travelled beyond the Indian subcontinent through centuries of cultural exchange. It developed into distinctive versions such as Thailand's Ramakien, Cambodia's Reamker and Indonesian performance traditions. These stories were adapted to local languages, beliefs and royal cultures. An Indian epic thus became part of a much wider Southeast Asian literary and artistic heritage.",
-      "period": "medieval",
-      "subPeriod": "Maritime Trade",
-      "theme": "Culture",
-      "dateLabel": "~1st – 13th c. CE"
-    },
-    {
-      "id": "rajput-culture-origin",
-      "question": "Where did Rajput identity and culture come from?",
-      "explanation": "Rajput identity developed over centuries in northern and western India, particularly between the early medieval and medieval periods. Different ruling lineages and local warrior groups came to be recognised as Rajput through political power, kinship claims and social status. Their traditions of lineage, martial honour, bardic poetry and patronage helped shape the region's distinctive cultural landscape.",
-      "period": "medieval",
-      "subPeriod": "Rajput",
-      "theme": "Culture",
-      "dateLabel": "~6th – 12th c. CE"
-    },
-    {
-      "id": "prithviraj-chauhan-tarain-legacy",
-      "question": "Why is Prithviraj Chauhan remembered as a turning point in Indian history?",
-      "explanation": "Prithviraj III of the Chauhan dynasty ruled much of present-day Rajasthan, Haryana and the Delhi region in the late twelfth century. After defeating Muhammad of Ghor at the First Battle of Tarain (1191), his defeat at the Second Battle of Tarain (1192) opened northern India to Ghurid rule, paving the way for the Delhi Sultanate in 1206. Later bardic legends such as the Prithviraj Raso turned him into a celebrated hero of popular culture.",
-      "period": "medieval",
-      "subPeriod": "Rajput",
-      "theme": "Politics",
-      "dateLabel": "~1177 – 1192 CE"
     },
     {
       "id": "razia-sultana-delhi-ruler",
@@ -411,15 +366,6 @@
       "dateLabel": "~12th – 17th c. CE"
     },
     {
-      "id": "sikhism-origin",
-      "question": "How did Sikhism begin, and why do gurdwaras serve free meals to everyone?",
-      "explanation": "Sikhism emerged in fifteenth-century Punjab through the teachings of Guru Nanak and the succeeding Sikh Gurus. Its emphasis on devotion, honest work and human equality is reflected in langar, the communal meal served in gurdwaras. People sit and eat together regardless of background, making a shared meal an expression of Sikh values.",
-      "period": "medieval",
-      "subPeriod": "Sikh",
-      "theme": "Religion",
-      "dateLabel": "~15th – 17th c. CE"
-    },
-    {
       "id": "taj-mahal-mughal-architecture",
       "question": "Why is the Taj Mahal a blend of Persian and Indian architecture?",
       "explanation": "Built by Mughal emperor Shah Jahan in memory of Mumtaz Mahal, the Taj Mahal combines architectural traditions from across the empire. Its symmetry, gardens and calligraphy reflect Persian and Central Asian influences, while features such as chhatris and lotus motifs draw on Indian design traditions. The monument represents the creative synthesis of Mughal architecture.",
@@ -499,6 +445,60 @@
       "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "~16th c. – Present"
+    },
+    {
+      "id": "rajput-culture-origin",
+      "question": "Where did Rajput identity and culture come from?",
+      "explanation": "Rajput identity developed over centuries in northern and western India, particularly between the early medieval and medieval periods. Different ruling lineages and local warrior groups came to be recognised as Rajput through political power, kinship claims and social status. Their traditions of lineage, martial honour, bardic poetry and patronage helped shape the region's distinctive cultural landscape.",
+      "period": "medieval",
+      "subPeriod": "Rajput",
+      "theme": "Culture",
+      "dateLabel": "~6th – 12th c. CE"
+    },
+    {
+      "id": "prithviraj-chauhan-tarain-legacy",
+      "question": "Why is Prithviraj Chauhan remembered as a turning point in Indian history?",
+      "explanation": "Prithviraj III of the Chauhan dynasty ruled much of present-day Rajasthan, Haryana and the Delhi region in the late twelfth century. After defeating Muhammad of Ghor at the First Battle of Tarain (1191), his defeat at the Second Battle of Tarain (1192) opened northern India to Ghurid rule, paving the way for the Delhi Sultanate in 1206. Later bardic legends such as the Prithviraj Raso turned him into a celebrated hero of popular culture.",
+      "period": "medieval",
+      "subPeriod": "Rajput",
+      "theme": "Politics",
+      "dateLabel": "~1177 – 1192 CE"
+    },
+    {
+      "id": "kerala-christians-and-muslims",
+      "question": "Why does Kerala have some of India's oldest Christian and Muslim communities?",
+      "explanation": "Kerala's Malabar Coast was part of Indian Ocean trade networks long before European colonial expansion. Merchants travelled between the coast and West Asia, bringing religious and cultural traditions with them. Kerala's Christian community preserves a tradition linking its beginnings to St Thomas, while Arab Muslim traders helped establish early Muslim communities along the coast.",
+      "period": "medieval",
+      "subPeriod": "Maritime Trade",
+      "theme": "Religion",
+      "dateLabel": "~1st – 8th c. CE"
+    },
+    {
+      "id": "chola-influence-southeast-asia",
+      "question": "How did Indian culture influence Southeast Asia?",
+      "explanation": "Indian religious ideas, languages, literature and political traditions travelled across the Bay of Bengal through trade and cultural exchange. Sanskrit inscriptions, Hindu temples and Buddhist monuments appeared across Southeast Asia. Local rulers and communities adapted these influences to their own traditions, creating distinctive cultures rather than simply copying Indian models.",
+      "period": "medieval",
+      "subPeriod": "Maritime Trade",
+      "theme": "Culture",
+      "dateLabel": "~1st – 13th c. CE"
+    },
+    {
+      "id": "ramayana-in-southeast-asia",
+      "question": "Why are Ramayana stories found across Southeast Asia?",
+      "explanation": "The Ramayana travelled beyond the Indian subcontinent through centuries of cultural exchange. It developed into distinctive versions such as Thailand's Ramakien, Cambodia's Reamker and Indonesian performance traditions. These stories were adapted to local languages, beliefs and royal cultures. An Indian epic thus became part of a much wider Southeast Asian literary and artistic heritage.",
+      "period": "medieval",
+      "subPeriod": "Maritime Trade",
+      "theme": "Culture",
+      "dateLabel": "~1st – 13th c. CE"
+    },
+    {
+      "id": "sikhism-origin",
+      "question": "How did Sikhism begin, and why do gurdwaras serve free meals to everyone?",
+      "explanation": "Sikhism emerged in fifteenth-century Punjab through the teachings of Guru Nanak and the succeeding Sikh Gurus. Its emphasis on devotion, honest work and human equality is reflected in langar, the communal meal served in gurdwaras. People sit and eat together regardless of background, making a shared meal an expression of Sikh values.",
+      "period": "medieval",
+      "subPeriod": "Sikh",
+      "theme": "Religion",
+      "dateLabel": "~15th – 17th c. CE"
     },
     {
       "id": "maratha-culture-origin",
