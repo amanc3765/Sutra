@@ -9,7 +9,8 @@
         "label": "Ancient",
         "span": "~3300 BCE – 600 CE",
         "accent": "#D49A52",
-        "summary": "Indus Valley cities, Vedic traditions, Buddhism & Jainism, Mauryan & Gupta empires."
+        "summary": "Indus Valley cities, Vedic traditions, Buddhism & Jainism, Mauryan & Gupta empires.",
+        "groupBySubPeriod": true
       },
       {
         "id": "medieval",
@@ -38,8 +39,8 @@
       "Indus",
       "Vedic",
       "Buddhism",
-      "Jainism",
       "Buddhism & Jainism",
+      "Jainism",
       "Mauryan",
       "Ashoka",
       "Gupta",
@@ -59,12 +60,54 @@
       "Digital India"
     ],
     "subPeriodMeta": {
-      "Delhi Sultanate": { "span": "1206 – 1526 CE", "major": true },
-      "Mughal Empire": { "span": "1526 – 1750 CE", "major": true },
-      "Rajput": { "span": "~6th – 12th c. CE" },
-      "Maritime Trade": { "span": "~1st – 13th c. CE" },
-      "Sikh": { "span": "~15th – 17th c. CE" },
-      "Maratha": { "span": "~17th – 18th c. CE" }
+      "Indus": {
+        "span": "~2500 – 1700 BCE",
+        "major": true
+      },
+      "Vedic": {
+        "span": "~1500 – 500 BCE",
+        "major": true
+      },
+      "Buddhism": {
+        "span": "~6th c. BCE onward",
+        "major": true
+      },
+      "Buddhism & Jainism": {
+        "span": "~6th – 5th c. BCE"
+      },
+      "Jainism": {
+        "span": "~6th – 5th c. BCE onward"
+      },
+      "Mauryan": {
+        "span": "~4th – 2nd c. BCE"
+      },
+      "Ashoka": {
+        "span": "~270 – 232 BCE",
+        "major": true
+      },
+      "Gupta": {
+        "span": "~4th – 6th c. CE"
+      },
+      "Delhi Sultanate": {
+        "span": "1206 – 1526 CE",
+        "major": true
+      },
+      "Mughal Empire": {
+        "span": "1526 – 1750 CE",
+        "major": true
+      },
+      "Rajput": {
+        "span": "~6th – 12th c. CE"
+      },
+      "Maritime Trade": {
+        "span": "~1st – 13th c. CE"
+      },
+      "Sikh": {
+        "span": "~15th – 17th c. CE"
+      },
+      "Maratha": {
+        "span": "~17th – 18th c. CE"
+      }
     },
     "themes": [
       "Culture",
@@ -78,15 +121,6 @@
   },
   "bytes": [
     {
-      "id": "india-hindu-sindhu-name",
-      "question": "Why does India have so many names: India, Bharat and Hindustan?",
-      "explanation": "India is known by several names, each carrying a different history. Bharat appears in ancient Indian literature and is associated with the legendary Bharata lineage. Sindhu, the Sanskrit name for the Indus River, gave rise to another name. Ancient Persians pronounced Sindhu as Hindu, referring to the people and lands beyond the river. Greeks adapted it as Indos, eventually giving us India. Hindustan, formed from Hindu and the Persian suffix -stan (meaning land), became widely used in Persianate and medieval traditions. These names reflect India's geography, languages and centuries of cultural contact.",
-      "period": "ancient",
-      "subPeriod": "Vedic",
-      "theme": "Language",
-      "dateLabel": "~1st millennium BCE onward"
-    },
-    {
       "id": "indus-urban-sanitation",
       "question": "How did the Indus Civilisation build such sophisticated urban drainage systems?",
       "explanation": "Around 4,500 years ago, cities such as Mohenjo-daro and Harappa developed carefully planned streets, wells and drainage systems. Many houses had bathing areas connected to covered street drains. These features reveal a remarkable concern for urban sanitation. They also remind us that organised civic infrastructure has a very ancient history in the Indian subcontinent.",
@@ -94,6 +128,15 @@
       "subPeriod": "Indus",
       "theme": "Science",
       "dateLabel": "~2500 – 1700 BCE"
+    },
+    {
+      "id": "india-hindu-sindhu-name",
+      "question": "Why does India have so many names: India, Bharat and Hindustan?",
+      "explanation": "India is known by several names, each carrying a different history. Bharat appears in ancient Indian literature and is associated with the legendary Bharata lineage. Sindhu, the Sanskrit name for the Indus River, gave rise to another name. Ancient Persians pronounced Sindhu as Hindu, referring to the people and lands beyond the river. Greeks adapted it as Indos, eventually giving us India. Hindustan, formed from Hindu and the Persian suffix -stan (meaning land), became widely used in Persianate and medieval traditions. These names reflect India's geography, languages and centuries of cultural contact.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Language",
+      "dateLabel": "~1st millennium BCE onward"
     },
     {
       "id": "vedic-wedding-fire",
@@ -195,24 +238,6 @@
       "dateLabel": "~7th – 4th c. BCE"
     },
     {
-      "id": "india-birthplace-buddhism-jainism",
-      "question": "Why did both Buddhism and Jainism originate in India?",
-      "explanation": "Buddhism and Jainism emerged in the Indian subcontinent around the sixth and fifth centuries BCE, during a period of urban growth and intense philosophical debate. Their founders, Gautama Buddha and Mahavira, belonged to the wider shramana world of wandering renouncers. Both traditions developed distinctive teachings on liberation, conduct and non-violence.",
-      "period": "ancient",
-      "subPeriod": "Buddhism & Jainism",
-      "theme": "Religion",
-      "dateLabel": "~6th – 5th c. BCE"
-    },
-    {
-      "id": "why-jain-food-skips-roots",
-      "question": "Why do Jain traditions avoid root vegetables?",
-      "explanation": "Many Jain traditions avoid root vegetables because harvesting them involves uprooting and killing the entire plant. Jain philosophy places great importance on ahimsa, or non-violence, and recognises life in forms that other traditions may overlook. Practices vary, but food choices can become a daily expression of the Jain commitment to minimise harm.",
-      "period": "ancient",
-      "subPeriod": "Jainism",
-      "theme": "Food",
-      "dateLabel": "~6th – 5th c. BCE onward"
-    },
-    {
       "id": "saffron-robes-hindu-buddhist",
       "question": "Why do Hindu sadhus and Buddhist monks wear similar saffron or ochre robes?",
       "explanation": "Hindu renouncers and Buddhist monks belong to traditions that developed in ancient India, where leaving household life was a recognised spiritual path. Simple robes in ochre, saffron and other earthy shades became associated with renunciation. The resemblance reflects a shared wider culture of asceticism, although the clothing rules and meanings differ between traditions.",
@@ -229,6 +254,24 @@
       "subPeriod": "Buddhism",
       "theme": "Culture",
       "dateLabel": "~6th c. CE – 2001"
+    },
+    {
+      "id": "india-birthplace-buddhism-jainism",
+      "question": "Why did both Buddhism and Jainism originate in India?",
+      "explanation": "Buddhism and Jainism emerged in the Indian subcontinent around the sixth and fifth centuries BCE, during a period of urban growth and intense philosophical debate. Their founders, Gautama Buddha and Mahavira, belonged to the wider shramana world of wandering renouncers. Both traditions developed distinctive teachings on liberation, conduct and non-violence.",
+      "period": "ancient",
+      "subPeriod": "Buddhism & Jainism",
+      "theme": "Religion",
+      "dateLabel": "~6th – 5th c. BCE"
+    },
+    {
+      "id": "why-jain-food-skips-roots",
+      "question": "Why do Jain traditions avoid root vegetables?",
+      "explanation": "Many Jain traditions avoid root vegetables because harvesting them involves uprooting and killing the entire plant. Jain philosophy places great importance on ahimsa, or non-violence, and recognises life in forms that other traditions may overlook. Practices vary, but food choices can become a daily expression of the Jain commitment to minimise harm.",
+      "period": "ancient",
+      "subPeriod": "Jainism",
+      "theme": "Food",
+      "dateLabel": "~6th – 5th c. BCE onward"
     },
     {
       "id": "chanakya-politics-and-strategy",
