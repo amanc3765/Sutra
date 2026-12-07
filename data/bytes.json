@@ -463,6 +463,15 @@
       "dateLabel": "~1200 CE – 2026"
     },
     {
+      "id": "mongol-refugees-delhi-sultanate",
+      "question": "Mass migration: How the Mongols changed Delhi",
+      "explanation": "The Mongol invasions devastated Central Asia, but their consequences reached Delhi in an unexpected way. People fleeing the violence brought knowledge, skills and scholarship into the Delhi Sultanate. One refugee, Minhaj-i-Siraj Juzjani, arrived in India in 1227 and became a prominent historian and judge in Delhi. His writings became an important source for the history of the Sultanate itself. Migration didn't just change Delhi's population; it helped shape its intellectual life.",
+      "period": "medieval",
+      "subPeriod": "Delhi Sultanate",
+      "theme": "Culture",
+      "dateLabel": "~13th c. CE"
+    },
+    {
       "id": "taj-mahal-mughal-architecture",
       "question": "Why is the Taj Mahal a blend of Persian and Indian architecture?",
       "explanation": "Built by Mughal emperor Shah Jahan in memory of Mumtaz Mahal, the Taj Mahal combines architectural traditions from across the empire. Its symmetry, gardens and calligraphy reflect Persian and Central Asian influences, while features such as chhatris and lotus motifs draw on Indian design traditions. The monument represents the creative synthesis of Mughal architecture.",
