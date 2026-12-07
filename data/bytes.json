@@ -16,7 +16,8 @@
         "label": "Medieval",
         "span": "600 – 1750 CE",
         "accent": "#C86442",
-        "summary": "Regional kingdoms, Bhakti movements, Indo-Persian court arts, and global trade."
+        "summary": "Delhi Sultanate, Mughal Empire, regional kingdoms, Sufi & Bhakti traditions, and maritime trade.",
+        "groupBySubPeriod": true
       },
       {
         "id": "modern",
@@ -57,6 +58,14 @@
       "Modern Society",
       "Digital India"
     ],
+    "subPeriodMeta": {
+      "Delhi Sultanate": { "span": "1206 – 1526 CE", "major": true },
+      "Mughal Empire": { "span": "1526 – 1750 CE", "major": true },
+      "Rajput": { "span": "~6th – 12th c. CE" },
+      "Maritime Trade": { "span": "~1st – 13th c. CE" },
+      "Sikh": { "span": "~15th – 17th c. CE" },
+      "Maratha": { "span": "~17th – 18th c. CE" }
+    },
     "themes": [
       "Culture",
       "Religion",

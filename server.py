@@ -141,6 +141,7 @@ class SutraRequestHandler(BaseHTTPRequestHandler):
             return
 
         file_path, mime_type = result
+        headers_sent = False
         try:
             file_size = file_path.stat().st_size
             with file_path.open("rb") as handle:
@@ -149,6 +150,7 @@ class SutraRequestHandler(BaseHTTPRequestHandler):
                 self.send_header("Content-Type", mime_type)
                 self.send_header("Content-Length", str(file_size))
                 self.end_headers()
+                headers_sent = True
                 if include_body:
                     while True:
                         chunk = handle.read(CHUNK_SIZE)
@@ -158,11 +160,12 @@ class SutraRequestHandler(BaseHTTPRequestHandler):
         except BrokenPipeError:
             pass
         except OSError:
-            self._send_plain_status(
-                HTTPStatus.INTERNAL_SERVER_ERROR,
-                "Internal Server Error",
-                include_body=include_body,
-            )
+            if not headers_sent:
+                self._send_plain_status(
+                    HTTPStatus.INTERNAL_SERVER_ERROR,
+                    "Internal Server Error",
+                    include_body=include_body,
+                )
 
     def do_GET(self) -> None:  # noqa: N802
         self._handle_read(include_body=True)
