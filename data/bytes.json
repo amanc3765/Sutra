@@ -44,8 +44,8 @@
       "Gupta",
       "Maritime Trade",
       "Rajput",
-      "Sultanate",
-      "Mughal",
+      "Delhi Sultanate",
+      "Mughal Empire",
       "Sikh",
       "Maratha",
       "European Colonies",
@@ -262,7 +262,7 @@
       "question": "How did Islam first arrive in India: by sea or through conquest?",
       "explanation": "Islam reached the Indian subcontinent through multiple routes. Arab merchants carried it to coastal trading centres, including the Malabar Coast, where Muslim communities developed through trade and settlement. Military campaigns also brought Muslim rule to parts of the subcontinent, beginning with the conquest of Sindh in the eighth century. India's Muslim history has many beginnings.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Religion",
       "dateLabel": "~7th – 16th c. CE"
     },
@@ -307,7 +307,7 @@
       "question": "Who was Razia Sultana, the only woman to rule the Delhi Sultanate?",
       "explanation": "In 1236, Razia—nominated by her father, Sultan Iltutmish—became the only woman to rule the Delhi Sultanate in her own right. She rejected royal seclusion, appeared in public in court attire, administered justice directly and commanded troops. Facing fierce opposition from powerful nobles uneasy with her authority, she was overthrown and killed in 1240, leaving an enduring legacy in Indian memory.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Politics",
       "dateLabel": "1236 – 1240 CE"
     },
@@ -316,7 +316,7 @@
       "question": "Which famous Delhi landmarks survive from the Delhi Sultanate?",
       "explanation": "The Qutub Minar, Alai Darwaza, Tughlaqabad Fort and Lodhi-era monuments are physical reminders of the Delhi Sultanate, which ruled large parts of India between 1206 and 1526. The Qutub complex is a UNESCO World Heritage Site. Its architecture shows how Persianate and Indian building traditions interacted long before the Mughal era.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Culture",
       "dateLabel": "1206 – 1526 CE"
     },
@@ -325,7 +325,7 @@
       "question": "Why do Sufi shrines and qawwali evenings trace back to the Delhi Sultanate era?",
       "explanation": "The Chishti Sufi tradition became influential in India during the Delhi Sultanate period. Shrines associated with Nizamuddin Auliya in Delhi and Muinuddin Chishti in Ajmer remain important pilgrimage destinations drawing visitors of diverse backgrounds. Qawwali gatherings developed as part of this devotional tradition and continue to shape Indian spiritual and popular music.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Religion",
       "dateLabel": "~13th – 15th c. CE"
     },
@@ -334,7 +334,7 @@
       "question": "Who was Amir Khusrau, and why does his poetry and music still resonate today?",
       "explanation": "Amir Khusrau, a poet and musician associated with Alauddin Khalji's court and Nizamuddin Auliya's circle, wrote in Persian and Hindavi. His legacy remains part of India's literary and musical imagination, offering a rich window into the cultural interactions of medieval India.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Language",
       "dateLabel": "1253 – 1325 CE"
     },
@@ -343,7 +343,7 @@
       "question": "How did the Delhi Sultanate shape the arches, domes and gateways around us?",
       "explanation": "Arches, domes, minarets, geometric ornamentation and monumental gateways became prominent in Indo-Islamic architecture during the Delhi Sultanate period. Local craftsmen adapted new structural forms using existing Indian building techniques. These architectural experiments directly influenced later regional Sultanate and Mughal monuments.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Culture",
       "dateLabel": "1206 – 1526 CE"
     },
@@ -352,7 +352,7 @@
       "question": "How did Persian under the Delhi Sultanate shape everyday Indian vocabulary?",
       "explanation": "Persian became an important language of administration, literature and elite culture under the Delhi Sultanate. Its sustained interaction with local tongues contributed to the evolution of India's multilingual literary traditions, including Hindavi. This centuries-long exchange forms part of the history behind the languages and vocabulary encountered across India today.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Language",
       "dateLabel": "1206 – 1526 CE"
     },
@@ -361,7 +361,7 @@
       "question": "How did the Delhi Sultanate create the historical layers of modern Delhi?",
       "explanation": "Delhi's identity as a political and cultural centre owes much to the Sultanate period. Successive rulers built fortified cities, water reservoirs such as Hauz Khas, mosques, educational institutions and markets across different parts of the region. The remains of these earlier cities still form part of modern Delhi's landscape.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Culture",
       "dateLabel": "1206 – 1526 CE"
     },
@@ -370,7 +370,7 @@
       "question": "Why do Hindu and Muslim communities in India have different traditions of veiling?",
       "explanation": "Purdah is a Persian word associated with a curtain or screen. Practices of seclusion and veiling have existed in different forms across several societies, including parts of premodern India. Their spread and meaning varied with region, class, community and historical period. The ghoonghat and purdah cannot be explained through one simple origin or a single cultural influence.",
       "period": "medieval",
-      "subPeriod": "Sultanate",
+      "subPeriod": "Delhi Sultanate",
       "theme": "Clothing",
       "dateLabel": "~12th – 17th c. CE"
     },
@@ -388,7 +388,7 @@
       "question": "Why is the Taj Mahal a blend of Persian and Indian architecture?",
       "explanation": "Built by Mughal emperor Shah Jahan in memory of Mumtaz Mahal, the Taj Mahal combines architectural traditions from across the empire. Its symmetry, gardens and calligraphy reflect Persian and Central Asian influences, while features such as chhatris and lotus motifs draw on Indian design traditions. The monument represents the creative synthesis of Mughal architecture.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "1632 – 1653 CE"
     },
@@ -397,7 +397,7 @@
       "question": "How did Persian and Central Asian influences shape Indian cuisine?",
       "explanation": "Centuries of migration, trade and royal patronage brought Persian and Central Asian culinary traditions into the Indian subcontinent. Mughal kitchens developed elaborate dishes using rice, meat, dried fruits, nuts and aromatic spices. These influences mixed with regional ingredients and cooking techniques, contributing to the diverse food traditions now associated with Mughlai cuisine.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Food",
       "dateLabel": "~16th – 18th c. CE"
     },
@@ -406,7 +406,7 @@
       "question": "Why is the Taj Mahal one of the most recognisable symbols of India?",
       "explanation": "One of the first monuments many foreigners associate with India is the Taj Mahal. Built by Mughal emperor Shah Jahan in memory of his wife Mumtaz Mahal, this 17th-century mausoleum is celebrated for its white marble, symmetrical architecture and intricate craftsmanship. Today, it is a UNESCO World Heritage Site and one of the New7Wonders of the World, attracting visitors from across the globe. Beyond being a monument to love, the Taj Mahal has become an important part of India's global identity, cultural heritage and tourism.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "1632 – 1653 CE"
     },
@@ -415,7 +415,7 @@
       "question": "Why does Mughal-era food still dominate so many Indian restaurant menus?",
       "explanation": "Think of the food you order at a restaurant: biryani, kebabs, korma, pulao or rich aromatic gravies. Many dishes associated with Mughlai cuisine reflect centuries of interaction between Persian, Central Asian and Indian cooking traditions. Mughal royal kitchens patronised elaborate preparations, combining local ingredients with techniques and flavours from different regions. These dishes later spread through regional courts, professional cooks and local communities, evolving into distinct cuisines such as Awadhi and Hyderabadi. The Mughals did not invent every dish associated with their name, but their kitchens helped shape a culinary tradition that remains popular across India.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Food",
       "dateLabel": "~16th – 18th c. CE"
     },
@@ -424,7 +424,7 @@
       "question": "Why do historic Indian gardens have symmetrical layouts and flowing water channels?",
       "explanation": "Have you noticed the gardens surrounding monuments such as Humayun's Tomb? Many follow a design called charbagh, in which pathways and water channels divide a garden into four sections. The Mughals adapted this Persian garden tradition to the Indian landscape. Water, greenery and geometric symmetry were used to create an image of paradise. The design became a defining feature of Mughal gardens and influenced later garden planning. Even today, visitors experience this historical landscape design at several heritage sites across India.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "~16th – 17th c. CE"
     },
@@ -433,7 +433,7 @@
       "question": "How did Mughal emperors influence the paintings we see in museums today?",
       "explanation": "The detailed miniature paintings displayed in Indian museums owe much to the artistic workshops patronised by Mughal emperors. These paintings depict royal courts, battles, hunting scenes, portraits, animals and everyday life. Mughal artists combined Persian painting techniques with Indian artistic traditions, creating a distinctive style. This influence spread to regional courts, including those in Rajasthan and the Himalayan foothills, where artists adapted Mughal techniques to their own subjects and aesthetics. These paintings are more than decoration: they are visual records of India's cultural history.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "~16th – 18th c. CE"
     },
@@ -442,7 +442,7 @@
       "question": "How did Mughal courts shape Hindustani classical music?",
       "explanation": "The Mughal courts became important centres of musical patronage. Emperor Akbar's court is famously associated with Tansen, one of the most celebrated musicians in Indian history. Musicians from different regions and traditions performed at royal courts, while rulers and nobles supported compositions, performances and musical scholarship. This patronage helped shape the development of Hindustani classical music. The tradition has much older roots, but its evolution was influenced by centuries of interaction between Indian and Persianate musical cultures.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "~16th – 18th c. CE"
     },
@@ -451,7 +451,7 @@
       "question": "Why do so many Indian buildings feature domes, arches, balconies and intricate stone screens?",
       "explanation": "Look beyond the Taj Mahal and notice the architectural details in forts, tombs, palaces and historic public buildings across India. Mughal architecture brought together Persian and Central Asian influences with existing Indian building traditions and craftsmanship. Domes, grand gateways, symmetrical layouts, decorative balconies, carved stone screens and intricate floral patterns became prominent features. Regional rulers adopted and adapted these styles, allowing Mughal architectural ideas to travel beyond imperial buildings. The result was not a foreign style simply transplanted into India, but a distinctive architectural tradition shaped by cultural exchange.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "~16th – 18th c. CE"
     },
@@ -460,7 +460,7 @@
       "question": "How do Mughal emperors continue to live on in Indian movies and television?",
       "explanation": "From the iconic Mughal-e-Azam to Jodhaa Akbar, the Mughal Empire has inspired generations of Indian filmmakers and storytellers. Films such as Jodhaa Akbar bring Emperor Akbar's reign, his marriage alliance with a Rajput princess and the cultural interactions of his court to the big screen. Television series such as Jodha Akbar, The Empire and Taj: Divided by Blood have introduced these historical figures to newer audiences. These productions bring royal courts, romance, political rivalries, costumes and architecture into popular entertainment. They also shape how generations imagine emperors and their times. The Mughal legacy, therefore, survives not only in monuments and museums, but also in the movies and series we watch. Remember, however, that cinematic stories often combine historical events with fiction and dramatic interpretation.",
       "period": "medieval",
-      "subPeriod": "Mughal",
+      "subPeriod": "Mughal Empire",
       "theme": "Culture",
       "dateLabel": "~16th c. – Present"
     },
