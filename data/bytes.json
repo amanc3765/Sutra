@@ -411,6 +411,15 @@
       "dateLabel": "~12th – 17th c. CE"
     },
     {
+      "id": "bakhtiyarpur-naming-debate",
+      "question": "Why is a town in Bihar called Bakhtiyarpur?",
+      "explanation": "Bakhtiyarpur, a town in Bihar's Patna district, is popularly believed to be named after Muhammad bin Bakhtiyar Khalji, the medieval military commander who conquered parts of Bihar and Bengal around 1200 CE. Nearly eight centuries later, this possible connection became a subject of modern political debate, with demands to rename the town because of Khalji's association with attacks on Buddhist centres such as Nalanda. In 2026, the local municipal council proposed renaming it Magadh Dwar. However, historians have questioned whether the town was actually named after Khalji; conclusive evidence is lacking. A medieval conquest has thus become part of a modern debate about how India remembers its past.",
+      "period": "medieval",
+      "subPeriod": "Delhi Sultanate",
+      "theme": "Politics",
+      "dateLabel": "~1200 CE – 2026"
+    },
+    {
       "id": "taj-mahal-mughal-architecture",
       "question": "Why is the Taj Mahal a blend of Persian and Indian architecture?",
       "explanation": "Built by Mughal emperor Shah Jahan in memory of Mumtaz Mahal, the Taj Mahal combines architectural traditions from across the empire. Its symmetry, gardens and calligraphy reflect Persian and Central Asian influences, while features such as chhatris and lotus motifs draw on Indian design traditions. The monument represents the creative synthesis of Mughal architecture.",
