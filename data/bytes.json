@@ -366,6 +366,42 @@
       "dateLabel": "1206 – 1526 CE"
     },
     {
+      "id": "padmaavat-alauddin-khalji-legend",
+      "question": "How did a 16th-century poem become the Bollywood film Padmaavat and spark national debate?",
+      "explanation": "Sanjay Leela Bhansali's Padmaavat (2018) brought the story of Rani Padmini, Alauddin Khalji and the 1303 siege of Chittor to a new generation. While the siege itself is historical, the Padmini story comes from Malik Muhammad Jayasi's poem Padmavat, written in 1540—over two centuries later. Contemporary evidence does not establish Padmini's historical existence, showing how medieval legends evolve into cinema and public debate.",
+      "period": "medieval",
+      "subPeriod": "Delhi Sultanate",
+      "theme": "Culture",
+      "dateLabel": "1303 / 1540 CE – Present"
+    },
+    {
+      "id": "kun-faya-kun-sufi-bollywood",
+      "question": "What does the Bollywood song Kun Faya Kun have to do with a 13th-century Sufi saint?",
+      "explanation": "A. R. Rahman's Kun Faya Kun from Rockstar (2011) is a modern qawwali dedicated to Nizamuddin Auliya and filmed at Delhi's Hazrat Nizamuddin Dargah. The song shows how the Chishti Sufi tradition and living qawwali culture from the Delhi Sultanate era continue to shape contemporary Indian film music and everyday listening.",
+      "period": "medieval",
+      "subPeriod": "Delhi Sultanate",
+      "theme": "Culture",
+      "dateLabel": "~13th c. CE – 2011"
+    },
+    {
+      "id": "hauz-khas-medieval-reservoir",
+      "question": "What does Hauz Khas mean, and why is Delhi's cafe hub built beside an ancient lake?",
+      "explanation": "Visitors who go to Hauz Khas Village for its cafes and nightlife are sitting beside a reservoir whose name means royal water tank. Alauddin Khalji excavated it to supply water to his city of Siri, and Firoz Shah Tughlaq later repaired it and built the surrounding complex—history hiding in plain sight inside a modern neighbourhood.",
+      "period": "medieval",
+      "subPeriod": "Delhi Sultanate",
+      "theme": "Culture",
+      "dateLabel": "~13th – 14th c. CE"
+    },
+    {
+      "id": "lodhi-garden-sultanate-tombs",
+      "question": "What are those old tombs doing inside Delhi's Lodhi Garden?",
+      "explanation": "What many people know today as a peaceful morning walking and jogging park in Delhi houses monumental tombs from the Sayyid and Lodi dynasties—the final two dynasties of the Delhi Sultanate. Built in the fifteenth and sixteenth centuries, these domed structures turn an everyday public park into a living landscape of medieval history.",
+      "period": "medieval",
+      "subPeriod": "Delhi Sultanate",
+      "theme": "Culture",
+      "dateLabel": "~15th – 16th c. CE"
+    },
+    {
       "id": "purdah-system-origin",
       "question": "Why do Hindu and Muslim communities in India have different traditions of veiling?",
       "explanation": "Purdah is a Persian word associated with a curtain or screen. Practices of seclusion and veiling have existed in different forms across several societies, including parts of premodern India. Their spread and meaning varied with region, class, community and historical period. The ghoonghat and purdah cannot be explained through one simple origin or a single cultural influence.",
