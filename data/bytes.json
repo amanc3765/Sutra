@@ -39,8 +39,7 @@
       "Indus",
       "Vedic",
       "Buddhism & Jainism",
-      "Mauryan",
-      "Ashoka",
+      "Maurya",
       "Gupta",
       "Delhi Sultanate",
       "Mughal Empire",
@@ -70,11 +69,8 @@
         "span": "~6th c. BCE onward",
         "major": true
       },
-      "Mauryan": {
-        "span": "~4th – 2nd c. BCE"
-      },
-      "Ashoka": {
-        "span": "~270 – 232 BCE",
+      "Maurya": {
+        "span": "~322 – 185 BCE",
         "major": true
       },
       "Gupta": {
@@ -270,7 +266,7 @@
       "question": "Why is Chanakya still associated with political strategy?",
       "explanation": "Chanakya, also known as Kautilya, is traditionally associated with the Arthashastra, an influential work on statecraft. It discusses administration, taxation, diplomacy, intelligence and warfare. Its pragmatic approach to power has made Chanakya a lasting symbol of political strategy in India. The text's authorship and date, however, remain subjects of scholarly discussion.",
       "period": "ancient",
-      "subPeriod": "Mauryan",
+      "subPeriod": "Maurya",
       "theme": "Politics",
       "dateLabel": "~4th c. BCE – 3rd c. CE"
     },
@@ -279,7 +275,7 @@
       "question": "How did Ashoka's response to the Kalinga War change his approach to ruling?",
       "explanation": "Ashoka's inscriptions describe the suffering caused by his conquest of Kalinga and express remorse over the loss of life. After the war, he increasingly promoted dhamma, emphasising ethical conduct, restraint and concern for his subjects. He did not abandon kingship or the state, but his inscriptions reveal a notable shift in royal priorities.",
       "period": "ancient",
-      "subPeriod": "Ashoka",
+      "subPeriod": "Maurya",
       "theme": "Politics",
       "dateLabel": "~270 – 232 BCE"
     },
@@ -288,7 +284,7 @@
       "question": "How did Emperor Ashoka become part of India's national identity?",
       "explanation": "Independent India adopted the Lion Capital of Ashoka at Sarnath as its national emblem in 1950. The sculpture, originally placed atop an ancient pillar, represents the authority and artistic achievement of the Mauryan Empire. Ashoka's association with the spread of Buddhism and his inscriptions on ethical governance made him an enduring symbol for modern India.",
       "period": "ancient",
-      "subPeriod": "Ashoka",
+      "subPeriod": "Maurya",
       "theme": "Culture",
       "dateLabel": "~3rd c. BCE"
     },
