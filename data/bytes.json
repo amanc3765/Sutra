@@ -32,7 +32,8 @@
         "label": "Post-Modern",
         "span": "1947 – Present",
         "accent": "#B38A9E",
-        "summary": "Independent India, agricultural transformation, pop culture, and digital infrastructure."
+        "summary": "Independent India, agricultural transformation, pop culture, and digital infrastructure.",
+        "groupBySubPeriod": true
       }
     ],
     "subPeriods": [
@@ -51,10 +52,12 @@
       "British Raj",
       "Freedom Struggle",
       "Independence",
-      "Nation Building",
-      "Wars & Defence",
-      "Modern Society",
-      "Digital India"
+      "Nehru",
+      "Indira",
+      "Rajiv",
+      "Atal",
+      "UPA",
+      "Modi"
     ],
     "subPeriodMeta": {
       "Indus": {
@@ -95,6 +98,30 @@
       },
       "Maratha": {
         "span": "~17th – 18th c. CE"
+      },
+      "Nehru": {
+        "span": "1947 – 1964",
+        "major": true
+      },
+      "Indira": {
+        "span": "1966 – 1984",
+        "major": true
+      },
+      "Rajiv": {
+        "span": "1984 – 1991",
+        "major": true
+      },
+      "Atal": {
+        "span": "1998 – 2004",
+        "major": true
+      },
+      "UPA": {
+        "span": "2004 – 2014",
+        "major": true
+      },
+      "Modi": {
+        "span": "2014 – Present",
+        "major": true
       }
     },
     "themes": [
@@ -689,7 +716,7 @@
       "question": "Why are most Indian states organised around linguistic identities?",
       "explanation": "At independence, India's provincial boundaries did not consistently reflect the languages people spoke. Demands for linguistic states grew, especially after the movement for a Telugu-speaking Andhra state. The States Reorganisation Act of 1956 reorganised much of India along linguistic lines, helping accommodate regional identities within the Indian Union.",
       "period": "post-modern",
-      "subPeriod": "Nation Building",
+      "subPeriod": "Nehru",
       "theme": "Language",
       "dateLabel": "1953 – 1956"
     },
@@ -698,25 +725,25 @@
       "question": "How did a newly independent India build institutions like the IITs, BARC and ISRO?",
       "explanation": "After independence, India invested in scientific and technical institutions despite widespread poverty and limited resources. IIT Kharagpur opened in 1951, the Atomic Energy Establishment was set up in 1954, and the space programme developed into ISRO in 1969. These institutions became central to India's engineering, nuclear and space ambitions.",
       "period": "post-modern",
-      "subPeriod": "Nation Building",
+      "subPeriod": "Nehru",
       "theme": "Science",
       "dateLabel": "1951 – 1969"
     },
     {
-      "id": "gandhi-on-indian-currency",
-      "question": "Was Mahatma Gandhi always on Indian currency notes?",
-      "explanation": "No. India's first banknotes after independence continued to feature the Ashoka Lion Capital. Gandhi appeared on commemorative currency in 1969, and later on a banknote in 1987. The familiar Gandhi portrait series was introduced in 1996, after which his image became a standard feature of Indian banknotes.",
+      "id": "why-kashmir-is-conflicted",
+      "question": "Why is Kashmir one of the world's most disputed regions?",
+      "explanation": "At the time of Partition in 1947, Jammu and Kashmir was a princely state ruled by Maharaja Hari Singh. Its accession to India amid conflict became the starting point of a prolonged dispute involving India and Pakistan, followed by further territorial changes and competing political claims. The region's people also hold diverse political aspirations.",
       "period": "post-modern",
-      "subPeriod": "Nation Building",
-      "theme": "Culture",
-      "dateLabel": "1969 – 1996"
+      "subPeriod": "Nehru",
+      "theme": "Politics",
+      "dateLabel": "1947 – Present"
     },
     {
       "id": "green-revolution-indian-diet",
       "question": "How did the Green Revolution transform India's food production?",
       "explanation": "In the 1960s, India faced serious food shortages and relied on imported grain. High-yielding varieties of wheat and rice, supported by irrigation, fertilisers and agricultural research, transformed production in regions such as Punjab and Haryana. The Green Revolution strengthened food security, but also contributed to groundwater depletion and a greater emphasis on wheat and rice.",
       "period": "post-modern",
-      "subPeriod": "Nation Building",
+      "subPeriod": "Indira",
       "theme": "Food",
       "dateLabel": "1960s – 1970s"
     },
@@ -725,7 +752,7 @@
       "question": "How did a farmers' cooperative in Gujarat create Amul and the White Revolution?",
       "explanation": "In 1946, dairy farmers in Anand, Gujarat, organised a cooperative to challenge the control of private milk traders. Under the leadership of Tribhuvandas Patel and later Verghese Kurien, the cooperative developed into Amul. Its success helped inspire Operation Flood, which transformed India's dairy industry and made the country a leading milk producer.",
       "period": "post-modern",
-      "subPeriod": "Nation Building",
+      "subPeriod": "Indira",
       "theme": "Food",
       "dateLabel": "1946 – 1970s"
     },
@@ -734,34 +761,25 @@
       "question": "How did the 1971 war lead to the creation of Bangladesh?",
       "explanation": "East Pakistan experienced growing political and linguistic tensions with West Pakistan. After the 1970 election results were not honoured and the Pakistani military launched a crackdown, millions of refugees fled to India. India's intervention in the December 1971 war ended with the surrender of Pakistani forces in Dhaka and the emergence of independent Bangladesh.",
       "period": "post-modern",
-      "subPeriod": "Wars & Defence",
+      "subPeriod": "Indira",
       "theme": "Politics",
       "dateLabel": "December 1971"
     },
     {
-      "id": "pokhran-nuclear-tests",
-      "question": "Why did India conduct nuclear tests at Pokhran?",
-      "explanation": "India conducted its first nuclear test at Pokhran in Rajasthan in 1974, under Prime Minister Indira Gandhi. In 1998, the country carried out a further series of tests under Prime Minister Atal Bihari Vajpayee. These tests reflected India's security concerns and ambitions for strategic autonomy, while also bringing international sanctions and diplomatic consequences.",
+      "id": "gandhi-on-indian-currency",
+      "question": "Was Mahatma Gandhi always on Indian currency notes?",
+      "explanation": "No. India's first banknotes after independence continued to feature the Ashoka Lion Capital. Gandhi appeared on commemorative currency in 1969, and later on a banknote in 1987. The familiar Gandhi portrait series was introduced in 1996, after which his image became a standard feature of Indian banknotes.",
       "period": "post-modern",
-      "subPeriod": "Wars & Defence",
-      "theme": "Science",
-      "dateLabel": "1974 & 1998"
-    },
-    {
-      "id": "why-kashmir-is-conflicted",
-      "question": "Why is Kashmir one of the world's most disputed regions?",
-      "explanation": "At the time of Partition in 1947, Jammu and Kashmir was a princely state ruled by Maharaja Hari Singh. Its accession to India amid conflict became the starting point of a prolonged dispute involving India and Pakistan, followed by further territorial changes and competing political claims. The region's people also hold diverse political aspirations.",
-      "period": "post-modern",
-      "subPeriod": "Modern Society",
-      "theme": "Politics",
-      "dateLabel": "1947 – Present"
+      "subPeriod": "Rajiv",
+      "theme": "Culture",
+      "dateLabel": "1969 – 1996"
     },
     {
       "id": "kashmiri-pandit-exodus",
       "question": "What caused the exodus of Kashmiri Pandits in 1990?",
       "explanation": "As armed insurgency intensified in Kashmir around 1989–1990, targeted killings, threats and widespread insecurity led most Kashmiri Pandits to leave the Valley. Many moved to Jammu and other parts of India. The exodus became a defining tragedy for the community, with lasting consequences for its homes, culture and sense of belonging.",
       "period": "post-modern",
-      "subPeriod": "Modern Society",
+      "subPeriod": "Rajiv",
       "theme": "Politics",
       "dateLabel": "1989 – 1990"
     },
@@ -770,25 +788,25 @@
       "question": "What is the Mandal Commission, and why does OBC reservation remain debated?",
       "explanation": "The Mandal Commission was established in 1979 to identify socially and educationally backward classes in India. In 1990, the government announced the implementation of its recommendation for 27 percent reservation for Other Backward Classes in central government jobs. The policy reshaped debates about caste, representation, social justice and equality of opportunity.",
       "period": "post-modern",
-      "subPeriod": "Modern Society",
+      "subPeriod": "Rajiv",
       "theme": "Politics",
       "dateLabel": "1979 – 1990"
     },
     {
-      "id": "babri-masjid-ram-mandir",
-      "question": "What is the history behind the Babri Masjid–Ram Mandir dispute?",
-      "explanation": "The Babri Masjid was built in Ayodhya in the sixteenth century, at a site that became the focus of competing religious and historical claims. The mosque was demolished by a crowd in 1992. In 2019, the Supreme Court awarded the disputed site for temple construction and directed that alternative land be provided for a mosque.",
+      "id": "pokhran-nuclear-tests",
+      "question": "Why did India conduct nuclear tests at Pokhran?",
+      "explanation": "India conducted its first nuclear test at Pokhran in Rajasthan in 1974, under Prime Minister Indira Gandhi. In 1998, the country carried out a further series of tests under Prime Minister Atal Bihari Vajpayee. These tests reflected India's security concerns and ambitions for strategic autonomy, while also bringing international sanctions and diplomatic consequences.",
       "period": "post-modern",
-      "subPeriod": "Modern Society",
-      "theme": "Religion",
-      "dateLabel": "1992 – 2019"
+      "subPeriod": "Atal",
+      "theme": "Science",
+      "dateLabel": "1974 & 1998"
     },
     {
       "id": "kargil-war-1999",
       "question": "Why is the Kargil War remembered as a landmark in Indian television coverage?",
       "explanation": "The 1999 Kargil conflict brought war reporting into Indian homes on an unprecedented scale. Television channels carried regular updates, images and interviews from the conflict zone, shaping public understanding of the fighting. The war became a turning point in the relationship between television news, national sentiment and the public experience of military conflict.",
       "period": "post-modern",
-      "subPeriod": "Wars & Defence",
+      "subPeriod": "Atal",
       "theme": "Politics",
       "dateLabel": "May – July 1999"
     },
@@ -797,7 +815,7 @@
       "question": "How did Bengaluru become India's Silicon Valley?",
       "explanation": "Bengaluru's technology ecosystem grew from an earlier base of scientific and public-sector institutions, including IISc, HAL and ISRO. Economic liberalisation in 1991, a growing pool of engineering talent and global demand for software services helped attract technology companies. The Y2K transition further accelerated the city's emergence as a global IT hub.",
       "period": "post-modern",
-      "subPeriod": "Digital India",
+      "subPeriod": "UPA",
       "theme": "Science",
       "dateLabel": "1991 – 2000s"
     },
@@ -806,9 +824,18 @@
       "question": "Why are so many Indian airports named after historical and political figures?",
       "explanation": "Indian airports often commemorate people associated with regional identity, political history or the freedom struggle. Examples include Kempegowda International Airport in Bengaluru, Chhatrapati Shivaji Maharaj International Airport in Mumbai and Netaji Subhas Chandra Bose International Airport in Kolkata. These names turn transport infrastructure into a form of public remembrance.",
       "period": "post-modern",
-      "subPeriod": "Modern Society",
+      "subPeriod": "UPA",
       "theme": "Culture",
       "dateLabel": "Post-1947"
+    },
+    {
+      "id": "babri-masjid-ram-mandir",
+      "question": "What is the history behind the Babri Masjid–Ram Mandir dispute?",
+      "explanation": "The Babri Masjid was built in Ayodhya in the sixteenth century, at a site that became the focus of competing religious and historical claims. The mosque was demolished by a crowd in 1992. In 2019, the Supreme Court awarded the disputed site for temple construction and directed that alternative land be provided for a mosque.",
+      "period": "post-modern",
+      "subPeriod": "Modi",
+      "theme": "Religion",
+      "dateLabel": "1992 – 2019"
     }
   ]
 }
