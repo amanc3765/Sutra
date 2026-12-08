@@ -38,9 +38,7 @@
     "subPeriods": [
       "Indus",
       "Vedic",
-      "Buddhism",
       "Buddhism & Jainism",
-      "Jainism",
       "Mauryan",
       "Ashoka",
       "Gupta",
@@ -68,15 +66,9 @@
         "span": "~1500 – 500 BCE",
         "major": true
       },
-      "Buddhism": {
+      "Buddhism & Jainism": {
         "span": "~6th c. BCE onward",
         "major": true
-      },
-      "Buddhism & Jainism": {
-        "span": "~6th – 5th c. BCE"
-      },
-      "Jainism": {
-        "span": "~6th – 5th c. BCE onward"
       },
       "Mauryan": {
         "span": "~4th – 2nd c. BCE"
@@ -238,24 +230,6 @@
       "dateLabel": "~7th – 4th c. BCE"
     },
     {
-      "id": "saffron-robes-hindu-buddhist",
-      "question": "Why do Hindu sadhus and Buddhist monks wear similar saffron or ochre robes?",
-      "explanation": "Hindu renouncers and Buddhist monks belong to traditions that developed in ancient India, where leaving household life was a recognised spiritual path. Simple robes in ochre, saffron and other earthy shades became associated with renunciation. The resemblance reflects a shared wider culture of asceticism, although the clothing rules and meanings differ between traditions.",
-      "period": "ancient",
-      "subPeriod": "Buddhism",
-      "theme": "Clothing",
-      "dateLabel": "~6th c. BCE onward"
-    },
-    {
-      "id": "bamiyan-buddhas-heritage",
-      "question": "Why did the destruction of the Bamiyan Buddhas shock the world?",
-      "explanation": "Hidden in the mountains of Afghanistan were two giant Buddha statues, carved into a cliff centuries ago. They stood at Bamiyan, an important Buddhist centre connected to India through ancient trade and pilgrimage routes. Their artistic style reflected a fascinating blend of Indian, Greek, Roman and Central Asian influences. In March 2001, the Taliban deliberately destroyed both statues, triggering international condemnation and a global debate about protecting cultural heritage. Today, their empty niches remain. The site is protected as a UNESCO World Heritage property, reminding us that history belongs not only to the countries where monuments stand, but also to humanity. The Bamiyan Buddhas tell a story of how far Indian Buddhism travelled, how cultures influenced one another, and how fragile our shared heritage can be.",
-      "period": "ancient",
-      "subPeriod": "Buddhism",
-      "theme": "Culture",
-      "dateLabel": "~6th c. CE – 2001"
-    },
-    {
       "id": "india-birthplace-buddhism-jainism",
       "question": "Why did both Buddhism and Jainism originate in India?",
       "explanation": "Buddhism and Jainism emerged in the Indian subcontinent around the sixth and fifth centuries BCE, during a period of urban growth and intense philosophical debate. Their founders, Gautama Buddha and Mahavira, belonged to the wider shramana world of wandering renouncers. Both traditions developed distinctive teachings on liberation, conduct and non-violence.",
@@ -269,9 +243,27 @@
       "question": "Why do Jain traditions avoid root vegetables?",
       "explanation": "Many Jain traditions avoid root vegetables because harvesting them involves uprooting and killing the entire plant. Jain philosophy places great importance on ahimsa, or non-violence, and recognises life in forms that other traditions may overlook. Practices vary, but food choices can become a daily expression of the Jain commitment to minimise harm.",
       "period": "ancient",
-      "subPeriod": "Jainism",
+      "subPeriod": "Buddhism & Jainism",
       "theme": "Food",
       "dateLabel": "~6th – 5th c. BCE onward"
+    },
+    {
+      "id": "saffron-robes-hindu-buddhist",
+      "question": "Why do Hindu sadhus and Buddhist monks wear similar saffron or ochre robes?",
+      "explanation": "Hindu renouncers and Buddhist monks belong to traditions that developed in ancient India, where leaving household life was a recognised spiritual path. Simple robes in ochre, saffron and other earthy shades became associated with renunciation. The resemblance reflects a shared wider culture of asceticism, although the clothing rules and meanings differ between traditions.",
+      "period": "ancient",
+      "subPeriod": "Buddhism & Jainism",
+      "theme": "Clothing",
+      "dateLabel": "~6th c. BCE onward"
+    },
+    {
+      "id": "bamiyan-buddhas-heritage",
+      "question": "Why did the destruction of the Bamiyan Buddhas shock the world?",
+      "explanation": "Hidden in the mountains of Afghanistan were two giant Buddha statues, carved into a cliff centuries ago. They stood at Bamiyan, an important Buddhist centre connected to India through ancient trade and pilgrimage routes. Their artistic style reflected a fascinating blend of Indian, Greek, Roman and Central Asian influences. In March 2001, the Taliban deliberately destroyed both statues, triggering international condemnation and a global debate about protecting cultural heritage. Today, their empty niches remain. The site is protected as a UNESCO World Heritage property, reminding us that history belongs not only to the countries where monuments stand, but also to humanity. The Bamiyan Buddhas tell a story of how far Indian Buddhism travelled, how cultures influenced one another, and how fragile our shared heritage can be.",
+      "period": "ancient",
+      "subPeriod": "Buddhism & Jainism",
+      "theme": "Culture",
+      "dateLabel": "~6th c. CE – 2001"
     },
     {
       "id": "chanakya-politics-and-strategy",
