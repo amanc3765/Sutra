@@ -37,7 +37,27 @@ function buildByteCard(item, headingTag = "h2") {
   return article;
 }
 
-function buildSectionBlock({ kicker, title, span, accent, items }) {
+function buildThemeSubgroup({ theme, items }) {
+  const group = el("div", "byte-theme-group");
+
+  const header = el("div", "byte-theme-header");
+  const countLabel = `${items.length} ${items.length === 1 ? "byte" : "bytes"}`;
+  const rule = el("span", "byte-theme-rule");
+  rule.setAttribute("aria-hidden", "true");
+  header.append(
+    el("h3", "byte-theme-title", theme),
+    rule,
+    el("span", "byte-theme-count", countLabel)
+  );
+
+  const grid = el("div", "byte-section-grid");
+  grid.append(...items.map((item) => buildByteCard(item, "h4")));
+
+  group.append(header, grid);
+  return group;
+}
+
+function buildSectionBlock({ kicker, title, span, accent, items, themeGroups }) {
   const section = el("section", "byte-section");
   section.style.setProperty("--era-color", safeAccent(accent));
 
@@ -56,10 +76,18 @@ function buildSectionBlock({ kicker, title, span, accent, items }) {
   const metaText = span ? `${span} \u00b7 ${countLabel}` : countLabel;
   header.append(headingWrap, el("span", "byte-section-meta", metaText));
 
-  const grid = el("div", "byte-section-grid");
-  grid.append(...items.map((item) => buildByteCard(item, "h3")));
+  section.append(header);
 
-  section.append(header, grid);
+  if (themeGroups && themeGroups.length > 0) {
+    const groupsWrap = el("div", "byte-theme-groups");
+    groupsWrap.append(...themeGroups.map(buildThemeSubgroup));
+    section.append(groupsWrap);
+  } else {
+    const grid = el("div", "byte-section-grid");
+    grid.append(...items.map((item) => buildByteCard(item, "h3")));
+    section.append(grid);
+  }
+
   return section;
 }
 

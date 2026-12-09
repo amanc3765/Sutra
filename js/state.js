@@ -93,6 +93,38 @@ export function getFilteredBytes() {
   });
 }
 
+export function groupItemsByTheme(items) {
+  const buckets = new Map();
+  for (const item of items) {
+    const key = item.theme || "Other";
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(item);
+  }
+
+  const configured = state.meta?.themes || [];
+  const orderedKeys = [
+    ...configured.filter((key) => buckets.has(key)),
+    ...[...buckets.keys()].filter((key) => !configured.includes(key)),
+  ];
+
+  return orderedKeys.map((theme) => ({
+    theme,
+    items: buckets.get(theme),
+  }));
+}
+
+function makeSection(kicker, title, span, accent, items) {
+  const themeGroups = groupItemsByTheme(items);
+  return {
+    kicker,
+    title,
+    span,
+    accent,
+    themeGroups,
+    items: themeGroups.flatMap((group) => group.items),
+  };
+}
+
 function groupPeriodBySubPeriod(periodMeta, items) {
   const buckets = new Map();
   for (const item of items) {
@@ -109,20 +141,15 @@ function groupPeriodBySubPeriod(periodMeta, items) {
 
   return orderedKeys.map((key) => {
     const info = getSubPeriodMeta(key);
-    return {
-      kicker: info?.major ? `${periodMeta.label} \u00b7 Major Era` : periodMeta.label,
-      title: key,
-      span: info?.span || "",
-      accent: periodMeta.accent,
-      items: buckets.get(key),
-    };
+    const kicker = info?.major ? `${periodMeta.label} \u00b7 Major Era` : periodMeta.label;
+    return makeSection(kicker, key, info?.span || "", periodMeta.accent, buckets.get(key));
   });
 }
 
 /**
- * Returns grouped sections when viewing a period configured with
- * `groupBySubPeriod: true` (e.g. Medieval) or when viewing all periods
- * without a single sub-period filter; otherwise returns null for a flat grid.
+ * Returns grouped sections (each subdivided by theme sub-headings) when viewing
+ * a period configured with `groupBySubPeriod: true` or all periods, or wraps
+ * a single sub-period / non-subgrouped period so themes still appear underneath.
  */
 export function buildGroupedSections(filtered) {
   if (state.period !== "all") {
@@ -130,11 +157,24 @@ export function buildGroupedSections(filtered) {
     if (periodMeta.groupBySubPeriod) {
       return groupPeriodBySubPeriod(periodMeta, filtered);
     }
-    return null;
+    return [
+      makeSection("Period", periodMeta.label, periodMeta.span, periodMeta.accent, filtered),
+    ];
   }
 
   if (state.subPeriod !== "all") {
-    return null;
+    const first = filtered[0];
+    const periodMeta = first ? getPeriodMeta(first.period) : getPeriodMeta("ancient");
+    const info = getSubPeriodMeta(state.subPeriod);
+    return [
+      makeSection(
+        periodMeta.label,
+        state.subPeriod,
+        info?.span || "",
+        periodMeta.accent,
+        filtered
+      ),
+    ];
   }
 
   const hasAnySubGrouped = (state.meta?.periods || []).some(
@@ -152,13 +192,9 @@ export function buildGroupedSections(filtered) {
     if (period.groupBySubPeriod) {
       sections.push(...groupPeriodBySubPeriod(period, pItems));
     } else {
-      sections.push({
-        kicker: "Period",
-        title: period.label,
-        span: period.span,
-        accent: period.accent,
-        items: pItems,
-      });
+      sections.push(
+        makeSection("Period", period.label, period.span, period.accent, pItems)
+      );
     }
   }
   return sections;
