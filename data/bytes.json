@@ -253,6 +253,15 @@
       "dateLabel": "~7th – 4th c. BCE"
     },
     {
+      "id": "indian-astrology-jyotisha-astrotalk",
+      "question": "Why does ancient Indian astrology still shape weddings, ceremonies and apps like Astrotalk?",
+      "explanation": "In India, astrology is rarely treated as a casual newspaper column—it helps set wedding dates, housewarming ceremonies, business launches and marriage matchmaking through kundali charts. Its roots lie in Jyotisha, a Vedic auxiliary discipline originally developed to track lunar and solar cycles and calculate auspicious times (muhurta) for rituals. Over later centuries, Indian astronomy and cross-cultural exchanges—including Hellenistic horoscopy—expanded Jyotisha into personal birth charts and planetary predictions. While scientists distinguish astronomy from astrology, the tradition has adapted effortlessly to the smartphone era: platforms such as Astrotalk now bring centuries-old ritual timing and horoscope consultations straight into modern Indian pockets.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Culture",
+      "dateLabel": "~1st millennium BCE – Present"
+    },
+    {
       "id": "india-birthplace-buddhism-jainism",
       "question": "Why did both Buddhism and Jainism originate in India?",
       "explanation": "Buddhism and Jainism emerged in the Indian subcontinent around the sixth and fifth centuries BCE, during a period of urban growth and intense philosophical debate. Their founders, Gautama Buddha and Mahavira, belonged to the wider shramana world of wandering renouncers. Both traditions developed distinctive teachings on liberation, conduct and non-violence.",
