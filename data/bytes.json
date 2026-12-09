@@ -262,6 +262,15 @@
       "dateLabel": "~1st millennium BCE – Present"
     },
     {
+      "id": "ghor-kalyug-four-yugas",
+      "question": "Why do Indians say “Ghor Kalyug!” whenever things go wrong?",
+      "explanation": "Whenever modern Indians witness greed, dishonesty or chaos, someone sighs, \"Ghor Kalyug!\"—an idea so familiar it even inspired films titled Kalyug. The phrase comes from Hindu cosmology's cyclical view of time, shaped across Vedic, epic and Puranic literature. Time unfolds through four ages (Yugas)—Satya, Treta, Dvapara and Kali—forming a Mahayuga of 4.32 million years as Dharma gradually declines. Tradition links the Ramayana to Treta Yuga and the Mahabharata to Dvapara Yuga, dating Kali Yuga's start to 3102 BCE for 432,000 years. Yet the cycle never truly ends: after moral decline comes cosmic renewal.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Religion",
+      "dateLabel": "~1st millennium BCE – Present"
+    },
+    {
       "id": "india-birthplace-buddhism-jainism",
       "question": "Why did both Buddhism and Jainism originate in India?",
       "explanation": "Buddhism and Jainism emerged in the Indian subcontinent around the sixth and fifth centuries BCE, during a period of urban growth and intense philosophical debate. Their founders, Gautama Buddha and Mahavira, belonged to the wider shramana world of wandering renouncers. Both traditions developed distinctive teachings on liberation, conduct and non-violence.",
