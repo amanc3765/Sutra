@@ -797,6 +797,15 @@
       "dateLabel": "1639 – 1931"
     },
     {
+      "id": "parsi-community-influence",
+      "question": "How did India's tiny Parsi community shape industry, science, defence and culture so profoundly?",
+      "explanation": "The Parsi community presents a fascinating example of disproportionate influence relative to population size. Constituting merely 0.005% of India's population in 2011, Parsis have produced remarkable personalities such as Jamsetji Tata, Dadabhai Naoroji, Homi Bhabha, J. R. D. Tata, Sam Manekshaw, Ratan Tata, Bhikaji Cama, Ardeshir Godrej, Freddie Mercury and Cyrus Poonawalla. Their contributions span industrialization, nationalism, nuclear science, aviation, defence, music and medicine. This extraordinary influence highlights the multiplier effect of education, capital accumulation, commercial networks, philanthropy and intergenerational investment. The Parsi experience demonstrates how human capital and institution building can enable a numerically small community to profoundly influence national and global development.",
+      "period": "modern",
+      "subPeriod": "British Raj",
+      "theme": "Culture",
+      "dateLabel": "~19th c. – Present"
+    },
+    {
       "id": "gandhi-influence-satyagraha",
       "question": "How did Gandhi's methods of protest influence movements around the world?",
       "explanation": "Gandhi developed satyagraha, a method of resistance based on non-violence and the force of truth. Campaigns such as the Salt March turned this approach into a mass political strategy against British rule. His ideas later influenced leaders including Martin Luther King Jr. and movements for civil rights and political freedom around the world.",
