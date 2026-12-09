@@ -1,7 +1,7 @@
 /**
  * Sutra — Everyday India, Traced Back in Time
- * Application entry point: loads data/bytes.json, mounts initial views,
- * and binds delegated UI, keyboard, and hash-routing events.
+ * Application entry point: loads data/bytes.json + local notes,
+ * coordinates Bytes / Notes tabs, delegated events, keyboard shortcuts, and hash routing.
  */
 
 import { getElements } from "./dom.js";
@@ -12,6 +12,16 @@ import {
   renderThemeFilters,
 } from "./filters.js";
 import { renderGrid, renderLoadError } from "./grid.js";
+import {
+  bindNotesEvents,
+  closeNoteModal,
+  initNotes,
+  notesState,
+  openNoteModal,
+  renderAllNotes,
+  renderNotesGrid,
+  resetNotesFilters,
+} from "./notes.js";
 import {
   closeByte,
   copyShareLink,
@@ -28,27 +38,78 @@ import {
 } from "./state.js";
 
 const els = getElements();
+let activeTab = "bytes"; // "bytes" | "notes"
 
-function renderAll() {
+function renderAllBytes() {
   renderPeriodFilters(els);
   renderSubPeriodFilters(els);
   renderThemeFilters(els);
   renderGrid(els);
 }
 
-function resetFilters() {
+function resetBytesFilters() {
   resetFilterState();
   els.searchInput.value = "";
-  renderAll();
+  renderAllBytes();
 }
 
 function setPeriod(periodId) {
   state.period = periodId;
   reconcileSubPeriod();
-  renderAll();
+  renderAllBytes();
+}
+
+function setActiveTab(tab, updateHash = true) {
+  activeTab = tab === "notes" ? "notes" : "bytes";
+  const isNotes = activeTab === "notes";
+
+  els.bytesView.hidden = isNotes;
+  els.notesView.hidden = !isNotes;
+  els.randomByteBtn.hidden = isNotes;
+
+  els.tabBytesBtn.classList.toggle("is-active", !isNotes);
+  els.tabBytesBtn.setAttribute("aria-selected", String(!isNotes));
+  els.tabNotesBtn.classList.toggle("is-active", isNotes);
+  els.tabNotesBtn.setAttribute("aria-selected", String(isNotes));
+
+  els.searchInput.value = isNotes ? notesState.query : state.query;
+  els.searchInput.placeholder = isNotes
+    ? "Search raw notes, categories, periods..."
+    : "Search questions, periods, themes...";
+  els.searchInput.setAttribute(
+    "aria-label",
+    isNotes ? "Search raw notes" : "Search history bytes"
+  );
+
+  if (isNotes) {
+    closeByte(els, false);
+    renderAllNotes(els);
+    if (updateHash && window.location.hash !== "#notes") {
+      history.pushState(null, "", "#notes");
+    }
+  } else if (updateHash && window.location.hash === "#notes") {
+    history.pushState(null, "", window.location.pathname + window.location.search);
+  }
+}
+
+function handleHashSync() {
+  if (window.location.hash === "#notes") {
+    setActiveTab("notes", false);
+    return;
+  }
+  if (activeTab === "notes") {
+    setActiveTab("bytes", false);
+  }
+  syncFromHash(els);
 }
 
 function bindEvents() {
+  // Top navigation tabs & quick dump button
+  els.tabBytesBtn.addEventListener("click", () => setActiveTab("bytes"));
+  els.tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  els.addNoteHeaderBtn.addEventListener("click", () => openNoteModal(els));
+
+  // Bytes filters
   els.periodFilters.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-period]");
     if (!btn) return;
@@ -59,7 +120,7 @@ function bindEvents() {
     const btn = e.target.closest("[data-subperiod]");
     if (!btn) return;
     state.subPeriod = btn.dataset.subperiod;
-    renderAll();
+    renderAllBytes();
   });
 
   els.toggleSubPeriodsBtn.addEventListener("click", () => {
@@ -71,12 +132,19 @@ function bindEvents() {
     const btn = e.target.closest("[data-theme]");
     if (!btn) return;
     state.theme = btn.dataset.theme;
-    renderAll();
+    renderAllBytes();
   });
 
+  // Shared header search routes to active tab
   els.searchInput.addEventListener("input", (e) => {
-    state.query = e.target.value;
-    renderGrid(els);
+    const val = e.target.value;
+    if (activeTab === "notes") {
+      notesState.query = val;
+      renderNotesGrid(els);
+    } else {
+      state.query = val;
+      renderGrid(els);
+    }
   });
 
   els.activeChips.addEventListener("click", (e) => {
@@ -90,14 +158,18 @@ function bindEvents() {
       state.query = "";
       els.searchInput.value = "";
     }
-    renderAll();
+    renderAllBytes();
   });
 
-  els.clearFiltersBtn.addEventListener("click", resetFilters);
-  els.emptyResetBtn.addEventListener("click", resetFilters);
+  els.clearFiltersBtn.addEventListener("click", resetBytesFilters);
+  els.emptyResetBtn.addEventListener("click", resetBytesFilters);
   els.brandReset.addEventListener("click", (e) => {
     e.preventDefault();
-    resetFilters();
+    if (activeTab === "notes") {
+      resetNotesFilters(els, els.searchInput);
+    } else {
+      resetBytesFilters();
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
@@ -121,14 +193,14 @@ function bindEvents() {
     if (subBtn) {
       e.stopPropagation();
       state.subPeriod = subBtn.dataset.cardSubperiod;
-      renderAll();
+      renderAllBytes();
       return;
     }
     const themeBtn = e.target.closest("[data-card-theme]");
     if (themeBtn) {
       e.stopPropagation();
       state.theme = themeBtn.dataset.cardTheme;
-      renderAll();
+      renderAllBytes();
       return;
     }
     const card = e.target.closest("[data-byte-id]");
@@ -167,11 +239,25 @@ function bindEvents() {
     if (subBtn) state.subPeriod = subBtn.dataset.jumpSubperiod;
     if (themeBtn) state.theme = themeBtn.dataset.jumpTheme;
     closeByte(els);
-    renderAll();
+    renderAllBytes();
+  });
+
+  // Notes tab & quick dump modal events
+  bindNotesEvents(els, {
+    onNoteSaved: () => {
+      if (activeTab === "notes") {
+        renderAllNotes(els);
+      }
+    },
   });
 
   // Global keyboard shortcuts
   document.addEventListener("keydown", (e) => {
+    if (notesState.modalOpen) {
+      if (e.key === "Escape") closeNoteModal(els);
+      return;
+    }
+
     if (state.activeByteId) {
       if (e.key === "Escape") closeByte(els);
       if (e.key === "ArrowLeft") stepByte(els, -1);
@@ -179,13 +265,19 @@ function bindEvents() {
       return;
     }
 
-    if (e.key === "/" && document.activeElement !== els.searchInput) {
+    const activeEl = document.activeElement;
+    const isTyping =
+      activeEl instanceof HTMLInputElement ||
+      activeEl instanceof HTMLTextAreaElement ||
+      (activeEl instanceof HTMLElement && activeEl.isContentEditable);
+
+    if (e.key === "/" && !isTyping) {
       e.preventDefault();
       els.searchInput.focus();
     }
   });
 
-  window.addEventListener("hashchange", () => syncFromHash(els));
+  window.addEventListener("hashchange", handleHashSync);
 }
 
 async function init() {
@@ -196,9 +288,10 @@ async function init() {
 
     initStore(payload);
     renderStats(els);
-    renderAll();
+    renderAllBytes();
+    await initNotes(els);
     bindEvents();
-    syncFromHash(els);
+    handleHashSync();
   } catch {
     renderLoadError(els);
   }

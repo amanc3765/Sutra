@@ -21,19 +21,46 @@
   <link rel="stylesheet" href="css/controls.css" />
   <link rel="stylesheet" href="css/cards.css" />
   <link rel="stylesheet" href="css/reader.css" />
+  <link rel="stylesheet" href="css/notes.css" />
 </head>
 <body>
-  <a class="skip-link" href="#byte-grid">Skip to history bytes</a>
+  <a class="skip-link" href="#top">Skip to main content</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" id="brand-reset" aria-label="Sutra Home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-copy">
-          <span class="brand-title">Sutra</span>
-          <span class="brand-subtitle">Everyday India, Traced Back in Time</span>
-        </span>
-      </a>
+      <div class="header-left">
+        <a href="#top" class="brand" id="brand-reset" aria-label="Sutra Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-copy">
+            <span class="brand-title">Sutra</span>
+            <span class="brand-subtitle">Everyday India, Traced Back in Time</span>
+          </span>
+        </a>
+
+        <nav class="tab-switcher" role="tablist" aria-label="Primary sections">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            id="tab-bytes-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="bytes-view"
+          >
+            <span>Bytes</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-notes-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="notes-view"
+          >
+            <span>Notes</span>
+            <span class="tab-count" id="tab-notes-count">0</span>
+          </button>
+        </nav>
+      </div>
 
       <div class="header-actions">
         <div class="search-wrap" role="search">
@@ -52,6 +79,14 @@
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
 
+        <button type="button" class="btn-add-note" id="add-note-header-btn" title="Quickly paste and save a raw note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Add Note</span>
+        </button>
+
         <button type="button" class="btn-thread" id="random-byte-btn" title="Open a random history byte">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="16 3 21 3 21 8" />
@@ -67,76 +102,168 @@
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">Collection 01 · Indian History</p>
-          <h1>History isn't in the past—it's hiding in plain sight today.</h1>
-          <p class="hero-lead">
-            Short history bytes connecting everyday Indian culture, religion, language, food, clothing, and science back to the eras that shaped them.
-          </p>
-        </div>
-        <div class="hero-stats" id="hero-stats" aria-live="polite">
-          <!-- Populated dynamically from bytes.json -->
-        </div>
-      </div>
-    </section>
-
-    <section class="controls-band" aria-label="Filter history bytes">
-      <div class="container">
-        <!-- Chronological Period Timeline -->
-        <div class="control-block">
-          <div class="control-label-row">
-            <span class="control-label">Time Period</span>
-            <span class="control-hint" id="period-summary">Explore across all four arcs of Indian history</span>
+    <!-- ===================================================================
+         BYTES TAB VIEW
+         =================================================================== -->
+    <div id="bytes-view" role="tabpanel" aria-labelledby="tab-bytes-btn">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">Collection 01 · Indian History</p>
+            <h1>History isn't in the past—it's hiding in plain sight today.</h1>
+            <p class="hero-lead">
+              Short history bytes connecting everyday Indian culture, religion, language, food, clothing, and science back to the eras that shaped them.
+            </p>
           </div>
-          <div class="timeline-strip" id="period-filters" role="group" aria-label="Filter by time period">
+          <div class="hero-stats" id="hero-stats" aria-live="polite">
+            <!-- Populated dynamically from bytes.json -->
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-band" aria-label="Filter history bytes">
+        <div class="container">
+          <!-- Chronological Period Timeline -->
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-label">Time Period</span>
+              <span class="control-hint" id="period-summary">Explore across all four arcs of Indian history</span>
+            </div>
+            <div class="timeline-strip" id="period-filters" role="group" aria-label="Filter by time period">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Sub-Period & Theme Filters -->
+          <div class="filter-rows">
+            <div class="control-block">
+              <div class="control-label-row">
+                <span class="control-label">Sub-Period</span>
+                <button type="button" class="text-btn" id="toggle-subperiods-btn" aria-expanded="false" hidden>Show all</button>
+              </div>
+              <div class="pill-row pill-row--subperiods" id="subperiod-filters" role="group" aria-label="Filter by sub-period">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Theme</span>
+              <div class="pill-row" id="theme-filters" role="group" aria-label="Filter by theme">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Summary Bar -->
+          <div class="status-bar" id="status-bar">
+            <p class="results-count" id="results-count" aria-live="polite">Loading archive…</p>
+            <div class="active-chips" id="active-chips"></div>
+            <button type="button" class="btn-clear" id="clear-filters-btn" hidden>Reset filters</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-section" aria-label="History bytes collection">
+        <div class="container">
+          <div class="byte-grid" id="byte-grid">
+            <!-- Cards populated dynamically from data/bytes.json -->
+          </div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h3>No matching threads found</h3>
+            <p>Try clearing one of your period, sub-period, or theme filters—or search with a broader keyword.</p>
+            <button type="button" class="btn-thread" id="empty-reset-btn">Show all bytes</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         NOTES TAB VIEW (Raw unprocessed copy-paste notes)
+         =================================================================== -->
+    <div id="notes-view" role="tabpanel" aria-labelledby="tab-notes-btn" hidden>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">Workbench · Raw Notes Dump</p>
+            <h1>Capture raw threads now, turn them into bytes later.</h1>
+            <p class="hero-lead">
+              Paste excerpts, quotes, and rough ideas with a time period and your own categories—stored cleanly for future Sutra bytes.
+            </p>
+            <div class="notes-hero-meta">
+              <button type="button" class="btn-add-note btn-add-note--lg" id="notes-hero-add-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Add Note</span>
+              </button>
+              <span class="notes-storage-badge" id="notes-storage-badge"></span>
+            </div>
+          </div>
+          <div class="hero-stats" id="notes-stats" aria-live="polite">
             <!-- Populated dynamically -->
           </div>
         </div>
+      </section>
 
-        <!-- Sub-Period & Theme Filters -->
-        <div class="filter-rows">
+      <section class="controls-band" aria-label="Filter raw notes">
+        <div class="container">
+          <!-- Period Timeline -->
           <div class="control-block">
             <div class="control-label-row">
-              <span class="control-label">Sub-Period</span>
-              <button type="button" class="text-btn" id="toggle-subperiods-btn" aria-expanded="false" hidden>Show all</button>
+              <span class="control-label">Time Period</span>
+              <span class="control-hint" id="notes-period-summary">Filter unprocessed notes by historical era</span>
             </div>
-            <div class="pill-row pill-row--subperiods" id="subperiod-filters" role="group" aria-label="Filter by sub-period">
+            <div class="timeline-strip timeline-strip--notes" id="notes-period-filters" role="group" aria-label="Filter notes by time period">
               <!-- Populated dynamically -->
             </div>
           </div>
 
+          <!-- User-Created Categories -->
           <div class="control-block">
-            <span class="control-label">Theme</span>
-            <div class="pill-row" id="theme-filters" role="group" aria-label="Filter by theme">
+            <div class="control-label-row">
+              <span class="control-label">Your Categories</span>
+              <div class="inline-category-creator">
+                <input
+                  type="text"
+                  id="notes-new-category-input"
+                  class="inline-input"
+                  placeholder="New category..."
+                  maxlength="60"
+                  aria-label="Create a new note category"
+                />
+                <button type="button" class="btn-inline-add" id="notes-add-category-btn">+ Add</button>
+              </div>
+            </div>
+            <div class="pill-row" id="notes-category-filters" role="group" aria-label="Filter notes by category">
               <!-- Populated dynamically -->
             </div>
           </div>
-        </div>
 
-        <!-- Active Filter Summary Bar -->
-        <div class="status-bar" id="status-bar">
-          <p class="results-count" id="results-count" aria-live="polite">Loading archive…</p>
-          <div class="active-chips" id="active-chips"></div>
-          <button type="button" class="btn-clear" id="clear-filters-btn" hidden>Reset filters</button>
+          <!-- Active Filter Summary Bar -->
+          <div class="status-bar">
+            <p class="results-count" id="notes-results-count" aria-live="polite"></p>
+            <div class="active-chips" id="notes-active-chips"></div>
+            <button type="button" class="btn-clear" id="notes-clear-filters-btn" hidden>Reset filters</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="archive-section" aria-label="History bytes collection">
-      <div class="container">
-        <div class="byte-grid" id="byte-grid">
-          <!-- Cards populated dynamically from data/bytes.json -->
-        </div>
+      <section class="archive-section" aria-label="Raw notes collection">
+        <div class="container">
+          <div class="byte-grid" id="notes-grid">
+            <!-- Note cards populated dynamically -->
+          </div>
 
-        <div class="empty-state" id="empty-state" hidden>
-          <h3>No matching threads found</h3>
-          <p>Try clearing one of your period, sub-period, or theme filters—or search with a broader keyword.</p>
-          <button type="button" class="btn-thread" id="empty-reset-btn">Show all bytes</button>
+          <div class="empty-state" id="notes-empty-state" hidden>
+            <h3 id="notes-empty-title">Your raw notes inbox is empty</h3>
+            <p id="notes-empty-desc">Click + Add Note to paste excerpts and assign a period and category.</p>
+            <button type="button" class="btn-add-note btn-add-note--lg" id="notes-empty-action-btn">+ Add your first note</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -145,7 +272,7 @@
         <strong>Sutra</strong> · Everyday history, one thread at a time.
       </div>
       <div class="footer-meta">
-        <span>Data-driven static archive · Edit <code>data/bytes.json</code> to add new bytes</span>
+        <span>Bytes in <code>data/bytes.json</code> · Raw notes in <code>data/notes.json</code></span>
       </div>
     </div>
   </footer>
@@ -195,6 +322,80 @@
         </div>
       </div>
     </article>
+  </div>
+
+  <!-- Quick Note Dump / Edit Modal -->
+  <div class="reader-backdrop" id="note-modal-backdrop" hidden>
+    <div
+      class="reader-dialog note-modal-dialog"
+      id="note-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="note-modal-heading"
+    >
+      <div class="reader-topbar">
+        <h2 class="note-modal-heading" id="note-modal-heading">Dump a Note</h2>
+        <button type="button" class="icon-btn" id="note-modal-close" title="Close (Esc)" aria-label="Close note dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div class="reader-scroll note-modal-body">
+        <div class="note-field">
+          <label class="note-field-label" for="note-text-input">Note Dump</label>
+          <textarea
+            id="note-text-input"
+            class="note-textarea"
+            rows="7"
+            placeholder="Paste raw text, book excerpts, quotes, or rough ideas here..."
+          ></textarea>
+        </div>
+
+        <div class="note-field">
+          <label class="note-field-label" for="note-title-input">Short Label <span class="note-field-optional">(optional)</span></label>
+          <input
+            type="text"
+            id="note-title-input"
+            class="note-input"
+            maxlength="200"
+            placeholder="e.g. Chola bronze trade, Gupta coins, Book p. 142..."
+          />
+        </div>
+
+        <div class="note-field">
+          <span class="note-field-label">Time Period</span>
+          <div class="modal-choice-row" id="note-modal-periods" role="group" aria-label="Assign time period"></div>
+        </div>
+
+        <div class="note-field">
+          <div class="note-field-row">
+            <span class="note-field-label">Category</span>
+            <div class="inline-category-creator">
+              <input
+                type="text"
+                id="note-new-category-input"
+                class="inline-input"
+                maxlength="60"
+                placeholder="Create new category..."
+                aria-label="Create and assign a new category"
+              />
+              <button type="button" class="btn-inline-add" id="note-add-category-btn">+ Add</button>
+            </div>
+          </div>
+          <div class="modal-choice-row" id="note-modal-categories" role="group" aria-label="Assign category"></div>
+        </div>
+
+        <p class="note-modal-error" id="note-modal-error" role="alert" hidden></p>
+      </div>
+
+      <div class="note-modal-footer">
+        <span class="note-shortcut-hint">Tip: Press Cmd/Ctrl + Enter to save</span>
+        <div class="note-modal-footer-actions">
+          <button type="button" class="btn-clear" id="note-cancel-btn">Cancel</button>
+          <button type="button" class="btn-add-note" id="note-save-btn">Save note</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="js/main.js"></script>

@@ -10,24 +10,28 @@ Built with plain **HTML, modular CSS, native ES modules, and a single JSON datas
 
 ```text
 Sutra/
-├── index.html             # Semantic layout & focus reader modal shell
-├── server.py              # Hardened local Python server (127.0.0.1:8080)
+├── index.html             # Semantic layout, Bytes/Notes tabs & modals
+├── server.py              # Local Python server (127.0.0.1:8080) + /api/notes
 ├── css/
 │   ├── base.css           # Design tokens, reset, header, hero, footer
 │   ├── controls.css       # Period timeline strip, sub-period/theme pills, status bar
 │   ├── cards.css          # Text-only byte cards, grouped sections, dividers, empty state
-│   └── reader.css         # Focus reader modal & responsive layout
+│   ├── reader.css         # Focus reader modal & responsive layout
+│   └── notes.css          # Bytes/Notes tabs, + Add Note dump modal & note cards
 ├── js/
-│   ├── main.js            # Entry point, data loading, delegated events, hash routing
+│   ├── main.js            # Entry point, tab switching, delegated events, hash routing
 │   ├── state.js           # Store, precomputed search index, filtering & grouping
-│   ├── dom.js             # Safe DOM helpers (zero innerHTML) & 3-pill builder
+│   ├── dom.js             # Safe DOM helpers & 3-pill builder
 │   ├── filters.js         # Hero stats, timeline strip, sub-period/theme pills, status bar
 │   ├── grid.js            # Flat & grouped card grids with horizontal section dividers
-│   └── reader.js          # Focus reader modal, keyboard nav, focus restore, share link
+│   ├── reader.js          # Focus reader modal, keyboard nav, focus restore, share link
+│   ├── notes.js           # Raw Notes tab, custom categories, period filter & dump modal
+│   └── notesApi.js        # Local /api/notes client with browser localStorage fallback
 ├── data/
-│   └── bytes.json         # All history bytes & period/sub-period/theme metadata
+│   ├── bytes.json         # All published history bytes & period/sub-period/theme metadata
+│   └── notes.json         # Unprocessed copy-paste notes & custom categories (persisted locally)
 ├── scripts/
-│   └── validate.py        # Zero-dependency schema, DOM, security & HTTP test runner
+│   └── validate.py        # Zero-dependency schema, DOM, security & HTTP/API test runner
 └── README.md              # This guide
 ```
 
@@ -90,6 +94,16 @@ Open `data/bytes.json` and append a new plain-text object inside `"bytes"` with 
 - **Sub-period sections & dividers**: Set `"groupBySubPeriod": true` on any period in `meta.periods` (enabled on `medieval`), and add optional `span` / `major` badges inside `meta.subPeriodMeta`.
 - **Plain text only**: Avoid raw markdown (`*` / `**`), as bytes are safely rendered via `textContent`.
 - **Direct shareable links**: Every byte gets a URL hash `#byte/<id>` (e.g. `#byte/vedic-wedding-fire`).
+
+---
+
+## Raw Notes Workbench (`Notes` Tab)
+
+Click **`+ Add Note`** in the header from any tab (or open the **`Notes`** tab / `#notes`) to paste raw book excerpts, quotes, or rough ideas, assign a **Time Period** (`Ancient`, `Medieval`, `Modern`, `Post-Modern`, or `Unsorted`), and file them under **custom categories** you create on the spot.
+
+- **Local persistence:** When running `python3 server.py`, notes and categories save automatically to `data/notes.json` via the localhost-only `/api/notes` endpoints.
+- **Static fallback:** On static hosts like GitHub Pages (no Python backend), notes fall back seamlessly to browser `localStorage`.
+- **Shortcuts:** Press `Cmd/Ctrl + Enter` inside the dump modal to save immediately; click **Copy** on any note card when you’re ready to turn it into a polished byte.
 
 ---
 

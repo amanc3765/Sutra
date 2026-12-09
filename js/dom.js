@@ -62,19 +62,27 @@ export function buildThreePills(item, periodMeta, variant) {
 
 export function getElements() {
   return {
+    // Header & navigation tabs
+    brandReset: document.getElementById("brand-reset"),
+    tabBytesBtn: document.getElementById("tab-bytes-btn"),
+    tabNotesBtn: document.getElementById("tab-notes-btn"),
+    tabNotesCount: document.getElementById("tab-notes-count"),
+    searchInput: document.getElementById("search-input"),
+    addNoteHeaderBtn: document.getElementById("add-note-header-btn"),
+    randomByteBtn: document.getElementById("random-byte-btn"),
+
+    // Bytes view
+    bytesView: document.getElementById("bytes-view"),
     heroStats: document.getElementById("hero-stats"),
     periodFilters: document.getElementById("period-filters"),
     periodSummary: document.getElementById("period-summary"),
     subPeriodFilters: document.getElementById("subperiod-filters"),
     toggleSubPeriodsBtn: document.getElementById("toggle-subperiods-btn"),
     themeFilters: document.getElementById("theme-filters"),
-    searchInput: document.getElementById("search-input"),
     resultsCount: document.getElementById("results-count"),
     activeChips: document.getElementById("active-chips"),
     clearFiltersBtn: document.getElementById("clear-filters-btn"),
     emptyResetBtn: document.getElementById("empty-reset-btn"),
-    brandReset: document.getElementById("brand-reset"),
-    randomByteBtn: document.getElementById("random-byte-btn"),
     byteGrid: document.getElementById("byte-grid"),
     emptyState: document.getElementById("empty-state"),
 
@@ -91,5 +99,39 @@ export function getElements() {
     readerHook: document.getElementById("reader-hook"),
     readerExplanation: document.getElementById("reader-explanation"),
     readerTags: document.getElementById("reader-tags"),
+
+    // Notes view
+    notesView: document.getElementById("notes-view"),
+    notesStats: document.getElementById("notes-stats"),
+    notesStorageBadge: document.getElementById("notes-storage-badge"),
+    notesHeroAddBtn: document.getElementById("notes-hero-add-btn"),
+    notesPeriodFilters: document.getElementById("notes-period-filters"),
+    notesPeriodSummary: document.getElementById("notes-period-summary"),
+    notesCategoryFilters: document.getElementById("notes-category-filters"),
+    notesNewCategoryInput: document.getElementById("notes-new-category-input"),
+    notesAddCategoryBtn: document.getElementById("notes-add-category-btn"),
+    notesResultsCount: document.getElementById("notes-results-count"),
+    notesActiveChips: document.getElementById("notes-active-chips"),
+    notesClearFiltersBtn: document.getElementById("notes-clear-filters-btn"),
+    notesGrid: document.getElementById("notes-grid"),
+    notesEmptyState: document.getElementById("notes-empty-state"),
+    notesEmptyTitle: document.getElementById("notes-empty-title"),
+    notesEmptyDesc: document.getElementById("notes-empty-desc"),
+    notesEmptyActionBtn: document.getElementById("notes-empty-action-btn"),
+
+    // Quick Note Dump Modal
+    noteModalBackdrop: document.getElementById("note-modal-backdrop"),
+    noteModalDialog: document.getElementById("note-modal-dialog"),
+    noteModalHeading: document.getElementById("note-modal-heading"),
+    noteModalClose: document.getElementById("note-modal-close"),
+    noteTitleInput: document.getElementById("note-title-input"),
+    noteTextInput: document.getElementById("note-text-input"),
+    noteModalPeriods: document.getElementById("note-modal-periods"),
+    noteModalCategories: document.getElementById("note-modal-categories"),
+    noteNewCategoryInput: document.getElementById("note-new-category-input"),
+    noteAddCategoryBtn: document.getElementById("note-add-category-btn"),
+    noteModalError: document.getElementById("note-modal-error"),
+    noteCancelBtn: document.getElementById("note-cancel-btn"),
+    noteSaveBtn: document.getElementById("note-save-btn"),
   };
 }

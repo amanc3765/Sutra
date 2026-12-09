@@ -19,6 +19,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -226,34 +228,139 @@ def validate_server(errors: list[str]) -> None:
         def log_message(self, format: str, *args: object) -> None:  # noqa: A002
             pass
 
-    def request(method: str, path: str) -> bytes:
-        sock = MockSocket(f"{method} {path} HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n".encode())
+    def request(
+        method: str,
+        path: str,
+        *,
+        body: bytes | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> tuple[int, bytes]:
+        hdrs = {"Host": "127.0.0.1:8080"}
+        if body is not None:
+            hdrs["Content-Length"] = str(len(body))
+        if headers:
+            hdrs.update(headers)
+        lines = [f"{method} {path} HTTP/1.1"] + [f"{k}: {v}" for k, v in hdrs.items()]
+        raw_req = ("\r\n".join(lines) + "\r\n\r\n").encode("utf-8") + (body or b"")
+        sock = MockSocket(raw_req)
         QuietHandler(sock, ("127.0.0.1", 55555), None)
-        return sock._w.getvalue()
+        raw_resp = sock._w.getvalue()
+        status_line, _, resp_body = raw_resp.partition(b"\r\n\r\n")
+        parts = status_line.split(b" ", 2)
+        code = int(parts[1]) if len(parts) >= 2 and parts[1].isdigit() else 0
+        return code, resp_body
 
     ok_paths = [
         "/",
         "/data/bytes.json",
+        "/data/notes.json",
         *(f"/css/{p.name}" for p in sorted((ROOT / "css").glob("*.css"))),
         *(f"/js/{p.name}" for p in sorted((ROOT / "js").glob("*.js"))),
     ]
     for path in ok_paths:
-        raw = request("GET", path)
-        if not raw.startswith((b"HTTP/1.0 200", b"HTTP/1.1 200")):
-            errors.append(f"server.py GET {path} did not return 200: {raw[:40]!r}")
+        code, _ = request("GET", path)
+        if code != 200:
+            errors.append(f"server.py GET {path} returned {code} (expected 200)")
 
     blocked_paths = ["/server.py", "/scripts/validate.py", "/README.md", "/.git/HEAD", "/../etc/passwd"]
     for path in blocked_paths:
-        raw = request("GET", path)
-        if not raw.startswith((b"HTTP/1.0 404", b"HTTP/1.1 404")):
-            errors.append(f"server.py GET {path} was not blocked with 404: {raw[:40]!r}")
+        code, _ = request("GET", path)
+        if code != 404:
+            errors.append(f"server.py GET {path} returned {code} (expected 404)")
 
-    if not request("GET", "/favicon.ico").startswith((b"HTTP/1.0 204", b"HTTP/1.1 204")):
+    if request("GET", "/favicon.ico")[0] != 204:
         errors.append("server.py GET /favicon.ico did not return 204")
-    if not request("POST", "/").startswith((b"HTTP/1.0 405", b"HTTP/1.1 405")):
+    if request("POST", "/")[0] != 405:
         errors.append("server.py POST / did not return 405")
 
-    print(f"[http]  {len(ok_paths)} assets returned 200 | {len(blocked_paths)} sensitive paths returned 404 | POST=405")
+    # Notes API security & CRUD lifecycle tests using a temporary file.
+    orig_notes_file = server.NOTES_FILE
+    local_json_hdrs = {
+        "Content-Type": "application/json",
+        "X-Sutra-Client": "local",
+        "Origin": "http://127.0.0.1:8080",
+    }
+    try:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            server.NOTES_FILE = Path(tmpdir) / "notes.json"
+
+            # Security checks
+            if request("POST", "/api/notes", body=b'{"text":"x"}', headers={"Content-Type": "application/json"})[0] != 403:
+                errors.append("API allowed POST /api/notes without X-Sutra-Client header")
+            if request("POST", "/api/notes", body=b'{"text":"x"}', headers={**local_json_hdrs, "Host": "evil.example"})[0] != 403:
+                errors.append("API allowed spoofed Host header")
+            if request("POST", "/api/notes", body=b'{"text":"x"}', headers={**local_json_hdrs, "Origin": "https://evil.example"})[0] != 403:
+                errors.append("API allowed cross-origin Origin header")
+            if request("POST", "/api/notes", body=b'{"text":"x","period":"bogus"}', headers=local_json_hdrs)[0] != 400:
+                errors.append("API allowed invalid period")
+            if request("POST", "/api/notes", body=b"", headers={**local_json_hdrs, "Content-Length": str(server.MAX_API_BODY_BYTES + 1)})[0] != 413:
+                errors.append("API did not reject oversized payload with 413")
+
+            # CRUD flow
+            code, raw = request("GET", "/api/notes")
+            if code != 200 or json.loads(raw) != {"categories": [], "notes": []}:
+                errors.append(f"GET /api/notes unexpected initial response: {code}")
+
+            code, raw = request(
+                "POST",
+                "/api/notes",
+                body=json.dumps({
+                    "title": "Indus weights",
+                    "text": "Raw excerpt on standardized binary weights.",
+                    "period": "ancient",
+                    "category": "Book Excerpts",
+                }).encode("utf-8"),
+                headers=local_json_hdrs,
+            )
+            if code != 201:
+                errors.append(f"POST /api/notes failed with {code}")
+            else:
+                created = json.loads(raw)
+                note_id = created["note"]["id"]
+                if "Book Excerpts" not in created["categories"]:
+                    errors.append("POST /api/notes did not auto-register new category")
+
+                code, _ = request(
+                    "PUT",
+                    f"/api/notes/{note_id}",
+                    body=json.dumps({
+                        "title": "Indus trade weights",
+                        "text": "Updated excerpt.",
+                        "period": "ancient",
+                        "category": "Book Excerpts",
+                    }).encode("utf-8"),
+                    headers=local_json_hdrs,
+                )
+                if code != 200:
+                    errors.append(f"PUT /api/notes/{note_id} failed with {code}")
+
+                code, _ = request(
+                    "DELETE",
+                    f"/api/categories/{quote('Book Excerpts')}",
+                    headers={"X-Sutra-Client": "local"},
+                )
+                if code != 200:
+                    errors.append(f"DELETE /api/categories failed with {code}")
+                else:
+                    _, after_cat_del = request("GET", "/api/notes")
+                    saved_notes = json.loads(after_cat_del)["notes"]
+                    if not saved_notes or saved_notes[0]["category"] != "Uncategorized":
+                        errors.append("Deleting category did not reassign notes to Uncategorized")
+
+                code, _ = request(
+                    "DELETE",
+                    f"/api/notes/{note_id}",
+                    headers={"X-Sutra-Client": "local"},
+                )
+                if code != 200:
+                    errors.append(f"DELETE /api/notes/{note_id} failed with {code}")
+    finally:
+        server.NOTES_FILE = orig_notes_file
+
+    print(
+        f"[http]  {len(ok_paths)} assets=200 | {len(blocked_paths)} sensitive=404 | "
+        "POST /=405 | Notes API CRUD + CSRF/Host/size guards OK"
+    )
 
 
 def main() -> int:

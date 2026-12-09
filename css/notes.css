@@ -1,0 +1,472 @@
+/* ==========================================================================
+   Sutra — Navigation Tabs, Add Note Button, Notes Workbench & Dump Modal
+   ========================================================================== */
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.tab-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.05rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.is-active {
+  background: var(--bg-elevated);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(212, 154, 82, 0.14);
+  color: #ebd2ad;
+}
+
+.btn-add-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.55rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 154, 82, 0.72);
+  background: var(--accent-gold);
+  color: #12100e;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.btn-add-note:hover:not(:disabled) {
+  background: #e1ab67;
+  transform: translateY(-1px);
+}
+
+.btn-add-note:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-add-note--lg {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: 0.88rem;
+}
+
+/* --------------------------------------------------------------------------
+   Notes Hero & Category Controls
+   -------------------------------------------------------------------------- */
+.notes-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.notes-storage-badge {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.timeline-strip--notes {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.inline-category-creator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.inline-input {
+  width: 175px;
+  height: 2rem;
+  padding: 0 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.inline-input::placeholder {
+  color: var(--text-muted);
+}
+
+.inline-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  background: var(--bg-elevated);
+}
+
+.btn-inline-add {
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 154, 82, 0.4);
+  background: rgba(212, 154, 82, 0.1);
+  color: #ebd2ad;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-inline-add:hover {
+  background: rgba(212, 154, 82, 0.2);
+  border-color: rgba(212, 154, 82, 0.65);
+}
+
+.category-pill-wrap {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.category-pill-wrap:hover {
+  border-color: var(--border-medium);
+  background: var(--bg-surface-hover);
+}
+
+.category-pill-wrap.is-active {
+  background: var(--accent-gold-soft);
+  border-color: rgba(212, 154, 82, 0.55);
+}
+
+.category-pill-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.55rem 0.4rem 0.8rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.category-pill-wrap.is-active .category-pill-select,
+.category-pill-select:hover {
+  color: #f4dec0;
+}
+
+.category-pill-remove {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0.6rem 0.35rem 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.category-pill-remove:hover {
+  color: #e68a7c;
+}
+
+/* --------------------------------------------------------------------------
+   Note Cards
+   -------------------------------------------------------------------------- */
+.note-card {
+  cursor: default;
+}
+
+.note-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.note-card-top .card-date {
+  margin: 0;
+}
+
+.note-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.note-action-btn {
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 0.71rem;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.note-action-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.note-action-btn--danger:hover,
+.note-action-btn--danger.is-confirming {
+  color: #f5b4a8;
+  border-color: rgba(217, 107, 88, 0.6);
+  background: rgba(217, 107, 88, 0.16);
+}
+
+.note-card-title {
+  font-size: 1.32rem;
+  margin-bottom: 0.5rem;
+}
+
+.note-card-text {
+  margin: 0 0 1.1rem;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 9;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.note-word-count {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Quick Note Dump / Edit Modal
+   -------------------------------------------------------------------------- */
+.note-modal-dialog {
+  width: min(680px, 100%);
+}
+
+.note-modal-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.note-modal-body {
+  padding: 1.35rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.note-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.note-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.note-field-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--text-muted);
+}
+
+.note-field-optional {
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.75;
+}
+
+.note-textarea,
+.note-input {
+  width: 100%;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.note-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.note-input {
+  padding: 0.62rem 0.9rem;
+}
+
+.note-textarea::placeholder,
+.note-input::placeholder {
+  color: var(--text-muted);
+}
+
+.note-textarea:focus,
+.note-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  background: var(--bg-elevated);
+}
+
+.modal-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.modal-choice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.modal-choice-pill:hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.modal-choice-pill.is-active {
+  background: var(--accent-gold-soft);
+  border-color: rgba(212, 154, 82, 0.62);
+  color: #f4dec0;
+}
+
+.note-modal-error {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(217, 107, 88, 0.45);
+  background: rgba(217, 107, 88, 0.12);
+  color: #f5b4a8;
+  font-size: 0.83rem;
+}
+
+.note-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+}
+
+.note-shortcut-hint {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+.note-modal-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+@media (max-width: 960px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .inline-input {
+    width: 140px;
+  }
+
+  .note-modal-body {
+    padding: 1rem 1.1rem;
+  }
+
+  .note-modal-footer {
+    padding: 0.75rem 1.1rem;
+  }
+
+  .note-shortcut-hint {
+    display: none;
+  }
+}
