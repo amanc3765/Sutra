@@ -233,6 +233,9 @@
 }
 
 .note-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.16rem 0.52rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
@@ -243,6 +246,19 @@
     color var(--transition-fast),
     border-color var(--transition-fast),
     background-color var(--transition-fast);
+}
+
+.note-action-btn--eye {
+  padding: 0.22rem 0.44rem;
+  color: #ebd2ad;
+  border-color: rgba(212, 154, 82, 0.3);
+  background: rgba(212, 154, 82, 0.08);
+}
+
+.note-action-btn--eye:hover {
+  color: #f4dec0;
+  border-color: rgba(212, 154, 82, 0.6);
+  background: rgba(212, 154, 82, 0.18);
 }
 
 .note-action-btn:hover {
@@ -261,6 +277,16 @@
 .note-card-title {
   font-size: 1.32rem;
   margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.note-reader-text {
+  margin: 0 0 1.65rem;
+  font-size: 1.03rem;
+  line-height: 1.74;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .note-card-text {

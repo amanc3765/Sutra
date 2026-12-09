@@ -15,12 +15,14 @@ import { renderGrid, renderLoadError } from "./grid.js";
 import {
   bindNotesEvents,
   closeNoteModal,
+  closeNoteReader,
   initNotes,
   notesState,
   openNoteModal,
   renderAllNotes,
   renderNotesGrid,
   resetNotesFilters,
+  stepNoteReader,
 } from "./notes.js";
 import {
   closeByte,
@@ -87,8 +89,11 @@ function setActiveTab(tab, updateHash = true) {
     if (updateHash && window.location.hash !== "#notes") {
       history.pushState(null, "", "#notes");
     }
-  } else if (updateHash && window.location.hash === "#notes") {
-    history.pushState(null, "", window.location.pathname + window.location.search);
+  } else {
+    closeNoteReader(els);
+    if (updateHash && window.location.hash === "#notes") {
+      history.pushState(null, "", window.location.pathname + window.location.search);
+    }
   }
 }
 
@@ -255,6 +260,13 @@ function bindEvents() {
   document.addEventListener("keydown", (e) => {
     if (notesState.modalOpen) {
       if (e.key === "Escape") closeNoteModal(els);
+      return;
+    }
+
+    if (notesState.viewingId) {
+      if (e.key === "Escape") closeNoteReader(els);
+      if (e.key === "ArrowLeft") stepNoteReader(els, -1);
+      if (e.key === "ArrowRight") stepNoteReader(els, 1);
       return;
     }
 

@@ -30,6 +30,7 @@ export const notesState = {
   category: "all",
   query: "",
   modalOpen: false,
+  viewingId: null,
   editingId: null,
   draftPeriod: "unassigned",
   draftCategory: "Uncategorized",
@@ -37,6 +38,31 @@ export const notesState = {
 };
 
 let lastFocusedElement = null;
+let lastReaderFocusEl = null;
+let readerCopyTimer = null;
+
+function buildEyeIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.9");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z");
+  const circle = document.createElementNS(ns, "circle");
+  circle.setAttribute("cx", "12");
+  circle.setAttribute("cy", "12");
+  circle.setAttribute("r", "3");
+  svg.append(path, circle);
+  return svg;
+}
 
 function getNotePeriodMeta(periodId) {
   if (!periodId || periodId === "unassigned") return UNASSIGNED_PERIOD;
@@ -276,6 +302,13 @@ function buildNoteCard(note) {
 
   const actions = el("div", "note-card-actions");
 
+  const viewBtn = el("button", "note-action-btn note-action-btn--eye");
+  viewBtn.type = "button";
+  viewBtn.dataset.viewNote = note.id;
+  viewBtn.title = "Read note in focus mode";
+  viewBtn.setAttribute("aria-label", "Read note in focus mode");
+  viewBtn.append(buildEyeIcon());
+
   const copyBtn = el("button", "note-action-btn", "Copy");
   copyBtn.type = "button";
   copyBtn.dataset.copyNote = note.id;
@@ -295,17 +328,19 @@ function buildNoteCard(note) {
   deleteBtn.dataset.deleteNote = note.id;
   deleteBtn.title = isConfirmingDelete ? "Click again to permanently delete" : "Delete note";
 
-  actions.append(copyBtn, editBtn, deleteBtn);
+  actions.append(viewBtn, copyBtn, editBtn, deleteBtn);
   metaRow.append(actions);
   body.append(metaRow);
 
   if (note.title) {
-    body.append(el("h2", "card-hook note-card-title", note.title));
+    const titleEl = el("h2", "card-hook note-card-title", note.title);
+    titleEl.dataset.viewNote = note.id;
+    body.append(titleEl);
   }
 
   const textNode = el("p", "note-card-text", note.text);
-  textNode.dataset.editNote = note.id;
-  textNode.title = "Click to view or edit full note";
+  textNode.dataset.viewNote = note.id;
+  textNode.title = "Click to read full note in focus mode";
   body.append(textNode);
 
   const footer = el("div", "card-footer");
@@ -366,6 +401,88 @@ export function renderAllNotes(els) {
   renderNotesPeriodFilters(els);
   renderNotesCategoryFilters(els);
   renderNotesGrid(els);
+}
+
+/* --------------------------------------------------------------------------
+   Note Focus Reader Modal
+   -------------------------------------------------------------------------- */
+function getNoteNavList() {
+  const filtered = getFilteredNotes();
+  if (filtered.some((n) => n.id === notesState.viewingId)) {
+    return filtered;
+  }
+  return notesState.notes;
+}
+
+export function openNoteReader(els, noteId) {
+  const note = notesState.notes.find((n) => n.id === noteId);
+  if (!note) return;
+
+  if (!notesState.viewingId && document.activeElement instanceof HTMLElement) {
+    lastReaderFocusEl = document.activeElement;
+  }
+
+  notesState.viewingId = note.id;
+  notesState.pendingDeleteId = null;
+
+  const periodMeta = getNotePeriodMeta(note.period);
+  const category = note.category || "Uncategorized";
+  const accent = safeAccent(periodMeta.accent);
+  const navList = getNoteNavList();
+  const idx = navList.findIndex((n) => n.id === note.id);
+
+  els.noteReaderDialog.style.setProperty("--era-color", accent);
+  els.noteReaderPosition.textContent = `${idx + 1} / ${navList.length}`;
+  els.noteReaderPrev.disabled = navList.length <= 1;
+  els.noteReaderNext.disabled = navList.length <= 1;
+
+  const dateLabel = formatNoteDate(note.updatedAt || note.createdAt);
+  const wordCount = note.text.trim().split(/\s+/).filter(Boolean).length;
+  els.noteReaderMeta.textContent = [dateLabel, `${wordCount} ${wordCount === 1 ? "word" : "words"}`]
+    .filter(Boolean)
+    .join(" \u00b7 ");
+
+  els.noteReaderTitle.textContent = note.title || "Raw Note";
+  els.noteReaderText.textContent = note.text;
+
+  const periodPill = el("button", "filter-pill filter-pill--period");
+  periodPill.type = "button";
+  periodPill.style.setProperty("--era-color", accent);
+  periodPill.dataset.readerNotePeriod = note.period || "unassigned";
+  periodPill.append(buildEraDot(), el("span", "", periodMeta.label));
+
+  const catPill = el("button", "filter-pill filter-pill--theme", category);
+  catPill.type = "button";
+  catPill.dataset.readerNoteCategory = category;
+
+  els.noteReaderTags.replaceChildren(periodPill, catPill);
+
+  els.noteReaderBackdrop.hidden = false;
+  document.body.classList.add("modal-open");
+  els.noteReaderScroll.scrollTop = 0;
+  els.noteReaderDialog.focus();
+}
+
+export function closeNoteReader(els) {
+  if (!notesState.viewingId) return;
+  notesState.viewingId = null;
+  els.noteReaderBackdrop.hidden = true;
+  if (!notesState.modalOpen) {
+    document.body.classList.remove("modal-open");
+  }
+  if (lastReaderFocusEl && lastReaderFocusEl.isConnected) {
+    lastReaderFocusEl.focus();
+  }
+  lastReaderFocusEl = null;
+}
+
+export function stepNoteReader(els, delta) {
+  if (!notesState.viewingId) return;
+  const navList = getNoteNavList();
+  if (navList.length <= 1) return;
+  const currentIdx = navList.findIndex((n) => n.id === notesState.viewingId);
+  const nextIdx = (currentIdx + delta + navList.length) % navList.length;
+  openNoteReader(els, navList[nextIdx].id);
 }
 
 /* --------------------------------------------------------------------------
@@ -662,10 +779,59 @@ export function bindNotesEvents(els, { onNoteSaved }) {
       return;
     }
 
+    const viewTrigger = e.target.closest("[data-view-note]");
+    if (viewTrigger) {
+      openNoteReader(els, viewTrigger.dataset.viewNote);
+      return;
+    }
+
     const editTrigger = e.target.closest("[data-edit-note]");
     if (editTrigger) {
       openNoteModal(els, editTrigger.dataset.editNote);
     }
+  });
+
+  // Note Focus Reader modal controls
+  els.noteReaderClose.addEventListener("click", () => closeNoteReader(els));
+  els.noteReaderBackdrop.addEventListener("click", (e) => {
+    if (e.target === els.noteReaderBackdrop) closeNoteReader(els);
+  });
+  els.noteReaderPrev.addEventListener("click", () => stepNoteReader(els, -1));
+  els.noteReaderNext.addEventListener("click", () => stepNoteReader(els, 1));
+
+  els.noteReaderCopy.addEventListener("click", async () => {
+    const note = notesState.notes.find((n) => n.id === notesState.viewingId);
+    const label = els.noteReaderCopy.querySelector("span");
+    if (!note || !label) return;
+    try {
+      await navigator.clipboard.writeText(note.text);
+      label.textContent = "Copied!";
+    } catch {
+      label.textContent = "Copy failed";
+    }
+    if (readerCopyTimer !== null) window.clearTimeout(readerCopyTimer);
+    readerCopyTimer = window.setTimeout(() => {
+      label.textContent = "Copy text";
+      readerCopyTimer = null;
+    }, 1500);
+  });
+
+  els.noteReaderEdit.addEventListener("click", () => {
+    const id = notesState.viewingId;
+    if (!id) return;
+    closeNoteReader(els);
+    openNoteModal(els, id);
+  });
+
+  els.noteReaderTags.addEventListener("click", (e) => {
+    const periodBtn = e.target.closest("[data-reader-note-period]");
+    const catBtn = e.target.closest("[data-reader-note-category]");
+    if (!periodBtn && !catBtn) return;
+
+    notesState.period = periodBtn ? periodBtn.dataset.readerNotePeriod : "all";
+    notesState.category = catBtn ? catBtn.dataset.readerNoteCategory : "all";
+    closeNoteReader(els);
+    renderAllNotes(els);
   });
 
   // Note dump modal controls

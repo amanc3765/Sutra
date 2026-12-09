@@ -119,6 +119,21 @@ export function getElements() {
     notesEmptyDesc: document.getElementById("notes-empty-desc"),
     notesEmptyActionBtn: document.getElementById("notes-empty-action-btn"),
 
+    // Note Focus Reader Modal
+    noteReaderBackdrop: document.getElementById("note-reader-backdrop"),
+    noteReaderDialog: document.getElementById("note-reader-dialog"),
+    noteReaderScroll: document.getElementById("note-reader-scroll"),
+    noteReaderPrev: document.getElementById("note-reader-prev"),
+    noteReaderNext: document.getElementById("note-reader-next"),
+    noteReaderPosition: document.getElementById("note-reader-position"),
+    noteReaderCopy: document.getElementById("note-reader-copy"),
+    noteReaderEdit: document.getElementById("note-reader-edit"),
+    noteReaderClose: document.getElementById("note-reader-close"),
+    noteReaderMeta: document.getElementById("note-reader-meta"),
+    noteReaderTitle: document.getElementById("note-reader-title"),
+    noteReaderText: document.getElementById("note-reader-text"),
+    noteReaderTags: document.getElementById("note-reader-tags"),
+
     // Quick Note Dump Modal
     noteModalBackdrop: document.getElementById("note-modal-backdrop"),
     noteModalDialog: document.getElementById("note-modal-dialog"),

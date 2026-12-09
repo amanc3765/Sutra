@@ -324,6 +324,51 @@
     </article>
   </div>
 
+  <!-- Note Focus Reader Modal -->
+  <div class="reader-backdrop" id="note-reader-backdrop" hidden>
+    <article
+      class="reader-dialog"
+      id="note-reader-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="note-reader-title"
+      tabindex="-1"
+    >
+      <div class="reader-topbar">
+        <div class="reader-nav-group">
+          <button type="button" class="icon-btn" id="note-reader-prev" title="Previous note (Left arrow)" aria-label="Previous note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <button type="button" class="icon-btn" id="note-reader-next" title="Next note (Right arrow)" aria-label="Next note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+          <span class="reader-position" id="note-reader-position"></span>
+        </div>
+
+        <div class="reader-actions">
+          <button type="button" class="btn-copy" id="note-reader-copy">
+            <span>Copy text</span>
+          </button>
+          <button type="button" class="btn-copy" id="note-reader-edit">
+            <span>Edit</span>
+          </button>
+          <button type="button" class="icon-btn" id="note-reader-close" title="Close (Esc)" aria-label="Close note reader">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-scroll" id="note-reader-scroll">
+        <div class="reader-body">
+          <p class="reader-date" id="note-reader-meta"></p>
+          <h2 class="reader-hook" id="note-reader-title"></h2>
+          <p class="note-reader-text" id="note-reader-text"></p>
+          <div class="reader-tags" id="note-reader-tags" aria-label="Note categories"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
   <!-- Quick Note Dump / Edit Modal -->
   <div class="reader-backdrop" id="note-modal-backdrop" hidden>
     <div
