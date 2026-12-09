@@ -41,9 +41,10 @@ let lastFocusedElement = null;
 let lastReaderFocusEl = null;
 let readerCopyTimer = null;
 
-function buildEyeIcon() {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function createSvgIcon(drawFn) {
+  const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("width", "14");
   svg.setAttribute("height", "14");
   svg.setAttribute("viewBox", "0 0 24 24");
@@ -53,15 +54,61 @@ function buildEyeIcon() {
   svg.setAttribute("stroke-linecap", "round");
   svg.setAttribute("stroke-linejoin", "round");
   svg.setAttribute("aria-hidden", "true");
-
-  const path = document.createElementNS(ns, "path");
-  path.setAttribute("d", "M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z");
-  const circle = document.createElementNS(ns, "circle");
-  circle.setAttribute("cx", "12");
-  circle.setAttribute("cy", "12");
-  circle.setAttribute("r", "3");
-  svg.append(path, circle);
+  drawFn(svg);
   return svg;
+}
+
+function svgEl(tag, attrs) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, val] of Object.entries(attrs)) {
+    node.setAttribute(key, String(val));
+  }
+  return node;
+}
+
+function buildEyeIcon() {
+  return createSvgIcon((svg) => {
+    svg.append(
+      svgEl("path", { d: "M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" }),
+      svgEl("circle", { cx: 12, cy: 12, r: 3 })
+    );
+  });
+}
+
+function buildCopyIcon() {
+  return createSvgIcon((svg) => {
+    svg.append(
+      svgEl("rect", { x: 9, y: 9, width: 13, height: 13, rx: 2, ry: 2 }),
+      svgEl("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" })
+    );
+  });
+}
+
+function buildCheckIcon() {
+  return createSvgIcon((svg) => {
+    svg.append(svgEl("polyline", { points: "20 6 9 17 4 12" }));
+  });
+}
+
+function buildEditIcon() {
+  return createSvgIcon((svg) => {
+    svg.append(
+      svgEl("path", { d: "M12 20h9" }),
+      svgEl("path", { d: "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" })
+    );
+  });
+}
+
+function buildTrashIcon() {
+  return createSvgIcon((svg) => {
+    svg.append(
+      svgEl("polyline", { points: "3 6 5 6 21 6" }),
+      svgEl("path", { d: "M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" }),
+      svgEl("path", { d: "M10 11v6" }),
+      svgEl("path", { d: "M14 11v6" }),
+      svgEl("path", { d: "M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" })
+    );
+  });
 }
 
 function getNotePeriodMeta(periodId) {
@@ -290,61 +337,21 @@ function buildNoteCard(note) {
   const accent = safeAccent(periodMeta.accent);
   const isConfirmingDelete = notesState.pendingDeleteId === note.id;
 
-  const card = el("article", "byte-card byte-card--text note-card");
+  const card = el("article", "note-card");
   card.dataset.noteId = note.id;
   card.style.setProperty("--era-color", accent);
 
-  const body = el("div", "byte-card-body");
-
-  const metaRow = el("div", "note-card-top");
-  const dateLabel = formatNoteDate(note.updatedAt || note.createdAt);
-  metaRow.append(el("span", "card-date", dateLabel || "Draft note"));
-
-  const actions = el("div", "note-card-actions");
-
-  const viewBtn = el("button", "note-action-btn note-action-btn--eye");
-  viewBtn.type = "button";
-  viewBtn.dataset.viewNote = note.id;
-  viewBtn.title = "Read note in focus mode";
-  viewBtn.setAttribute("aria-label", "Read note in focus mode");
-  viewBtn.append(buildEyeIcon());
-
-  const copyBtn = el("button", "note-action-btn", "Copy");
-  copyBtn.type = "button";
-  copyBtn.dataset.copyNote = note.id;
-  copyBtn.title = "Copy note text";
-
-  const editBtn = el("button", "note-action-btn", "Edit");
-  editBtn.type = "button";
-  editBtn.dataset.editNote = note.id;
-  editBtn.title = "Edit note";
-
-  const deleteBtn = el(
-    "button",
-    `note-action-btn note-action-btn--danger${isConfirmingDelete ? " is-confirming" : ""}`,
-    isConfirmingDelete ? "Confirm?" : "Delete"
-  );
-  deleteBtn.type = "button";
-  deleteBtn.dataset.deleteNote = note.id;
-  deleteBtn.title = isConfirmingDelete ? "Click again to permanently delete" : "Delete note";
-
-  actions.append(viewBtn, copyBtn, editBtn, deleteBtn);
-  metaRow.append(actions);
-  body.append(metaRow);
+  const header = el("div", "note-card-header");
+  const headLeft = el("div", "note-card-head-left");
 
   if (note.title) {
     const titleEl = el("h2", "card-hook note-card-title", note.title);
     titleEl.dataset.viewNote = note.id;
-    body.append(titleEl);
+    titleEl.title = "Read note in focus mode";
+    headLeft.append(titleEl);
   }
 
-  const textNode = el("p", "note-card-text", note.text);
-  textNode.dataset.viewNote = note.id;
-  textNode.title = "Click to read full note in focus mode";
-  body.append(textNode);
-
-  const footer = el("div", "card-footer");
-  const pillsWrap = el("div", "card-tags");
+  const pillsWrap = el("div", "note-card-pills");
 
   const periodPill = el("button", "tag-mini tag-mini--period");
   periodPill.type = "button";
@@ -356,12 +363,58 @@ function buildNoteCard(note) {
   catPill.type = "button";
   catPill.dataset.cardNoteCategory = category;
 
-  pillsWrap.append(periodPill, catPill);
+  const dateLabel = formatNoteDate(note.updatedAt || note.createdAt);
   const wordCount = note.text.trim().split(/\s+/).filter(Boolean).length;
-  footer.append(pillsWrap, el("span", "note-word-count", `${wordCount}w`));
+  const metaText = [dateLabel, `${wordCount}w`].filter(Boolean).join(" \u00b7 ");
 
-  body.append(footer);
-  card.append(body);
+  pillsWrap.append(periodPill, catPill, el("span", "note-word-count", metaText));
+  headLeft.append(pillsWrap);
+
+  const actions = el("div", "note-card-actions");
+
+  const viewBtn = el("button", "note-icon-btn note-icon-btn--eye");
+  viewBtn.type = "button";
+  viewBtn.dataset.viewNote = note.id;
+  viewBtn.title = "Read note in focus mode";
+  viewBtn.setAttribute("aria-label", "Read note in focus mode");
+  viewBtn.append(buildEyeIcon());
+
+  const copyBtn = el("button", "note-icon-btn");
+  copyBtn.type = "button";
+  copyBtn.dataset.copyNote = note.id;
+  copyBtn.title = "Copy note text";
+  copyBtn.setAttribute("aria-label", "Copy note text");
+  copyBtn.append(buildCopyIcon());
+
+  const editBtn = el("button", "note-icon-btn");
+  editBtn.type = "button";
+  editBtn.dataset.editNote = note.id;
+  editBtn.title = "Edit note";
+  editBtn.setAttribute("aria-label", "Edit note");
+  editBtn.append(buildEditIcon());
+
+  const deleteBtn = el(
+    "button",
+    `note-icon-btn note-icon-btn--danger${isConfirmingDelete ? " is-confirming" : ""}`
+  );
+  deleteBtn.type = "button";
+  deleteBtn.dataset.deleteNote = note.id;
+  deleteBtn.title = isConfirmingDelete ? "Click again to permanently delete" : "Delete note";
+  deleteBtn.setAttribute(
+    "aria-label",
+    isConfirmingDelete ? "Confirm delete note" : "Delete note"
+  );
+  deleteBtn.append(isConfirmingDelete ? buildCheckIcon() : buildTrashIcon());
+
+  actions.append(viewBtn, copyBtn, editBtn, deleteBtn);
+  header.append(headLeft, actions);
+
+  const textWrap = el("div", "note-card-clip");
+  textWrap.dataset.viewNote = note.id;
+  textWrap.title = "Click to read full note in focus mode";
+  textWrap.append(el("p", "note-card-text", note.text));
+
+  card.append(header, textWrap);
   return card;
 }
 
@@ -733,12 +786,18 @@ export function bindNotesEvents(els, { onNoteSaved }) {
       if (!note) return;
       try {
         await navigator.clipboard.writeText(note.text);
-        copyBtn.textContent = "Copied!";
+        copyBtn.replaceChildren(buildCheckIcon());
+        copyBtn.classList.add("is-copied");
+        copyBtn.title = "Copied!";
       } catch {
-        copyBtn.textContent = "Copy failed";
+        copyBtn.title = "Copy failed";
       }
       window.setTimeout(() => {
-        if (copyBtn.isConnected) copyBtn.textContent = "Copy";
+        if (copyBtn.isConnected) {
+          copyBtn.replaceChildren(buildCopyIcon());
+          copyBtn.classList.remove("is-copied");
+          copyBtn.title = "Copy note text";
+        }
       }, 1500);
       return;
     }
@@ -801,17 +860,20 @@ export function bindNotesEvents(els, { onNoteSaved }) {
 
   els.noteReaderCopy.addEventListener("click", async () => {
     const note = notesState.notes.find((n) => n.id === notesState.viewingId);
-    const label = els.noteReaderCopy.querySelector("span");
-    if (!note || !label) return;
+    if (!note) return;
     try {
       await navigator.clipboard.writeText(note.text);
-      label.textContent = "Copied!";
+      els.noteReaderCopy.replaceChildren(buildCheckIcon());
+      els.noteReaderCopy.classList.add("is-copied");
+      els.noteReaderCopy.title = "Copied!";
     } catch {
-      label.textContent = "Copy failed";
+      els.noteReaderCopy.title = "Copy failed";
     }
     if (readerCopyTimer !== null) window.clearTimeout(readerCopyTimer);
     readerCopyTimer = window.setTimeout(() => {
-      label.textContent = "Copy text";
+      els.noteReaderCopy.replaceChildren(buildCopyIcon());
+      els.noteReaderCopy.classList.remove("is-copied");
+      els.noteReaderCopy.title = "Copy note text";
       readerCopyTimer = null;
     }, 1500);
   });

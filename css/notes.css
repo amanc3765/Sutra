@@ -208,76 +208,166 @@
 }
 
 /* --------------------------------------------------------------------------
-   Note Cards
+   Full-Width Horizontal Rectangular Note Cards (Vertically Clipped)
    -------------------------------------------------------------------------- */
-.note-card {
-  cursor: default;
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-.note-card-top {
+.note-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.05rem 1.35rem 1.05rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.note-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--era-color, var(--accent-gold));
+  opacity: 0.65;
+  transition: opacity var(--transition-fast);
+}
+
+.note-card:hover {
+  border-color: var(--border-medium);
+  background: var(--bg-surface-hover);
+}
+
+.note-card:hover::before {
+  opacity: 1;
+}
+
+.note-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.note-card-head-left {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  min-width: 0;
 }
 
-.note-card-top .card-date {
+.note-card-title {
   margin: 0;
+  font-size: 1.24rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.note-card-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 .note-card-actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
-.note-action-btn {
+.note-icon-btn {
+  width: 1.95rem;
+  height: 1.95rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.16rem 0.52rem;
-  border-radius: 999px;
+  border-radius: 50%;
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.03);
-  color: var(--text-muted);
-  font-size: 0.71rem;
+  color: var(--text-secondary);
   transition:
     color var(--transition-fast),
     border-color var(--transition-fast),
     background-color var(--transition-fast);
 }
 
-.note-action-btn--eye {
-  padding: 0.22rem 0.44rem;
-  color: #ebd2ad;
-  border-color: rgba(212, 154, 82, 0.3);
-  background: rgba(212, 154, 82, 0.08);
-}
-
-.note-action-btn--eye:hover {
-  color: #f4dec0;
-  border-color: rgba(212, 154, 82, 0.6);
-  background: rgba(212, 154, 82, 0.18);
-}
-
-.note-action-btn:hover {
+.note-icon-btn:hover {
   color: var(--text-primary);
   border-color: var(--border-medium);
   background: rgba(255, 255, 255, 0.08);
 }
 
-.note-action-btn--danger:hover,
-.note-action-btn--danger.is-confirming {
-  color: #f5b4a8;
-  border-color: rgba(217, 107, 88, 0.6);
-  background: rgba(217, 107, 88, 0.16);
+.note-icon-btn--eye {
+  color: #ebd2ad;
+  border-color: rgba(212, 154, 82, 0.34);
+  background: rgba(212, 154, 82, 0.09);
 }
 
-.note-card-title {
-  font-size: 1.32rem;
-  margin-bottom: 0.5rem;
+.note-icon-btn--eye:hover {
+  color: #f4dec0;
+  border-color: rgba(212, 154, 82, 0.65);
+  background: rgba(212, 154, 82, 0.18);
+}
+
+.note-icon-btn.is-copied,
+.icon-btn.is-copied {
+  color: #9dd4b6;
+  border-color: rgba(126, 163, 148, 0.6);
+  background: rgba(126, 163, 148, 0.16);
+}
+
+.note-icon-btn--danger:hover,
+.note-icon-btn--danger.is-confirming {
+  color: #f5b4a8;
+  border-color: rgba(217, 107, 88, 0.65);
+  background: rgba(217, 107, 88, 0.18);
+}
+
+.note-card-clip {
+  position: relative;
+  max-height: 4.85rem;
+  overflow: hidden;
   cursor: pointer;
+}
+
+.note-card-clip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5rem;
+  background: linear-gradient(to bottom, transparent, var(--bg-surface));
+  pointer-events: none;
+  transition: background var(--transition-fast);
+}
+
+.note-card:hover .note-card-clip::after {
+  background: linear-gradient(to bottom, transparent, var(--bg-surface-hover));
+}
+
+.note-card-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .note-reader-text {
@@ -287,20 +377,6 @@
   color: var(--text-primary);
   white-space: pre-wrap;
   word-break: break-word;
-}
-
-.note-card-text {
-  margin: 0 0 1.1rem;
-  font-size: 0.91rem;
-  line-height: 1.62;
-  color: var(--text-secondary);
-  white-space: pre-wrap;
-  word-break: break-word;
-  display: -webkit-box;
-  -webkit-line-clamp: 9;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  cursor: pointer;
 }
 
 .note-word-count {
@@ -490,6 +566,15 @@
 
   .note-modal-footer {
     padding: 0.75rem 1.1rem;
+  }
+
+  .note-card {
+    padding: 0.95rem 1rem 0.95rem 1.15rem;
+  }
+
+  .note-card-header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
   }
 
   .note-shortcut-hint {
