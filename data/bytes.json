@@ -344,8 +344,17 @@
     },
     {
       "id": "classical-indian-astronomy-aryabhata",
-      "question": "How did classical Indian astronomers reshape mathematics, eclipses and the calendar?",
-      "explanation": "Long before telescopes, classical Indian astronomers laid foundations still visible in science and Indian calendars today. In 499 CE, Aryabhata proposed that the Earth rotates on its axis, explained solar and lunar eclipses through planetary shadows rather than myth, calculated a remarkably close value for pi and developed sine tables. Soon after, Varahamihira synthesised regional and Greek astronomical systems, while Brahmagupta formalised mathematical rules for zero and negative numbers. Translated into Arabic in Baghdad, these Indian astronomical and mathematical works influenced scholarship across the Islamic world and Europe. India honoured this legacy in 1975 by naming its very first satellite Aryabhata.",
+      "question": "How did classical Indian astronomers reshape our understanding of Earth, eclipses and calendars?",
+      "explanation": "Long before telescopes, classical Indian astronomers laid foundations still visible in science and Indian calendars today. In 499 CE, Aryabhata proposed that the Earth rotates on its axis, explained solar and lunar eclipses through planetary shadows rather than myth, and refined calculations of the solar year and planetary motion. Soon after, Varahamihira synthesised Indian and Greek astronomical systems in his Panchasiddhantika, and classical siddhanta calculations shaped traditional panchang calendars across India. Translated into Arabic in Baghdad, these astronomical treatises reached the wider world—and India honoured the tradition in 1975 by naming its very first satellite Aryabhata.",
+      "period": "ancient",
+      "subPeriod": "Gupta",
+      "theme": "Science",
+      "dateLabel": "~5th – 7th c. CE"
+    },
+    {
+      "id": "classical-indian-mathematics-zero-decimal",
+      "question": "How did classical Indian mathematicians give the world zero, decimals and modern numerals?",
+      "explanation": "Every price tag, phone number and line of computer code rests on the decimal place-value system and zero (shunya) developed in ancient India. During the classical era, Aryabhata approximated pi closely and built early sine tables (jya), while in 628 CE Brahmagupta wrote the earliest surviving rules for computing with zero and negative numbers—treating positives as fortunes and negatives as debts. Carried to Baghdad and popularized by scholars such as Al-Khwarizmi, these Indian numerals reached medieval Europe and became today's universal Hindu-Arabic number system.",
       "period": "ancient",
       "subPeriod": "Gupta",
       "theme": "Science",
@@ -353,8 +362,8 @@
     },
     {
       "id": "ayurveda-charaka-sushruta-medicine",
-      "question": "How did ancient Indian physicians Charaka and Sushruta pioneer medicine and surgery?",
-      "explanation": "From neighbourhood Ayurveda clinics to modern surgical textbooks, two classical Sanskrit medical texts still echo today. Compiled in the early centuries CE, the Charaka Samhita focused on internal medicine, preventive diet, clinical observation, physician ethics and balancing bodily principles (doshas). Its surgical counterpart, the Sushruta Samhita, catalogued over a hundred surgical instruments, training methods on gourds and plants, fracture care and eye procedures—most famously describing reconstructive nose surgery using a forehead skin flap. Observed in India by British doctors in the late eighteenth century, this technique helped inspire modern plastic surgery, cementing Charaka and Sushruta's place in medical history.",
+      "question": "How did Ayurveda—and ancient physicians Charaka and Sushruta—pioneer medicine and surgery?",
+      "explanation": "Ayurveda, literally meaning knowledge of life, remains woven into everyday Indian healthcare—from neighbourhood clinics and herbal remedies to seasonal diet habits. Its classical foundations rest on two Sanskrit medical compendia compiled in the early centuries CE. The Charaka Samhita shaped Ayurvedic internal medicine around prevention, diet, clinical observation, physician ethics and balancing bodily principles (doshas). Its surgical counterpart, the Sushruta Samhita, catalogued over a hundred surgical instruments, training methods on gourds and plants, fracture care and eye procedures—most famously describing reconstructive nose surgery using a forehead skin flap that later helped inspire modern plastic surgery.",
       "period": "ancient",
       "subPeriod": "Gupta",
       "theme": "Science",
