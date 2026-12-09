@@ -46,6 +46,7 @@
       "Mughal Empire",
       "Rajput",
       "Maritime Trade",
+      "Bhakti & Pilgrimage",
       "Sikh",
       "Maratha",
       "European Colonies",
@@ -92,6 +93,9 @@
       },
       "Maritime Trade": {
         "span": "~1st – 13th c. CE"
+      },
+      "Bhakti & Pilgrimage": {
+        "span": "~8th – 17th c. CE"
       },
       "Sikh": {
         "span": "~15th – 17th c. CE"
@@ -710,6 +714,15 @@
       "subPeriod": "Maritime Trade",
       "theme": "Culture",
       "dateLabel": "~1st – 13th c. CE"
+    },
+    {
+      "id": "char-dham-sacred-geography",
+      "question": "How did the Char Dham pilgrimage connect all four corners of India?",
+      "explanation": "The Char Dham is a Hindu pilgrimage tradition connecting four sacred sites across India: Badrinath in the north, Puri in the east, Dwarka in the west and Rameswaram in the south. Traditionally attributed to the eighth-century philosopher Adi Shankaracharya, the circuit incorporates older centres of Vishnu, Krishna and Shiva worship. It helped create a shared sacred geography across regions with diverse languages, kingdoms and cultural traditions. Pilgrimage encouraged religious, economic and cultural exchanges throughout the subcontinent. Today, Char Dham remains an important spiritual practice, alongside the Himalayan Chota Char Dham circuit comprising Yamunotri, Gangotri, Kedarnath and Badrinath in present-day Uttarakhand.",
+      "period": "medieval",
+      "subPeriod": "Bhakti & Pilgrimage",
+      "theme": "Religion",
+      "dateLabel": "~8th c. CE – Present"
     },
     {
       "id": "sikhism-origin",
