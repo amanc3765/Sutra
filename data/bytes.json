@@ -370,6 +370,15 @@
       "dateLabel": "~5th c. CE onward"
     },
     {
+      "id": "indian-rashis-greek-zodiac",
+      "question": "Why do Indian Rashis and Western zodiac signs match in exact order and symbols?",
+      "explanation": "The Indian system of twelve Rashis and Western zodiac signs share striking similarities in their sequence, symbols and meanings, such as Aries (Mesha), Leo (Simha) and Pisces (Meena). Originating in ancient Babylon, the zodiac likely reached India through Hellenistic cultural exchanges. Indian astrologers integrated it with the indigenous system of 27 Nakshatras, emphasizing Moon signs rather than the Sun signs popular in Western astrology. This historical synthesis continues to influence modern Indian life through newborn naming conventions, Kundali matching, marriage decisions, auspicious dates, religious ceremonies, housewarming rituals and newspaper horoscopes. Despite lacking scientific validation, astrology remains deeply embedded in Indian society.",
+      "period": "ancient",
+      "subPeriod": "Gupta",
+      "theme": "Culture",
+      "dateLabel": "~2nd – 6th c. CE"
+    },
+    {
       "id": "classical-indian-mathematics-zero-decimal",
       "question": "How did classical Indian mathematicians give the world zero, decimals and modern numerals?",
       "explanation": "Every price tag, phone number and line of computer code rests on the decimal place-value system and zero (shunya) developed in ancient India. During the classical era, Aryabhata approximated pi closely and built early sine tables (jya), while in 628 CE Brahmagupta wrote the earliest surviving rules for computing with zero and negative numbers—treating positives as fortunes and negatives as debts. Carried to Baghdad and popularized by scholars such as Al-Khwarizmi, these Indian numerals reached medieval Europe and became today's universal Hindu-Arabic number system.",
