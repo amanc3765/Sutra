@@ -379,6 +379,15 @@
       "dateLabel": "~2nd – 6th c. CE"
     },
     {
+      "id": "indian-palmistry-samudrika-shastra",
+      "question": "Where did Indian palmistry—reading life and fate lines on your hand—come from?",
+      "explanation": "From roadside fortune-tellers and temple fairs to smartphone photo readings, holding out your palm for a quick glimpse of the future remains instantly familiar in India. Known traditionally as Hasta Samudrika—part of Samudrika Shastra, the classical study of bodily signs—Indian palmistry was codified in texts such as Varahamihira's sixth-century Brihat Samhita and later Puranic literature. It connects palm lines (rekhas) and mounts to the same planetary forces found in Indian astrology (Jyotisha), aiming to interpret character, marriage, health and career. Though modern science finds no evidence linking hand creases to destiny, palmistry endures as a popular cultural curiosity across India.",
+      "period": "ancient",
+      "subPeriod": "Gupta",
+      "theme": "Culture",
+      "dateLabel": "~6th c. CE – Present"
+    },
+    {
       "id": "classical-indian-mathematics-zero-decimal",
       "question": "How did classical Indian mathematicians give the world zero, decimals and modern numerals?",
       "explanation": "Every price tag, phone number and line of computer code rests on the decimal place-value system and zero (shunya) developed in ancient India. During the classical era, Aryabhata approximated pi closely and built early sine tables (jya), while in 628 CE Brahmagupta wrote the earliest surviving rules for computing with zero and negative numbers—treating positives as fortunes and negatives as debts. Carried to Baghdad and popularized by scholars such as Al-Khwarizmi, these Indian numerals reached medieval Europe and became today's universal Hindu-Arabic number system.",
