@@ -343,6 +343,24 @@
       "dateLabel": "~6th c. BCE – 12th c. CE"
     },
     {
+      "id": "classical-indian-astronomy-aryabhata",
+      "question": "How did classical Indian astronomers reshape mathematics, eclipses and the calendar?",
+      "explanation": "Long before telescopes, classical Indian astronomers laid foundations still visible in science and Indian calendars today. In 499 CE, Aryabhata proposed that the Earth rotates on its axis, explained solar and lunar eclipses through planetary shadows rather than myth, calculated a remarkably close value for pi and developed sine tables. Soon after, Varahamihira synthesised regional and Greek astronomical systems, while Brahmagupta formalised mathematical rules for zero and negative numbers. Translated into Arabic in Baghdad, these Indian astronomical and mathematical works influenced scholarship across the Islamic world and Europe. India honoured this legacy in 1975 by naming its very first satellite Aryabhata.",
+      "period": "ancient",
+      "subPeriod": "Gupta",
+      "theme": "Science",
+      "dateLabel": "~5th – 7th c. CE"
+    },
+    {
+      "id": "ayurveda-charaka-sushruta-medicine",
+      "question": "How did ancient Indian physicians Charaka and Sushruta pioneer medicine and surgery?",
+      "explanation": "From neighbourhood Ayurveda clinics to modern surgical textbooks, two classical Sanskrit medical texts still echo today. Compiled in the early centuries CE, the Charaka Samhita focused on internal medicine, preventive diet, clinical observation, physician ethics and balancing bodily principles (doshas). Its surgical counterpart, the Sushruta Samhita, catalogued over a hundred surgical instruments, training methods on gourds and plants, fracture care and eye procedures—most famously describing reconstructive nose surgery using a forehead skin flap. Observed in India by British doctors in the late eighteenth century, this technique helped inspire modern plastic surgery, cementing Charaka and Sushruta's place in medical history.",
+      "period": "ancient",
+      "subPeriod": "Gupta",
+      "theme": "Science",
+      "dateLabel": "~1st – 5th c. CE"
+    },
+    {
       "id": "advent-of-islam-in-india",
       "question": "How did Islam first arrive in India: by sea or through conquest?",
       "explanation": "Islam reached the Indian subcontinent through multiple routes. Arab merchants carried it to coastal trading centres, including the Malabar Coast, where Muslim communities developed through trade and settlement. Military campaigns also brought Muslim rule to parts of the subcontinent, beginning with the conquest of Sindh in the eighth century. India's Muslim history has many beginnings.",
