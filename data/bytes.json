@@ -352,6 +352,15 @@
       "dateLabel": "~5th – 7th c. CE"
     },
     {
+      "id": "seven-day-planetary-week",
+      "question": "Why do Indian and Western weekdays follow the exact same seven planets?",
+      "explanation": "The seven-day week followed in India and the Western world shares a remarkable astronomical connection. Both systems associate weekdays with the same celestial bodies in exactly the same sequence: Sun (Ravi), Moon (Soma), Mars (Mangal), Mercury (Budh), Jupiter (Guru), Venus (Shukra) and Saturn (Shani). Historians generally trace this tradition to ancient Mediterranean astrology, influenced by Babylonian astronomical knowledge. India probably adopted the planetary week through Hellenistic cultural exchanges. The Eran inscription of 484 CE provides clear evidence of its usage in ancient India, long before British colonial rule. However, the precise origin and transmission of this system remain historically debated.",
+      "period": "ancient",
+      "subPeriod": "Gupta",
+      "theme": "Science",
+      "dateLabel": "~5th c. CE onward"
+    },
+    {
       "id": "classical-indian-mathematics-zero-decimal",
       "question": "How did classical Indian mathematicians give the world zero, decimals and modern numerals?",
       "explanation": "Every price tag, phone number and line of computer code rests on the decimal place-value system and zero (shunya) developed in ancient India. During the classical era, Aryabhata approximated pi closely and built early sine tables (jya), while in 628 CE Brahmagupta wrote the earliest surviving rules for computing with zero and negative numbers—treating positives as fortunes and negatives as debts. Carried to Baghdad and popularized by scholars such as Al-Khwarizmi, these Indian numerals reached medieval Europe and became today's universal Hindu-Arabic number system.",
