@@ -280,6 +280,15 @@
       "dateLabel": "~1st millennium BCE – Present"
     },
     {
+      "id": "moh-maya-philosophical-roots",
+      "question": "Why do Indians say “Sab Moh Maya hai” about wealth and worldly attachment?",
+      "explanation": "The expression Moh Maya originates from two ancient Sanskrit philosophical concepts: Moha, meaning delusion or attachment, and Maya, referring to illusion or the deceptive appearance of reality. Maya appears in the Rigveda as extraordinary or magical power and later acquires metaphysical significance in the Upanishads. The Bhagavad Gita discusses both concepts in relation to ignorance and spiritual liberation. Adi Shankaracharya further developed Maya within Advaita Vedanta, while medieval saints such as Kabir and Guru Nanak popularized teachings against worldly attachment. Today, Moh Maya remains embedded in Indian everyday language, reflecting philosophical attitudes towards wealth, relationships, materialism and the impermanence of worldly existence.",
+      "period": "ancient",
+      "subPeriod": "Vedic",
+      "theme": "Religion",
+      "dateLabel": "~1500 BCE – Present"
+    },
+    {
       "id": "india-birthplace-buddhism-jainism",
       "question": "Why did both Buddhism and Jainism originate in India?",
       "explanation": "Buddhism and Jainism emerged in the Indian subcontinent around the sixth and fifth centuries BCE, during a period of urban growth and intense philosophical debate. Their founders, Gautama Buddha and Mahavira, belonged to the wider shramana world of wandering renouncers. Both traditions developed distinctive teachings on liberation, conduct and non-violence.",
